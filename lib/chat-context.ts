@@ -41,6 +41,6 @@ export async function chatProductContext(message: string): Promise<string> {
   const month = new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
   if (!ranked.length) return `No laptop in the Laptick list fits a budget of ${formatINR(budget)} for this use right now (${month}).`
   return ranked
-    .map((r, i) => `${i + 1}. ${r.laptop.name} | ${formatINR(r.laptop.price_inr)} (${month}) | ${r.cpu.label}, ${r.cpu.cores} cores | ${r.gpu.dedicated ? `${r.gpu.label}${r.laptop.gpu_tgp_watts ? ` ${r.laptop.gpu_tgp_watts}W` : ''}` : 'integrated graphics'} | ${r.laptop.ram_gb} GB RAM | ${r.laptop.weight_kg} kg | match ${r.matchPct}% | why: ${r.reasons[0] ?? ''} | weakness: ${r.weakness} | page: https://laptick.com/laptops/${r.laptop.slug}`)
+    .map((r, i) => `${i + 1}. ${r.laptop.name} | ${formatINR(r.laptop.price_inr)} (${month}) | ${r.cpu.label}, ${r.cpu.cores} cores | ${r.gpu.dedicated ? `${r.gpu.label}${r.laptop.gpu_tgp_watts ? ` ${r.laptop.gpu_tgp_watts}W` : ''}` : 'integrated graphics'} | ${r.laptop.ram_gb} GB RAM | ${r.laptop.weight_kg} kg | match ${r.matchPct}% | why: ${r.reasons[0] ?? ''} | weakness: ${r.weakness} | page: https://www.laptick.com/laptops/${r.laptop.slug}`)
     .join('\n')
 }

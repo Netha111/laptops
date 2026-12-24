@@ -43,7 +43,7 @@ function client() {
 
 const BRAND_NAME: Record<string, string> = { asus: 'ASUS', hp: 'HP', msi: 'MSI', dell: 'Dell', lenovo: 'Lenovo', acer: 'Acer', apple: 'Apple', samsung: 'Samsung', razer: 'Razer', gigabyte: 'Gigabyte' }
 
-export const SITE_URL = 'https://laptick.com'
+export const SITE_URL = 'https://www.laptick.com'
 
 export const getLaptops = unstable_cache(
   async (): Promise<Laptop[]> => {

@@ -122,7 +122,7 @@ async function generateChatResponse(
 
 ${productContext ? `\n## Laptops verified in stock on Amazon.in (use ONLY these):\n${productContext}` : ''}
 
-Rules: only recommend laptops from the list above, with the exact price shown. Never invent models, prices or specs. If nothing fits, say so and suggest raising the budget or using https://laptick.com/find-my-laptop. Link each pick to its laptick.com page.
+Rules: only recommend laptops from the list above, with the exact price shown. Never invent models, prices or specs. If nothing fits, say so and suggest raising the budget or using https://www.laptick.com/find-my-laptop. Link each pick to its laptick.com page.
 
 Keep responses concise (2-4 paragraphs max) unless asked for detail. Use bullet points for specs.`
 

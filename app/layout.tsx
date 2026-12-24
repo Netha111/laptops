@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   description:
     'Tell us what you do and your budget. Laptick picks the right laptop for you, explains every spec in plain words and shows prices in India. Free, no signup.',
   keywords: ['best laptop India', 'laptop buying guide', 'laptop recommendations India 2026'],
-  metadataBase: new URL('https://laptick.com'),
+  metadataBase: new URL('https://www.laptick.com'),
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://laptick.com',
+    url: 'https://www.laptick.com',
     siteName: 'Laptick',
   },
 }

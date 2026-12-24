@@ -2,7 +2,7 @@
 // Usage: node scripts/indexnow.mjs            -> submits every URL in the live sitemap
 //        node scripts/indexnow.mjs <url> ...  -> submits only those URLs
 const KEY = 'e82e079021cea52ddbfbc01e743a98b6'
-const HOST = 'laptick.com'
+const HOST = 'www.laptick.com'
 let urls = process.argv.slice(2)
 if (!urls.length) {
   const xml = await (await fetch('https://' + HOST + '/sitemap.xml')).text()

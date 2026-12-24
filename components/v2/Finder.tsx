@@ -301,8 +301,8 @@ function Results({
   ]
 
   const share = () => {
-    const lines = picks.filter((p) => p.r).map((p) => `${p.tag}: ${p.r!.laptop.name} (${formatINR(p.r!.laptop.price_inr)}) https://laptick.com/laptops/${p.r!.laptop.slug}`)
-    const text = `My laptop picks from Laptick for ${useLabel}${branchLabel ? ` (${branchLabel})` : ''}, budget ${budgetLabel}:\n${lines.join('\n')}\nFind yours: https://laptick.com/find-my-laptop`
+    const lines = picks.filter((p) => p.r).map((p) => `${p.tag}: ${p.r!.laptop.name} (${formatINR(p.r!.laptop.price_inr)}) https://www.laptick.com/laptops/${p.r!.laptop.slug}`)
+    const text = `My laptop picks from Laptick for ${useLabel}${branchLabel ? ` (${branchLabel})` : ''}, budget ${budgetLabel}:\n${lines.join('\n')}\nFind yours: https://www.laptick.com/find-my-laptop`
     track('share_whatsapp', { best: result.best?.laptop.slug ?? '' })
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank')
   }
