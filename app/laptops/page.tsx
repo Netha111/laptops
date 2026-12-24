@@ -1,45 +1,37 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
-import { getServiceClient } from '@/lib/supabase'
-import { LaptopsClient } from '@/components/LaptopsClient'
-import type { Laptop } from '@/types/laptop'
+import { getLaptops, lastChecked } from '@/lib/data'
+import { LaptopList } from '@/components/v2/LaptopList'
+import type { Category } from '@/lib/engine/score'
 
 export const metadata: Metadata = {
-  title: 'All Laptops — Browse by Brand, Use Case & Budget',
+  title: 'All Laptops in India: Compare by Budget and Use',
   description:
-    'Browse 100+ laptops available in India with full specs, expert reviews and Amazon prices. Filter by brand, use case and budget range.',
+    'Every laptop on Laptick scored for college, coding, engineering, gaming, editing and office use, with Indian prices and specs explained in plain words.',
+  alternates: { canonical: '/laptops' },
 }
 
-export const dynamic = 'force-dynamic'
-
-async function getLaptops(): Promise<Laptop[]> {
-  const { data } = await getServiceClient()
-    .from('laptops')
-    .select('*')
-    .eq('is_active', true)
-    .order('price_inr', { ascending: true })
-
-  return (data as Laptop[]) ?? []
+// Old URLs (?best_for=..., ?budget=...) still work and land on the right filter.
+const USE_MAP: Record<string, Category> = {
+  students: 'student', general: 'student', programming: 'coding', gaming: 'gaming',
+  'video-editing': 'editing', content: 'editing', 'ai-ml': 'ai', design: 'design', business: 'office',
+}
+const BUDGET_MAP: Record<string, number> = {
+  'budget-30k': 50000, 'budget-50k': 50000, 'budget-50k-1l': 100000, 'budget-1l-2l': 150000, 'budget-2l-plus': 0,
 }
 
-export default async function LaptopsPage() {
+export default async function LaptopsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const sp = await searchParams
   const laptops = await getLaptops()
-
+  const checked = lastChecked(laptops)
   return (
-    <div className="laptops-page laptops-agent-page">
-      <div className="mx-auto max-w-[1500px] px-3 py-4 sm:px-5 lg:px-6">
-        <Suspense fallback={<div className="p-8 text-center font-bold font-mono">Loading Laptop Catalog...</div>}>
-          <LaptopsClient laptops={laptops} />
-        </Suspense>
-
-        {laptops.length === 0 && (
-          <div className="rounded-[2rem] border border-dashed border-foreground/20 bg-white p-12 text-center text-muted-foreground shadow-sm">
-            <p className="text-5xl font-black text-foreground">0</p>
-            <p className="mt-2">Database is being populated. Check back soon.</p>
-          </div>
-        )}
+    <div className="lt-container py-8 sm:py-10">
+      <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">All laptops</h1>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {laptops.length} laptops scored for each use. Pick a budget and what you need it for.{checked ? ` Prices last checked ${checked}.` : ''}
+      </p>
+      <div className="mt-6">
+        <LaptopList laptops={laptops} initialUse={sp.best_for ? USE_MAP[sp.best_for] : undefined} initialBudget={sp.budget ? BUDGET_MAP[sp.budget] : undefined} />
       </div>
     </div>
   )
 }
-
