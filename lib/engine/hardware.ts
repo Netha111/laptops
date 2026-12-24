@@ -32,6 +32,13 @@ interface CpuRule extends CpuInfo {
 
 // Order matters: first match wins, most specific first.
 const CPU_RULES: CpuRule[] = [
+  { match: /Athlon Silver/i, label: 'AMD Athlon Silver', cores: 2, pCores: null, threads: 2, single: 40, multi: 12, klass: 'efficient' },
+  { match: /Ryzen 3 7335U/i, label: 'AMD Ryzen 3 7335U', cores: 4, pCores: null, threads: 8, single: 56, multi: 32, klass: 'efficient' },
+  { match: /Ryzen 7 7730U/i, label: 'AMD Ryzen 7 7730U', cores: 8, pCores: null, threads: 16, single: 62, multi: 58, klass: 'efficient' },
+  { match: /Ryzen 7 5825U/i, label: 'AMD Ryzen 7 5825U', cores: 8, pCores: null, threads: 16, single: 60, multi: 56, klass: 'efficient' },
+  { match: /Ryzen 5 150\b/i, label: 'AMD Ryzen 5 150', cores: 6, pCores: null, threads: 12, single: 72, multi: 56, klass: 'balanced' },
+  { match: /i5-12450H/i, label: 'Intel Core i5-12450H', cores: 8, pCores: 4, threads: 12, single: 70, multi: 52, klass: 'balanced' },
+  { match: /i5-1334U/i, label: 'Intel Core i5-1334U', cores: 10, pCores: 2, threads: 12, single: 68, multi: 42, klass: 'efficient' },
   { match: /M6/i, label: 'Apple M6', cores: 12, pCores: 6, threads: 12, single: 100, multi: 88, klass: 'apple' },
   { match: /Ultra 9 285H/i, label: 'Intel Core Ultra 9 285H', cores: 16, pCores: 6, threads: 16, single: 90, multi: 84, klass: 'performance' },
   { match: /Ultra 5 22[0-9]V/i, label: 'Intel Core Ultra 5 (Series 2, V)', cores: 8, pCores: 4, threads: 8, single: 80, multi: 52, klass: 'efficient' },

@@ -21,7 +21,7 @@ export interface SeoPage {
   input: FinderInput
   /** Existing blog guide that owns this topic (link instead of competing) */
   guide?: string
-  group: 'Budget' | 'Students' | 'People' | 'Use'
+  group: 'Budget' | 'Students' | 'People' | 'Use' | 'Brand'
 }
 
 const base = { software: [] as string[], stretch: false, carry: 'sometimes' as const, os: 'any' as const }
@@ -49,6 +49,66 @@ export const SEO_PAGES: SeoPage[] = [
   budgetPage(150000, '1.5 lakh', '₹1.5 Lakh', 'laptop-under-1-5-lakh'),
   budgetPage(200000, '2 lakh', '₹2 Lakh', 'laptop-under-2-lakh'),
 
+  {
+    slug: 'best-hp-laptop-under-50000',
+    group: 'Brand',
+    h1: 'Best HP laptop under ₹50,000',
+    title: 'Best HP Laptop Under ₹50,000 in India (50 thousand): Honest Picks',
+    description: 'The best HP laptops under ₹50,000 in India for students, home and office use, scored on real specs with prices, reasons and one honest weakness each.',
+    alsoSearched: 'hp laptop under 50000, hp laptop for students under 50000, hp 15s price',
+    intro: 'HP is one of the most trusted laptop brands in Indian homes, with service centres in most cities. These are the HP laptops under ₹50,000 that give you the most for your money right now.',
+    input: { ...base, brands: ['HP'], use: 'everyday', budget: 50000, stretch: true },
+  },
+  {
+    slug: 'best-hp-laptop-under-70000',
+    group: 'Brand',
+    h1: 'Best HP laptop under ₹70,000',
+    title: 'Best HP Laptop Under ₹70,000 in India: Pavilion, OmniBook and Victus Picks',
+    description: 'The best HP laptops under ₹70,000 in India for students, coders and professionals, ranked on processor, RAM, battery and weight.',
+    alsoSearched: 'hp laptop under 70000, hp pavilion price india, hp laptop for coding',
+    intro: 'Under ₹70,000 HP gives you 16 GB RAM, faster processors and better screens. These picks are ranked from real specs, with an honest weakness for each.',
+    input: { ...base, brands: ['HP'], use: 'college', branch: 'other', budget: 70000, stretch: true },
+  },
+  {
+    slug: 'best-dell-laptop-under-60000',
+    group: 'Brand',
+    h1: 'Best Dell laptop under ₹60,000',
+    title: 'Best Dell Laptop Under ₹60,000 in India (60 thousand): Inspiron and Vostro Picks',
+    description: 'The best Dell laptops under ₹60,000 in India, Inspiron and Vostro, scored for students, home and office use, with prices and honest weaknesses.',
+    alsoSearched: 'dell laptop under 60000, dell inspiron price india, dell vostro for office',
+    intro: 'Dell laptops are known in India for solid build and onsite warranty. These are the Dell models under ₹60,000 worth buying right now.',
+    input: { ...base, brands: ['Dell'], use: 'everyday', budget: 60000, stretch: true },
+  },
+  {
+    slug: 'best-dell-laptop-for-office-work',
+    group: 'Brand',
+    h1: 'Best Dell laptop for office work',
+    title: 'Best Dell Laptop for Office Work and Business in India',
+    description: 'The best Dell laptops for office work, Excel, Teams calls and business in India: reliable build, battery and 16 GB RAM, with current prices.',
+    alsoSearched: 'dell laptop for office use, dell vostro business laptop, dell laptop for working professionals',
+    intro: 'For office and business use, Dell Vostro and Inspiron laptops are a safe choice in India. These picks favour battery, reliability and RAM over gaming specs.',
+    input: { ...base, brands: ['Dell'], use: 'office', software: ['office', 'calls'], budget: 90000, stretch: true, priorities: ['battery'] },
+  },
+  {
+    slug: 'best-lenovo-laptop-under-50000',
+    group: 'Brand',
+    h1: 'Best Lenovo laptop under ₹50,000',
+    title: 'Best Lenovo Laptop Under ₹50,000 in India: IdeaPad Picks for Students and Home',
+    description: 'The best Lenovo laptops under ₹50,000 in India, IdeaPad and V-series, scored for students and home use with prices and honest weaknesses.',
+    alsoSearched: 'lenovo laptop under 50000, lenovo ideapad slim 3 price, lenovo laptop for students',
+    intro: 'Lenovo IdeaPads are among the best-selling laptops in India. These are the Lenovo models under ₹50,000 that are worth your money right now.',
+    input: { ...base, brands: ['Lenovo'], use: 'college', branch: 'other', budget: 50000, stretch: true },
+  },
+  {
+    slug: 'best-lenovo-laptop-for-students',
+    group: 'Brand',
+    h1: 'Best Lenovo laptop for students',
+    title: 'Best Lenovo Laptop for Students in India: IdeaPad, ThinkPad and LOQ Picks',
+    description: 'The best Lenovo laptops for college students in India, from budget IdeaPads to ThinkPads and LOQ gaming, scored on battery, weight and performance.',
+    alsoSearched: 'lenovo laptop for college students, lenovo ideapad for students, lenovo thinkpad for students india',
+    intro: 'From light IdeaPads for daily college use to LOQ for engineering and gaming, these are the Lenovo laptops that suit students best at each budget.',
+    input: { ...base, brands: ['Lenovo'], use: 'college', branch: 'cse', software: ['vscode'], budget: 90000, stretch: true, carry: 'daily' },
+  },
   {
     slug: 'laptop-for-btech-cse-students',
     group: 'Students',

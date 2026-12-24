@@ -171,6 +171,8 @@ export type OsAnswer = 'windows' | 'mac' | 'any'
 
 export interface FinderInput {
   priorities?: Priority[]
+  /** Limit to these brands (case-insensitive), used by brand landing pages */
+  brands?: string[]
   use: UseAnswer
   branch?: Branch
   software: string[]
@@ -254,6 +256,7 @@ const fmt = (n: number) => '₹' + n.toLocaleString('en-IN')
 
 function hardRuleFailure(a: Analysis, input: FinderInput): string | undefined {
   const l = a.laptop
+  if (input.brands?.length && !input.brands.some((b) => b.toLowerCase() === String(l.brand).toLowerCase())) return 'a different brand'
   if (input.os === 'windows' && l.os_support === 'macOS') return 'macOS only'
   if (input.os === 'mac' && l.os_support !== 'macOS') return 'not a Mac'
   for (const id of input.software) {

@@ -132,10 +132,7 @@
 
 body {
     @apply bg-background text-foreground;
-    background-image:
-      linear-gradient(110deg, color-mix(in srgb, var(--primary) 22%, transparent) 0%, transparent 28%),
-      linear-gradient(105deg, transparent 48%, color-mix(in srgb, var(--accent) 14%, transparent) 100%),
-      linear-gradient(180deg, var(--background) 0%, #fffffb 100%);
+    -webkit-tap-highlight-color: transparent;
   }
 
   html {

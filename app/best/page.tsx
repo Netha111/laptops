@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 const GROUPS = [
   { key: 'Budget', title: 'By budget' },
+  { key: 'Brand', title: 'By brand: HP, Dell, Lenovo' },
   { key: 'Students', title: 'For students, by branch' },
   { key: 'People', title: 'For work and home' },
   { key: 'Use', title: 'By use' },

@@ -30,6 +30,8 @@ function client() {
   return createClient(url, key, { auth: { persistSession: false } })
 }
 
+const BRAND_NAME: Record<string, string> = { asus: 'ASUS', hp: 'HP', msi: 'MSI', dell: 'Dell', lenovo: 'Lenovo', acer: 'Acer', apple: 'Apple', samsung: 'Samsung', razer: 'Razer', gigabyte: 'Gigabyte' }
+
 export const SITE_URL = 'https://laptick.com'
 
 export const getLaptops = unstable_cache(
@@ -43,6 +45,7 @@ export const getLaptops = unstable_cache(
       if (have.has(a.slug)) continue
       rows.push({ ...a, id: a.id ?? `add-${a.slug}`, is_active: true, last_updated: a.verified_at ?? '2026-12-24', created_at: a.verified_at ?? '2026-12-24' })
     }
+    for (const r of rows) r.brand = BRAND_NAME[String(r.brand).toLowerCase()] ?? r.brand
     return rows.sort((a, b) => a.price_inr - b.price_inr)
   },
   ['laptops-v3', DATA_VERSION],
