@@ -1,3 +1,5 @@
+// DISABLED 2026-12-25: this job auto-inserted unverified, AI-guessed laptops into the database.
+// New laptops are now added only after verification (scripts/merge-additions.mjs + scripts/verify-links.mjs).
 import { NextRequest, NextResponse } from 'next/server'
 import { getServiceClient } from '@/lib/supabase'
 import { GoogleGenAI } from '@google/genai'
