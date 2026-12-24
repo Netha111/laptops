@@ -16,7 +16,7 @@ const NAV = [
 function SiteHeader() {
   const pathname = usePathname()
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75">
+    <header className="sticky top-0 z-40 border-b bg-background shadow-[0_1px_0_0_var(--border)]">
       <div className="lt-container flex h-14 items-center gap-4">
         <Link href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight" aria-label="Laptick home">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-primary text-sm font-black text-primary-foreground">L</span>

@@ -44,7 +44,7 @@ export default async function HomePage() {
               No spec confusion. Tell us what you do, we pick 3 laptops and explain every spec in plain words: cores, graphics power, RAM, weight, battery.
             </p>
           </div>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
             <QuickPick />
             <GuidedDoor />
             <CheckLaptop items={searchItems} />
@@ -58,7 +58,7 @@ export default async function HomePage() {
       {/* Shelves */}
       <section className="lt-container py-10">
         <h2 className="text-2xl font-bold tracking-tight">Top picks right now</h2>
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
           {SHELVES.map((s) => {
             const picks = analysed
               .filter((a) => a.laptop.price_inr <= s.max)

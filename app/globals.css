@@ -2077,7 +2077,7 @@ body:has(.exact-animation-home) .ai-panel {
 /* ---------------- Laptick v2 additions ---------------- */
 .lt-container { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1rem; }
 @media (min-width: 640px) { .lt-container { padding-inline: 1.5rem; } }
-.lt-card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; }
+.lt-card { background: var(--card); border: 1px solid var(--border); border-radius: 1rem; min-width: 0; }
 .lt-chip { display: inline-flex; align-items: center; gap: .375rem; border: 1px solid var(--border); background: var(--card); border-radius: 999px; padding: .5rem .9rem; font-size: .875rem; font-weight: 500; transition: border-color .15s, background-color .15s, color .15s; cursor: pointer; user-select: none; }
 .lt-chip:hover { border-color: var(--primary); }
 .lt-chip[data-on="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
@@ -2102,3 +2102,6 @@ body:has(.exact-animation-home) .ai-panel {
 .lt-prose th { background: var(--muted); font-weight: 600; }
 .lt-prose blockquote { border-left: 3px solid var(--primary); padding-left: 1rem; color: var(--muted-foreground); margin: 1.25rem 0; }
 .lt-prose img { border-radius: .75rem; margin: 1rem 0; }
+
+/* Never allow sideways scrolling (clip keeps sticky header working, unlike hidden) */
+html, body { overflow-x: clip; max-width: 100%; }
