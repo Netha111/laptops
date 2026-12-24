@@ -3,11 +3,22 @@ import { createClient } from '@supabase/supabase-js'
 import type { Laptop } from '@/types/laptop'
 import verified from '@/data/laptops-verified.json'
 import added from '@/data/laptops-added.json'
+import linkFixes from '@/data/link-fixes.json'
 
 type Override = Partial<Laptop> & { slug: string }
 const OVERRIDES = new Map<string, Override>((verified as Override[]).map((o) => [o.slug, o]))
 // Cache key changes whenever the verified/added data files change, so stale lists are never served.
-const DATA_VERSION = String(JSON.stringify(verified).length + JSON.stringify(added).length * 7)
+const FIXES = new Map<string, Override>((linkFixes as Override[]).map((o) => [o.slug, o]))
+const DATA_VERSION = String(JSON.stringify(verified).length + JSON.stringify(added).length * 7 + JSON.stringify(linkFixes).length * 13)
+
+/** Latest Amazon link check (data/link-fixes.json) wins over everything else. */
+function applyFix(l: Laptop): Laptop {
+  const o = FIXES.get(l.slug)
+  if (!o) return l
+  const out = { ...l } as Record<string, unknown>
+  for (const [k, v] of Object.entries(o)) if (v !== null && v !== undefined) out[k] = v
+  return out as unknown as Laptop
+}
 
 /** Apply verified prices, links, images and spec fixes on top of the DB row. */
 function applyOverride(l: Laptop): Laptop {
@@ -46,7 +57,7 @@ export const getLaptops = unstable_cache(
       rows.push({ ...a, id: a.id ?? `add-${a.slug}`, is_active: true, last_updated: a.verified_at ?? '2026-12-24', created_at: a.verified_at ?? '2026-12-24' })
     }
     for (const r of rows) r.brand = BRAND_NAME[String(r.brand).toLowerCase()] ?? r.brand
-    return rows.sort((a, b) => a.price_inr - b.price_inr)
+    return rows.map(applyFix).sort((a, b) => a.price_inr - b.price_inr)
   },
   ['laptops-v3', DATA_VERSION],
   { revalidate: 3600, tags: ['laptops'] }
@@ -54,7 +65,7 @@ export const getLaptops = unstable_cache(
 
 /** Laptops that can be recommended right now (excludes discontinued). */
 export async function getBuyableLaptops(): Promise<Laptop[]> {
-  return (await getLaptops()).filter((l) => l.availability !== 'discontinued')
+  return (await getLaptops()).filter((l) => l.availability !== 'discontinued' && l.availability !== 'not_found' && l.availability !== 'out_of_stock')
 }
 
 export async function getLaptop(slug: string): Promise<Laptop | null> {

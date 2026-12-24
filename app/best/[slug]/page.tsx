@@ -34,6 +34,8 @@ export default async function BestPage({ params }: { params: Promise<{ slug: str
   const checked = lastChecked(laptops)
   const result = rankForUser(laptops, page.input)
   const top = result.all.slice(0, 5)
+  const month = new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+  const label = page.h1.replace(/^Best /, '').toLowerCase()
 
   // "What to expect at this budget" facts, computed from live data
   const inBudget = laptops.filter((l) => l.price_inr <= page.input.budget)
@@ -107,8 +109,53 @@ export default async function BestPage({ params }: { params: Promise<{ slug: str
       <div className="mt-4 max-w-3xl">
         <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{page.h1}</h1>
         <p className="mt-2 text-sm text-muted-foreground">By Chandan, Laptick{checked ? ` · Prices checked ${checked}` : ''}</p>
+        {top.length > 0 && (
+          <div className="mt-5 rounded-2xl border-l-4 border-primary bg-accent/40 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-primary">Quick answer · updated {month}</p>
+            <p className="mt-1 leading-relaxed">
+              The best {label} right now is the <strong>{top[0].laptop.name}</strong> at <strong>{formatINR(top[0].laptop.price_inr)}</strong>.
+              {top[1] && <> Also consider the {top[1].laptop.name} ({formatINR(top[1].laptop.price_inr)})</>}
+              {top[2] && <> and the {top[2].laptop.name} ({formatINR(top[2].laptop.price_inr)})</>}.
+              {' '}{top[0].reasons[0]}
+            </p>
+          </div>
+        )}
         <p className="mt-4 text-lg leading-relaxed">{page.intro}</p>
       </div>
+
+      {top.length > 0 && (
+        <div className="mt-6 overflow-x-auto rounded-2xl border">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <caption className="sr-only">{page.h1}: comparison of top picks, {month}</caption>
+            <thead className="bg-muted text-xs uppercase tracking-wider text-muted-foreground">
+              <tr>
+                <th className="px-3 py-2">#</th>
+                <th className="px-3 py-2">Laptop</th>
+                <th className="px-3 py-2">Price</th>
+                <th className="px-3 py-2">Processor</th>
+                <th className="px-3 py-2">RAM</th>
+                <th className="px-3 py-2">Graphics</th>
+                <th className="px-3 py-2">Weight</th>
+                <th className="px-3 py-2">Match</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y">
+              {top.map((r, i) => (
+                <tr key={r.laptop.id}>
+                  <td className="px-3 py-2 font-bold">{i + 1}</td>
+                  <td className="px-3 py-2 font-medium"><Link href={`/laptops/${r.laptop.slug}`} className="hover:text-primary">{r.laptop.name}</Link></td>
+                  <td className="px-3 py-2 whitespace-nowrap font-semibold">{formatINR(r.laptop.price_inr)}</td>
+                  <td className="px-3 py-2">{r.cpu.label} ({r.cpu.cores} cores)</td>
+                  <td className="px-3 py-2 whitespace-nowrap">{r.laptop.ram_gb} GB</td>
+                  <td className="px-3 py-2">{r.gpu.dedicated ? `${r.gpu.label.replace('NVIDIA ', '')}${r.laptop.gpu_tgp_watts ? ` ${r.laptop.gpu_tgp_watts}W` : ''}` : 'Integrated'}</td>
+                  <td className="px-3 py-2 whitespace-nowrap">{r.laptop.weight_kg} kg</td>
+                  <td className="px-3 py-2 whitespace-nowrap">{r.matchPct}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       <div className="mt-6 flex flex-col gap-3 rounded-2xl border bg-accent/50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm font-medium">Want picks for your exact needs? Answer 5 quick questions.</p>
@@ -190,7 +237,7 @@ export default async function BestPage({ params }: { params: Promise<{ slug: str
         </div>
       </section>
 
-      <p className="mt-10 text-xs text-muted-foreground">Rankings come only from specs; brands cannot pay for a place. Store links may be affiliate links. <Link href="/about" className="underline">How we score</Link></p>
+      <p className="mt-10 text-xs text-muted-foreground">Rankings come only from specs and current prices. Store links may be affiliate links. <Link href="/about" className="underline">How we score</Link></p>
     </article>
   )
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { getLaptops, lastChecked } from '@/lib/data'
+import { getBuyableLaptops as getLaptops, lastChecked } from '@/lib/data'
 import { LaptopList } from '@/components/v2/LaptopList'
 import type { Category } from '@/lib/engine/score'
 

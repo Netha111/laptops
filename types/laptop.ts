@@ -57,7 +57,7 @@ export interface Laptop {
   verified_at?: string
   /** Fields not listed by the brand; filled with a cautious default */
   assumed?: string[]
-  availability?: 'available' | 'discontinued' | 'not_found'
+  availability?: 'available' | 'discontinued' | 'not_found' | 'out_of_stock'
   price_source?: string | null
   successor?: { name: string; price_inr: number | null; url: string | null } | null
 }

@@ -63,6 +63,7 @@ function SiteFooter() {
             <li><Link href="/find-my-laptop" className="hover:text-foreground">Find my laptop</Link></li>
             <li><Link href="/best" className="hover:text-foreground">Best laptops by budget</Link></li>
             <li><Link href="/laptops" className="hover:text-foreground">All laptops</Link></li>
+            <li><Link href="/laptop-prices-india" className="hover:text-foreground">Laptop prices in India</Link></li>
             <li><Link href="/blog" className="hover:text-foreground">Buying guides</Link></li>
             <li><Link href="/understanding" className="hover:text-foreground">Specs explained</Link></li>
           </ul>
@@ -71,7 +72,7 @@ function SiteFooter() {
           <p className="font-semibold">Trust</p>
           <ul className="space-y-1.5 text-muted-foreground">
             <li><Link href="/about" className="hover:text-foreground">How we pick laptops</Link></li>
-            <li>Brands can sponsor content. They can never buy a ranking.</li>
+            <li><Link href="/understanding" className="hover:text-foreground">Specs explained simply</Link></li>
           </ul>
         </div>
       </div>

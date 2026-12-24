@@ -1,0 +1,15 @@
+[
+  { "slug": "acer-swift-go-14-ai", "price_inr": 79990, "price_source": "Amazon.in, 25 Dec 2026" },
+  { "slug": "acer-aspire-15-as15-42-ryzen-3-7330u-16gb", "affiliate_amazon_in": "https://www.amazon.in/dp/B0HSXNJL69", "price_inr": 49990, "image_url": "https://m.media-amazon.com/images/I/71XwHRtc0hL._SL1500_.jpg", "price_source": "Amazon.in, 25 Dec 2026" },
+  { "slug": "asus-vivobook-go-14-e1404fa-ryzen-3-30-8gb", "affiliate_amazon_in": "https://www.amazon.in/dp/B09BB76YXG", "price_inr": 48900, "image_url": "https://m.media-amazon.com/images/I/719BkOWA2uL._SL1500_.jpg", "price_source": "Amazon.in, 25 Dec 2026" },
+  { "slug": "lenovo-ideapad-slim-1-15alc7-ryzen-5-5500u-8gb", "affiliate_amazon_in": "https://www.amazon.in/dp/B0CWRQV69R", "price_inr": 55400, "image_url": "https://m.media-amazon.com/images/I/71xHNSCyRsL._SL1500_.jpg", "price_source": "Amazon.in, 25 Dec 2026" },
+  { "slug": "lenovo-loq-15iax9", "name": "Lenovo LOQ 15 (i7-13650HX, RTX 4050)", "cpu_model": "Core i7-13650HX", "affiliate_amazon_in": "https://www.amazon.in/dp/B0G3B47HZF", "price_inr": 143000, "image_url": "https://m.media-amazon.com/images/I/8107BhtbdyL._SL1500_.jpg", "price_source": "Amazon.in, 25 Dec 2026" },
+  { "slug": "dell-xps-13-2026", "availability": "out_of_stock" },
+  { "slug": "asus-vivobook-s14-flip-tp3402va-i5-13420h-16gb-512gb", "availability": "out_of_stock" },
+  { "slug": "asus-expertbook-p1-p1503cvay-core-3-100u-8gb", "availability": "out_of_stock" },
+  { "slug": "hp-victus-15-rtx5060", "availability": "out_of_stock" },
+  { "slug": "hp-omnibook-5-ryzen-ai-350", "availability": "out_of_stock" },
+  { "slug": "dell-inspiron-15-5630", "availability": "out_of_stock" },
+  { "slug": "lenovo-ideapad-flex-5-14iru8-i3-1315u-8gb-512gb", "availability": "out_of_stock" },
+  { "slug": "lenovo-ideapad-slim-5-16iah8-i5-12450h-16gb-512gb", "availability": "out_of_stock" }
+]

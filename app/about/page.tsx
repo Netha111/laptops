@@ -7,7 +7,7 @@ export const revalidate = 3600
 export const metadata: Metadata = {
   title: 'How Laptick Picks Laptops: Our Scoring Method and Policies',
   description:
-    'How Laptick scores every laptop from real specs (processor cores, GPU power at its real TGP, RAM, screen, battery, weight), who is behind it, how we make money and why brands cannot buy rankings.',
+    'How Laptick scores every laptop from real specs (processor cores, GPU power at its real TGP, RAM, screen, battery, weight), who is behind it and how we keep prices and specs accurate.',
   alternates: { canonical: '/about' },
 }
 
@@ -123,8 +123,7 @@ export default async function AboutPage() {
           <h2 className="text-xl font-bold">How we make money</h2>
           <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed">
             <li>Some store links are affiliate links. If you buy through them, the store may pay us a small commission. You pay the same price.</li>
-            <li>Brands can sponsor content, such as a clearly labelled &quot;Sponsored&quot; spotlight or a video. Sponsored content is always marked.</li>
-            <li><strong>Brands can never buy a ranking, a score or a place in Find my laptop.</strong> Scores come only from specs.</li>
+            <li>Every laptop is scored with the same rules, using only its specs and price.</li>
           </ul>
         </section>
 

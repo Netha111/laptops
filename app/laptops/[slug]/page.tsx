@@ -58,10 +58,14 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
   const [c1] = topCategories(a)
   const checked = lastChecked([l])
   const gone = l.availability === 'discontinued' || l.availability === 'not_found'
+  const oos = l.availability === 'out_of_stock'
+  const month = new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+  const weakest = rows.slice().sort((x, y) => x.percentile - y.percentile)[0]
+  const strongest = rows.slice().sort((x, y) => y.percentile - x.percentile)[0]
 
   // Door 3: better or cheaper options in the same price range for its best use
   const alternatives = all
-    .filter((x) => x.id !== l.id && x.availability !== 'discontinued' && x.price_inr >= l.price_inr * 0.8 && x.price_inr <= l.price_inr * 1.15)
+    .filter((x) => x.id !== l.id && (!x.availability || x.availability === 'available') && x.price_inr >= l.price_inr * 0.8 && x.price_inr <= l.price_inr * 1.15)
     .map(analyse)
     .filter((x) => x.fit[c1] >= a.fit[c1] - 3)
     .sort((x, y) => y.fit[c1] - x.fit[c1] || x.laptop.price_inr - y.laptop.price_inr)
@@ -104,7 +108,8 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
       description: shortVerdict(a),
       review: {
         '@type': 'Review',
-        author: { '@type': 'Organization', name: 'Laptick' },
+        author: { '@type': 'Person', name: 'Chandan', url: `${SITE_URL}/about` },
+        publisher: { '@type': 'Organization', name: 'Laptick', url: SITE_URL },
         reviewRating: { '@type': 'Rating', ratingValue: outOf10(a.fit[c1]), bestRating: '10', worstRating: '0' },
         reviewBody: `${shortVerdict(a)} Weak spot: ${rows.slice().sort((x, y) => x.percentile - y.percentile)[0]?.label.toLowerCase()}.`,
       },
@@ -112,7 +117,7 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
         '@type': 'Offer',
         priceCurrency: 'INR',
         price: l.price_inr,
-        availability: gone ? 'https://schema.org/Discontinued' : 'https://schema.org/InStock',
+        availability: gone ? 'https://schema.org/Discontinued' : oos ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
         url: `${SITE_URL}/laptops/${l.slug}`,
       },
     },
@@ -157,6 +162,13 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
         </div>
       )}
 
+      {oos && (
+        <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+          <p className="font-semibold">Out of stock on Amazon right now.</p>
+          <p className="mt-1">It may come back soon. Meanwhile, see the options below or <Link href="/find-my-laptop" className="font-semibold underline">find the right laptop for you</Link>.</p>
+        </div>
+      )}
+
       {/* Top: image + verdict */}
       <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
         <div className="lt-card aspect-[4/3] overflow-hidden bg-white p-6">
@@ -173,11 +185,14 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
           <div className="mt-5 rounded-2xl border-2 border-primary/30 bg-accent/50 p-4">
             <div className="flex items-center gap-2">
               <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${gone ? 'bg-slate-500 text-white' : betterExists ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white'}`}>
-                {gone ? 'No longer sold' : betterExists ? 'Good, but see better options below' : verdictLabel}
+                {gone ? 'No longer sold' : oos ? 'Out of stock' : betterExists ? 'Good, but see better options below' : verdictLabel}
               </span>
               <span className="text-xs font-medium text-muted-foreground">Laptick verdict</span>
             </div>
             <p className="mt-2 font-medium">{shortVerdict(a)}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {gone ? `Last known price ${formatINR(l.price_inr)}.` : `Costs ${formatINR(l.price_inr)} (${month}).`} Strongest point: {strongest.label.toLowerCase()} ({strongest.value}). Weakest point: {weakest.label.toLowerCase()} ({weakest.value}).
+            </p>
           </div>
 
           <div className="mt-4 space-y-2">
@@ -187,7 +202,7 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
                   See the replacement: {l.successor.name}
                 </a>
               ) : null
-            ) : (
+            ) : oos ? null : (
               <BuyButton url={l.affiliate_amazon_in} slug={l.slug} price={l.price_inr} placement="laptop_top" />
             )}
             <Link href="/find-my-laptop" className="block rounded-xl border px-4 py-2.5 text-center text-sm font-semibold hover:border-primary">
@@ -200,6 +215,33 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
           </p>
         </div>
       </div>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Key specs at a glance</h2>
+        <div className="mt-4 overflow-hidden rounded-2xl border">
+          <table className="w-full text-left text-sm">
+            <caption className="sr-only">{l.name} key specifications</caption>
+            <tbody className="divide-y">
+              {[
+                ['Price', gone ? `${formatINR(l.price_inr)} (last known)` : `${formatINR(l.price_inr)} (${month})`],
+                ['Processor', `${a.cpu.label}, ${a.cpu.cores} cores${a.cpu.pCores ? ` (${a.cpu.pCores} performance)` : ''}, ${a.cpu.threads} threads`],
+                ['Graphics', a.gpu.dedicated ? `${a.gpu.label}${l.gpu_tgp_watts ? ` at ${l.gpu_tgp_watts}W TGP` : ''}${a.gpu.vramGb ? `, ${a.gpu.vramGb} GB VRAM` : ''}` : a.gpu.label],
+                ['RAM', `${l.ram_gb} GB ${l.ram_type}${a.ramSoldered ? ' (soldered, not upgradable)' : ' (upgradable)'}`],
+                ['Storage', `${l.storage_gb >= 1000 ? `${l.storage_gb / 1000} TB` : `${l.storage_gb} GB`} ${l.storage_type} SSD`],
+                ['Display', `${l.display_size}" ${l.display_type}, ${(l.assumed ?? []).includes('display_hz') ? 'refresh not listed' : `${l.display_hz} Hz`}, ${(l.assumed ?? []).includes('display_nits') ? 'brightness not listed' : `${l.display_nits} nits`}`],
+                ['Battery', (l.assumed ?? []).includes('battery_wh') ? 'Not listed by the brand' : `${l.battery_wh} Wh`],
+                ['Weight', `${l.weight_kg} kg`],
+                ['Operating system', l.os_support === 'macOS' ? 'macOS' : 'Windows'],
+              ].map(([k, v]) => (
+                <tr key={k}>
+                  <th scope="row" className="w-36 bg-muted/50 px-4 py-2.5 font-medium text-muted-foreground">{k}</th>
+                  <td className="px-4 py-2.5">{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {/* Pros / cons from the editorial data */}
       {(l.pros || l.cons) && (

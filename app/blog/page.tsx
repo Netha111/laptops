@@ -59,7 +59,7 @@ export default async function BlogPage() {
   return (
     <div className="lt-container py-8 sm:py-12">
       <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Laptop buying guides</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">Plain-language guides for buying a laptop in India. No jargon, no sponsored rankings.</p>
+      <p className="mt-2 max-w-2xl text-muted-foreground">Plain-language guides for buying a laptop in India. No jargon, just clear answers.</p>
 
       {posts.length > 0 && (
         <section className="mt-8">

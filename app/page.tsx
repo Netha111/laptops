@@ -25,7 +25,7 @@ const SHELVES: { title: string; cat: Category; max: number; min?: number }[] = [
 export default async function HomePage() {
   const [laptops, posts] = await Promise.all([getLaptops(), getPosts().catch(() => [])])
   const checked = lastChecked(laptops)
-  const analysed = laptops.filter((l) => l.availability !== 'discontinued').map(analyse)
+  const analysed = laptops.filter((l) => !l.availability || l.availability === 'available').map(analyse)
   const searchItems = laptops.map((l) => ({ slug: l.slug, name: l.name, price: l.price_inr }))
 
   return (
@@ -94,6 +94,7 @@ export default async function HomePage() {
       {/* Popular searches: internal links to landing pages */}
       <section className="lt-container py-4">
         <h2 className="text-lg font-bold">Popular searches</h2>
+        <p className="mt-1 text-sm text-muted-foreground">New: <Link href="/laptop-prices-india" className="font-semibold text-primary">Laptop prices in India this month</Link>, the cheapest laptops by type and how much prices rose in 2026.</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {SEO_PAGES.map((p) => (
             <Link key={p.slug} href={`/best/${p.slug}`} className="rounded-full border px-3 py-1.5 text-sm text-muted-foreground transition hover:border-primary hover:text-foreground">

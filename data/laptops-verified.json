@@ -22,7 +22,8 @@
     "cpu_model": "Core i7-1360P",
     "ram_type": "LPDDR5",
     "display_size": 16,
-    "weight_kg": 1.85
+    "weight_kg": 1.85,
+    "price_june_2026": 58900
   },
   {
     "slug": "dell-inspiron-16-rtx4060",
@@ -50,7 +51,8 @@
     "display_nits": 300,
     "display_color_gamut": 63,
     "battery_wh": 59,
-    "weight_kg": 1.79
+    "weight_kg": 1.79,
+    "price_june_2026": 85000
   },
   {
     "slug": "lenovo-yoga-9i-oled",
@@ -161,7 +163,8 @@
     "price_source": "Amazon.in (live page, 24 Dec 2026)",
     "affiliate_amazon_in": "https://www.amazon.in/dp/B0DG2GCTD7",
     "image_url": "https://m.media-amazon.com/images/I/718UBZxpxrL._SL1500_.jpg",
-    "weight_kg": 1.59
+    "weight_kg": 1.59,
+    "price_june_2026": 45990
   },
   {
     "slug": "hp-pavilion-x360-14-touchscreen",
@@ -187,7 +190,8 @@
     "image_url": "https://m.media-amazon.com/images/I/71D2EbViX0L._SL1500_.jpg",
     "cpu_model": "Snapdragon X Plus X1P-42-100",
     "gpu_model": "Qualcomm Adreno",
-    "display_size": 14.5
+    "display_size": 14.5,
+    "price_june_2026": 75730
   },
   {
     "slug": "asus-tuf-gaming-f16",
@@ -223,7 +227,8 @@
     "price_inr": 159890,
     "price_source": "Amazon.in via Smartprix (last changed 18 Dec 2026; Amazon live page shows same)",
     "affiliate_amazon_in": "https://www.amazon.in/dp/B0FNQYPBT9",
-    "image_url": "https://m.media-amazon.com/images/I/81PaO9Q1WFL._SL1500_.jpg"
+    "image_url": "https://m.media-amazon.com/images/I/81PaO9Q1WFL._SL1500_.jpg",
+    "price_june_2026": 109990
   },
   {
     "slug": "lenovo-legion-5",
@@ -283,7 +288,8 @@
     "price_inr": 48042,
     "price_source": "Amazon.in (seen 24 Dec 2026, In stock, MRP 72,990)",
     "affiliate_amazon_in": "https://www.amazon.in/dp/B09BB6DTW9",
-    "image_url": "https://m.media-amazon.com/images/I/817JdBvUQTL._SL1500_.jpg"
+    "image_url": "https://m.media-amazon.com/images/I/817JdBvUQTL._SL1500_.jpg",
+    "price_june_2026": 50990
   },
   {
     "slug": "hp-victus-15-fb1101tx",
@@ -305,7 +311,8 @@
     "price_source": "Amazon.in (seen 24 Dec 2026, In stock, MRP 99,990)",
     "affiliate_amazon_in": "https://www.amazon.in/dp/B0F9YFTS75",
     "image_url": "https://m.media-amazon.com/images/I/71GI0RNH4pL._SL1500_.jpg",
-    "cpu_model": "Core Ultra 5 225H"
+    "cpu_model": "Core Ultra 5 225H",
+    "price_june_2026": 75990
   },
   {
     "slug": "lenovo-slim-5-pro-16",
@@ -346,7 +353,8 @@
     "display_hz": 165,
     "display_color_gamut": 133,
     "battery_wh": 82,
-    "weight_kg": 1.9
+    "weight_kg": 1.9,
+    "price_june_2026": 109999
   },
   {
     "slug": "macbook-air-m5-15",
@@ -355,7 +363,8 @@
     "price_inr": 155990,
     "price_source": "Flipkart (seen 24 Dec 2026, MRP 1,79,900); Amazon.in Rs 1,61,900",
     "affiliate_amazon_in": "https://www.amazon.in/dp/B0GR1528P7",
-    "image_url": "https://m.media-amazon.com/images/I/716M8uhjvSL._SL1500_.jpg"
+    "image_url": "https://m.media-amazon.com/images/I/716M8uhjvSL._SL1500_.jpg",
+    "price_june_2026": 119900
   },
   {
     "slug": "lenovo-thinkpad-x1-carbon-core-ultra",
@@ -411,7 +420,8 @@
     "display_nits": 300,
     "display_color_gamut": 63,
     "battery_wh": 50,
-    "weight_kg": 1.59
+    "weight_kg": 1.59,
+    "price_june_2026": 52000
   },
   {
     "slug": "hp-victus-15-rtx5060",
@@ -420,7 +430,8 @@
     "price_inr": 129990,
     "price_source": "Amazon.in price widget on TechStoriesIndia (updated 24 Dec 2026, item currently unavailable)",
     "affiliate_amazon_in": "https://www.amazon.in/dp/B0G3VKS29Q",
-    "image_url": "https://m.media-amazon.com/images/I/7151OUMSUaL._SL1500_.jpg"
+    "image_url": "https://m.media-amazon.com/images/I/7151OUMSUaL._SL1500_.jpg",
+    "price_june_2026": 65990
   },
   {
     "slug": "dell-inspiron-14-plus-rtx4050",
@@ -566,7 +577,8 @@
     "price_inr": 139990,
     "price_source": "Flipkart (confirmed by Smartprix: Rs 1,39,990, up 6% in last month, changed 23 Dec 2026)",
     "affiliate_amazon_in": "https://www.flipkart.com/lenovo-loq-intel-core-i7-12th-gen-12650hx-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-4050-6gb-gddr6-144-hz-15iax9e-gaming-laptop/p/itm3c923dd73a353?pid=COMHGAKFDXE92HUG",
-    "image_url": "https://cdn1.smartprix.com/rx-iiEZFvu7u-w1200-h1200/iEZFvu7u.webp"
+    "image_url": "https://cdn1.smartprix.com/rx-iiEZFvu7u-w1200-h1200/iEZFvu7u.webp",
+    "price_june_2026": 70000
   },
   {
     "slug": "dell-xps-13-2026",
@@ -575,7 +587,8 @@
     "price_inr": 94990,
     "price_source": "Reliance Digital (from search snippet, page updated 14 Aug 2026; MRP Rs 1,19,725)",
     "affiliate_amazon_in": "https://www.reliancedigital.in/product/dell-new-xps-13-ai-enabled-laptop-series-3-intel-core-5-320-intel-graphics-16gb-lpddr5x-ram-512gb-ssd-3404-cm-134-inch-touchscreen-infinityedge-25k-30-120hz-500nits-backlit-keyboard-windows-11-home-ms-office-2024-sky-dx13260-ms7d6u-10332167",
-    "image_url": "https://cdn1.smartprix.com/rx-imufFqaqN-w1200-h1200/mufFqaqN.webp"
+    "image_url": "https://cdn1.smartprix.com/rx-imufFqaqN-w1200-h1200/mufFqaqN.webp",
+    "price_june_2026": 79999
   },
   {
     "slug": "macbook-air-m4-13",

@@ -382,7 +382,7 @@ function Results({
       </details>
 
       <p className="mt-4 text-xs text-muted-foreground">
-        How we pick: every laptop gets scored on processor speed and cores, graphics power at its real wattage (TGP), RAM, screen, battery and weight, weighted for what you told us. Brands cannot pay for these results. <Link href="/about" className="underline">Full method</Link>
+        How we pick: every laptop gets scored on processor speed and cores, graphics power at its real wattage (TGP), RAM, screen, battery and weight, weighted for what you told us. <Link href="/about" className="underline">Full method</Link>
       </p>
     </div>
   )
