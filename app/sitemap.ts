@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getLaptops, getPosts, SITE_URL } from '@/lib/data'
+import { SEO_PAGES } from '@/lib/seo-pages'
 
 export const revalidate = 3600
 
@@ -16,6 +17,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/understanding`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/about`, changeFrequency: 'monthly', priority: 0.5 },
   ]
+  pages.push({ url: `${SITE_URL}/best`, lastModified: dataDate, changeFrequency: 'weekly', priority: 0.9 })
+  for (const p of SEO_PAGES) pages.push({ url: `${SITE_URL}/best/${p.slug}`, lastModified: dataDate, changeFrequency: 'weekly', priority: 0.85 })
   for (const l of laptops) {
     pages.push({ url: `${SITE_URL}/laptops/${l.slug}`, lastModified: new Date(l.last_updated), changeFrequency: 'weekly', priority: 0.8 })
   }

@@ -1,0 +1,235 @@
+[
+  {
+    "slug": "dell-inspiron-15-ryzen5",
+    "status": "discontinued",
+    "price_inr": 61990,
+    "price_source_url": "https://www.smartprix.com/laptops/dell-inspiron-15-3535-laptop-amd-ryzen-r5-ppd1chdo3kuc",
+    "price_source_name": "Smartprix (last listed price, Out of Stock at all stores, changed 18 Dec 2026)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-id3vmGDCe-w1200-h1200/d3vmGDCe.webp",
+    "spec_fixes": {
+      "battery_wh": 41,
+      "ram_type": "DDR4"
+    },
+    "sources": {
+      "battery_wh": "https://www.smartprix.com/laptops/dell-inspiron-15-3535-laptop-amd-ryzen-r5-ppd1chdo3kuc",
+      "ram_type": "https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-5-7530u.html"
+    },
+    "successor": {
+      "name": "Dell 15 (2026) DC15255, Ryzen 5 7530U / 16GB / 512GB, 15.6in FHD",
+      "price_inr": 79549,
+      "url": "https://www.flipkart.com/dell-15-2026-amd-ryzen-5-hexa-core-7530u-16-gb-512-gb-ssd-windows-11-home-dc15255-thin-light-laptop/p/itmd20ac87f34826?pid=COMHDWZ6CMGSZFHJ"
+    },
+    "confidence": "medium",
+    "notes": "Inspiron 15 3535 (R5 7530U/16GB/512GB) is Out of Stock on Smartprix (Flipkart and second store both OOS); not found on Amazon.in or Flipkart search. Dell dropped the Inspiron name; the same CPU/RAM/SSD config now sells as 'Dell 15 (2026) DC15255' at Rs 79,549 on Flipkart (24 Dec 2026, MRP 89,949, '6 left'). Old Amazon short link not verified. Smartprix lists 41 Wh 3-cell battery for the India SKU (54 Wh was an optional battery elsewhere). The Ryzen 5 7530U supports only DDR4, so DDR5 is wrong. Display nits (DB 260) not verified; Dell usually quotes 250 nits for this panel."
+  },
+  {
+    "slug": "lenovo-loq-15iax9",
+    "status": "available",
+    "price_inr": 139990,
+    "price_source_url": "https://www.flipkart.com/lenovo-loq-intel-core-i7-12th-gen-12650hx-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-4050-6gb-gddr6-144-hz-15iax9e-gaming-laptop/p/itm3c923dd73a353?pid=COMHGAKFDXE92HUG",
+    "price_source_name": "Flipkart (confirmed by Smartprix: Rs 1,39,990, up 6% in last month, changed 23 Dec 2026)",
+    "buy_url": "https://www.flipkart.com/lenovo-loq-intel-core-i7-12th-gen-12650hx-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-4050-6gb-gddr6-144-hz-15iax9e-gaming-laptop/p/itm3c923dd73a353?pid=COMHGAKFDXE92HUG",
+    "image_url": "https://cdn1.smartprix.com/rx-iiEZFvu7u-w1200-h1200/iEZFvu7u.webp",
+    "spec_fixes": {},
+    "sources": {
+      "price": "https://www.smartprix.com/laptops/lenovo-loq-15iax9e-83lk00d9in-gaming-laptop-ppd1f6w56il6"
+    },
+    "successor": null,
+    "confidence": "high",
+    "notes": "Exact config is the LOQ 15IAX9E 83LK00D9IN (i7-12650HX / RTX 4050 6GB / 16GB DDR5-4800 / 512GB / 15.6in 144Hz). Flipkart shows Rs 1,39,990 (MRP 1,60,000; 'Buy at' Rs 1,35,990 with bank offers). Not sold on Amazon.in by an official seller (only a US import listing B0DQ163FR3 with 2TB SSD at Rs 1,75,000, not recommended). The price has roughly doubled from our Rs 70,000 because of the 2026 memory price surge. Battery, weight and TGP not re-verified (Smartprix's 1.77 kg is obviously wrong, so no fix applied)."
+  },
+  {
+    "slug": "dell-xps-13-2026",
+    "status": "available",
+    "price_inr": 94990,
+    "price_source_url": "https://www.reliancedigital.in/product/dell-new-xps-13-ai-enabled-laptop-series-3-intel-core-5-320-intel-graphics-16gb-lpddr5x-ram-512gb-ssd-3404-cm-134-inch-touchscreen-infinityedge-25k-30-120hz-500nits-backlit-keyboard-windows-11-home-ms-office-2024-sky-dx13260-ms7d6u-10332167",
+    "price_source_name": "Reliance Digital (from search snippet, page updated 14 Aug 2026; MRP Rs 1,19,725)",
+    "buy_url": "https://www.reliancedigital.in/product/dell-new-xps-13-ai-enabled-laptop-series-3-intel-core-5-320-intel-graphics-16gb-lpddr5x-ram-512gb-ssd-3404-cm-134-inch-touchscreen-infinityedge-25k-30-120hz-500nits-backlit-keyboard-windows-11-home-ms-office-2024-sky-dx13260-ms7d6u-10332167",
+    "image_url": "https://cdn1.smartprix.com/rx-imufFqaqN-w1200-h1200/mufFqaqN.webp",
+    "spec_fixes": {
+      "cpu_model": "Intel Core 5 320",
+      "display_size": 13.4,
+      "display_type": "IPS",
+      "display_hz": 120,
+      "display_nits": 500,
+      "display_color_gamut": "100% DCI-P3",
+      "weight_kg": 1.0
+    },
+    "sources": {
+      "cpu_model": "https://www.fonearena.com/blog/488424/dell-xps-13-dell-14s-16s-alienware-15-price-india-features.html",
+      "display": "https://www.fonearena.com/blog/488424/dell-xps-13-dell-14s-16s-alienware-15-price-india-features.html",
+      "weight_kg": "https://www.smartprix.com/laptops/dell-xps-13-2026-laptop-intel-core-series-ppd1134i3nmk",
+      "battery_confirm": "https://www.smartprix.com/laptops/dell-xps-13-2026-laptop-intel-core-series-ppd1134i3nmk"
+    },
+    "successor": null,
+    "confidence": "low",
+    "notes": "The 2026 XPS 13 (DX13260) launched in India in July 2026 at Rs 79,990 (Core 5 320; that price looks like the 8GB/512GB base). 'Core Ultra 5 135U' does not exist in any XPS 13. The 16GB/512GB Core 5 320 version is at Reliance Digital for Rs 94,990 per a 14 Aug 2026 snippet. That page returned 403 to us, so the current price is unverified. Core Ultra 7 355 versions start at Rs 1,80,990. Sold only on Dell's India store (dell.com/en-in now redirects to dellstore.com), Dell Exclusive Stores and Reliance Digital. Not on Amazon.in or Flipkart. The DB Amazon ASIN B0CQK5SMQB returns 404. The display is a 2.5K IPS LCD touchscreen (30-120Hz VRR, 500 nits), not OLED. The 52 Wh battery and LPDDR5X RAM are correct."
+  },
+  {
+    "slug": "macbook-air-m4-13",
+    "status": "discontinued",
+    "price_inr": 97900,
+    "price_source_url": "https://www.flipkart.com/apple-macbook-air-m4-16-gb-256-gb-ssd-macos-sequoia-mw123hn-a/p/itm08069ed2395aa",
+    "price_source_name": "Flipkart (Rs 97,900 listed, 'Buy at' Rs 93,900 with offers; Smartprix shows Out of Stock, last changed 4 Nov 2026)",
+    "buy_url": "https://www.flipkart.com/apple-macbook-air-m4-16-gb-256-gb-ssd-macos-sequoia-mw123hn-a/p/itm08069ed2395aa",
+    "image_url": "https://cdn1.smartprix.com/rx-iwKbUUYsj-w1200-h1200/wKbUUYsj.webp",
+    "spec_fixes": {
+      "battery_wh": 53.8
+    },
+    "sources": {
+      "battery_wh": "https://support.apple.com/en-us/122209",
+      "status": "https://www.digit.in/news/laptops/apple-m5-macbook-air-launched-in-india-heres-whats-new-and-india-prices.html"
+    },
+    "successor": {
+      "name": "Apple MacBook Air 13 (M5, 2026) 16GB / 512GB",
+      "price_inr": 133990,
+      "url": "https://www.amazon.in/dp/B0GR1HPR1W"
+    },
+    "confidence": "medium",
+    "notes": "Apple replaced the M4 Air with the M5 Air in March 2026 (13in from Rs 1,19,900, 512GB base). The M4 is not on Amazon.in at all. Flipkart's M4 16/256 page still shows Rs 97,900 for this variant while all the other variants are Out of Stock. Smartprix tracks both stores as Out of Stock, so stock is leftover at best. Successor on Amazon: M5 13in 16GB/512GB at Rs 1,33,990 (MRP 1,49,900, in stock, 24 Dec 2026). Flipkart has it at Rs 1,37,990. Battery is 53.8 Wh per Apple specs."
+  },
+  {
+    "slug": "hp-elitebook-660-core-ultra",
+    "status": "not_found",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": null,
+    "spec_fixes": {
+      "display_size": 16
+    },
+    "sources": {
+      "display_size": "https://hp.com/ng-en/products/laptops/product-details/2102392523"
+    },
+    "successor": {
+      "name": "HP EliteBook 6 G1i (Core Ultra 5 225U / 16GB / 512GB, Win 11 Pro)",
+      "price_inr": 134910,
+      "url": "https://www.flipkart.com/hp-elitebook-intel-core-ultra-5-225u-16-gb-512-gb-ssd-windows-11-pro-6-g1i-thin-light-laptop/p/itma3ef2c7dd7f46?pid=COMHRX78DFHYDAFF"
+    },
+    "confidence": "low",
+    "notes": "No new EliteBook 660 G11 (Core Ultra 7) listing found on Amazon.in, Flipkart or HP India. The only one found was refurbished (Refurbo, CU7 155U/32GB/1TB, Rs 1,04,000). The EliteBook 660 G11 is a 16-inch laptop ('HP EliteBook 660 16 inch G11'), so our 13.3in / 1.16 kg / 65 Wh / LPDDR5X data looks like it came from a different model. The DB buy link points to an HP Pavilion i5-1335U (B0CJ2KWNNQ), which is wrong. HP replaced the 6x0 line in 2025 with the EliteBook 6 G1i. The Flipkart successor listed is Core Ultra 5, not Core Ultra 7, and its screen size was not confirmed. The closest Core Ultra 7 business option found is the EliteBook 840 G11 (14in, CU7, 16GB/1TB) at Rs 1,36,199 on Flipkart. Recommend re-defining or removing this entry."
+  },
+  {
+    "slug": "asus-tuf-gaming-a16-2025",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/asus-tuf-gaming-a16-fa607nug-rl189ws-gaming-ppd1i4ywnjl7",
+    "price_source_name": "Smartprix (Out of Stock at all stores; headline Rs 1,50,000 last changed 7 Oct 2026, store offers Rs 80,602 / 1,12,547 both OOS)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-iIv325Y0L-w1200-h1200/Iv325Y0L.webp",
+    "spec_fixes": {},
+    "sources": {
+      "specs_confirm": "https://www.smartprix.com/laptops/asus-tuf-gaming-a16-fa607nug-rl189ws-gaming-ppd1i4ywnjl7"
+    },
+    "successor": {
+      "name": "ASUS TUF Gaming A16 (2026) FA607NUQ-RL047WS, Ryzen 7 / RTX 4050 6GB / 16GB / 512GB, 144Hz",
+      "price_inr": 149000,
+      "url": "https://www.flipkart.com/asus-tuf-gaming-a16-2026-office-2024-m365-basic-amd-ryzen-7-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-4050-144-hz-fa607nuq-rl047ws-laptop/p/itmcac2714aed5d9?pid=COMHMARKPPAPNHJG"
+    },
+    "confidence": "medium",
+    "notes": "FA607NUG-RL189WS (R7 7445HS / RTX 4050 / 16GB DDR5-5600 / 1TB / 16in FHD+ 144Hz / 2.2 kg) is Out of Stock everywhere. The ASUS India store page returned 403 and it is not on Amazon.in or Flipkart search. Smartprix's Rs 1,50,000 is a stale placeholder, so price_inr is null. Successor: the TUF A16 (2026) FA607NUQ with Ryzen 7 170 and RTX 4050. The 16GB/512GB version is Rs 1,49,000 on Flipkart. On Amazon, the 8GB version (FA607NUQ-RL208W) is Rs 1,24,870 at https://www.amazon.in/dp/B0H25D59RF (in stock). Battery Wh and nits not verified for the FA607NUG, so no fixes applied."
+  },
+  {
+    "slug": "apple-macbook-air-15-m3",
+    "status": "discontinued",
+    "price_inr": 124990,
+    "price_source_url": "https://www.smartprix.com/laptops/apple-macbook-air-15-2024-laptop-apple-m3-ppd1erx3b3m3",
+    "price_source_name": "Smartprix (last listed price, Out of Stock, changed 18 Nov 2026)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-irma2zQaG-w1200-h1200/rma2zQaG.webp",
+    "spec_fixes": {
+      "gpu_model": "Apple M3 GPU (10-core)",
+      "ram_type": "LPDDR5",
+      "battery_wh": 66.5,
+      "weight_kg": 1.51
+    },
+    "sources": {
+      "gpu_model": "https://www.smartprix.com/laptops/apple-macbook-air-15-2024-laptop-apple-m3-ppd1erx3b3m3",
+      "battery_wh": "https://support.apple.com/en-us/118552",
+      "weight_kg": "https://support.apple.com/en-us/118552",
+      "ram_type": "https://support.apple.com/en-us/118552"
+    },
+    "successor": {
+      "name": "Apple MacBook Air 15 (M5, 2026) 16GB / 512GB",
+      "price_inr": 155990,
+      "url": "https://www.flipkart.com/apple-macbook-air-m5-2026-m5-16-gb-512-gb-ssd-tahoe-mdvh4hn-a/p/itmd6e6f3c7a6603?pid=COMHZQX43F53YMDH"
+    },
+    "confidence": "high",
+    "notes": "The M3 15in was superseded twice (M4 in 2025, M5 in March 2026). The 16/512 version is Out of Stock at both stores Smartprix tracks. The DB Amazon ASIN B0CZF7NGFJ returns 404. Successor: M5 15in 16GB/512GB at Rs 1,55,990 on Flipkart (MRP 1,79,900, 24 Dec 2026). Amazon has it at Rs 1,61,900 (https://www.amazon.in/dp/B0GR1528P7, in stock). The 15in M3 has a 10-core GPU, a 66.5 Wh battery, weighs 1.51 kg and uses LPDDR5, not LPDDR5X."
+  },
+  {
+    "slug": "asus-tuf-a16-2026",
+    "status": "not_found",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/71Pl5RylrZL._SL1500_.jpg",
+    "spec_fixes": {
+      "gpu_model": "RTX 5070",
+      "gpu_tgp_watts": 115,
+      "ram_gb": 16,
+      "display_nits": 400,
+      "weight_kg": 2.2
+    },
+    "sources": {
+      "gpu_model": "https://www.amazon.in/dp/B0F9X7PGNW",
+      "gpu_tgp_watts": "https://www.amazon.in/dp/B0F9X7PGNW",
+      "ram_gb": "https://www.amazon.in/dp/B0F9X7PGNW",
+      "weight_kg": "https://www.amazon.in/dp/B0F9X7PGNW",
+      "display_nits": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/"
+    },
+    "successor": {
+      "name": "ASUS TUF Gaming A16 FA608PP-QT014WS, Ryzen 9 8940HX / RTX 5070 8GB 115W / 16GB / 1TB / 2.5K 165Hz / 90Wh",
+      "price_inr": 236990,
+      "url": "https://www.flipkart.com/asus-tuf-gaming-a16-2025-office-2024-m365-basic-amd-ryzen-9-16-core-8940hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5070-165-hz-fa608pp-qt014ws-laptop/p/itm6438f9a1e531a?pid=COMHCQ4K7VASTYHG"
+    },
+    "confidence": "medium",
+    "notes": "No TUF A16 ships with a Ryzen 9 8940HX and an RTX 4070. The 8940HX TUF A16 is the FA608PP with an RTX 5070 (115W), 16GB, 1TB, 2.5K 165Hz and 90 Wh. The DB ASIN B0D2H1XYZX returns 404 and looks invented. The real Amazon listing is B0F9X7PGNW (Rs 2,19,990 shown but no buy button, so currently unavailable). Flipkart has it in stock at Rs 2,36,990 (MRP 2,49,990, 24 Dec 2026). The spec_fixes apply only if this entry is re-pointed to the FA608PP, which is the closest real config. The image is of the FA608PP."
+  },
+  {
+    "slug": "dell-xps-15",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.amazon.in/dp/B0CYPL8J52",
+    "price_source_name": "Amazon.in third-party import listing (XPS 15 9530, i7-13700H / Arc A370M / 16GB / 1TB) at Rs 2,39,000. Not an official Dell India listing.",
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/71cuBsl83UL._SL1500_.jpg",
+    "spec_fixes": {},
+    "sources": {
+      "successor": "https://www.91mobiles.com/hub/dell-brings-back-the-xps-14-and-xps-16-in-india-starting-at-rs-205990-the-thinnest-and-lightest-xps-yet/"
+    },
+    "successor": {
+      "name": "Dell XPS 16 (2026, Intel Core Ultra Series 3)",
+      "price_inr": 278550,
+      "url": "https://www.91mobiles.com/hub/dell-brings-back-the-xps-14-and-xps-16-in-india-starting-at-rs-205990-the-thinnest-and-lightest-xps-yet/"
+    },
+    "confidence": "medium",
+    "notes": "The XPS 15 line ended with the 9530 (2023). Dell dropped the XPS brand in 2025, then brought back the XPS 14 and XPS 16 in India on 27 Apr 2026. The XPS 14 starts at Rs 2,05,990 and the XPS 16 at Rs 2,78,550 (launch prices, sold via Dell's store and Dell Exclusive Stores). The successor URL is a launch article because no retailer product page was found. Our DB entry is too vague to verify: 'Intel Core i7' with Iris Xe never shipped in the 9530, whose base GPU was Arc A370M with RTX 4050/4060/4070 options. Recommend retiring this entry or replacing it with the XPS 16 (2026). The image is a 9530 from an import listing (shows a bundled mouse)."
+  },
+  {
+    "slug": "razer-blade-16-rtx5090",
+    "status": "not_found",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/razer-blade-16-2026-release-kv.jpg",
+    "spec_fixes": {
+      "storage_gb": 2048
+    },
+    "sources": {
+      "storage_gb": "https://www.notebookcheck.net/Razer-releases-new-16-inch-gaming-laptop-globally-with-Intel-Panther-Lake-and-up-to-64-GB-RAM.1288172.0.html",
+      "specs_confirm": "https://www.notebookcheck.net/Razer-releases-new-16-inch-gaming-laptop-globally-with-Intel-Panther-Lake-and-up-to-64-GB-RAM.1288172.0.html"
+    },
+    "successor": {
+      "name": "ASUS ROG Zephyrus Duo 16 (2026) GX651AX, Core Ultra 9 386H / RTX 5090 24GB / 64GB / 2TB / 3K OLED (dual-screen)",
+      "price_inr": 719991,
+      "url": "https://www.amazon.in/dp/B0H25RSXK8"
+    },
+    "confidence": "medium",
+    "notes": "The Razer Blade 16 (2026) with Core Ultra 9 386H, RTX 5090, 16in QHD+ 240Hz OLED and 90 Wh exists globally. US price is $4,899 for RTX 5090/32GB/2TB and $5,599 for 64GB. Razer does not officially sell in India. No Indian rupee price or Amazon.in/Flipkart listing was found for it (Amazon.in only has old imported Blade models at inflated prices). The RTX 5090 configs ship with a 2TB SSD, not 1TB. GPU TGP, nits and weight not re-verified. The closest config sold in India with the same CPU and GPU is the ROG Zephyrus Duo 16 (2026) at Rs 7,19,991 on Amazon.in. Other RTX 5090 options are similarly priced (ROG Strix Scar 18 2026 at Rs 6,63,148)."
+  }
+]

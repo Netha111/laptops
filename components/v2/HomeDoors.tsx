@@ -13,7 +13,8 @@ export const BUDGETS = [
   { v: 80000, label: '₹80K' },
   { v: 100000, label: '₹1 lakh' },
   { v: 120000, label: '₹1.2 lakh' },
-  { v: 150000, label: '₹1.5 lakh+' },
+  { v: 150000, label: '₹1.5 lakh' },
+  { v: 200000, label: '₹2 lakh+' },
 ]
 
 const QUICK_USES = [

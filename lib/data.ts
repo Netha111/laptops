@@ -1,6 +1,22 @@
 import { unstable_cache } from 'next/cache'
 import { createClient } from '@supabase/supabase-js'
 import type { Laptop } from '@/types/laptop'
+import verified from '@/data/laptops-verified.json'
+import added from '@/data/laptops-added.json'
+
+type Override = Partial<Laptop> & { slug: string }
+const OVERRIDES = new Map<string, Override>((verified as Override[]).map((o) => [o.slug, o]))
+// Cache key changes whenever the verified/added data files change, so stale lists are never served.
+const DATA_VERSION = String(JSON.stringify(verified).length + JSON.stringify(added).length * 7)
+
+/** Apply verified prices, links, images and spec fixes on top of the DB row. */
+function applyOverride(l: Laptop): Laptop {
+  const o = OVERRIDES.get(l.slug)
+  if (!o) return l
+  const out = { ...l } as Record<string, unknown>
+  for (const [k, v] of Object.entries(o)) if (v !== null && v !== undefined) out[k] = v
+  return out as unknown as Laptop
+}
 
 /**
  * Public, read-only data access for site pages.
@@ -20,11 +36,23 @@ export const getLaptops = unstable_cache(
   async (): Promise<Laptop[]> => {
     const { data, error } = await client().from('laptops').select('*').eq('is_active', true).order('price_inr')
     if (error) throw error
-    return (data ?? []) as unknown as Laptop[]
+    const rows = ((data ?? []) as unknown as Laptop[]).map(applyOverride)
+    // Newly verified laptops not yet in the database (data/laptops-added.json)
+    const have = new Set(rows.map((r) => r.slug))
+    for (const a of added as unknown as Laptop[]) {
+      if (have.has(a.slug)) continue
+      rows.push({ ...a, id: a.id ?? `add-${a.slug}`, is_active: true, last_updated: a.verified_at ?? '2026-12-24', created_at: a.verified_at ?? '2026-12-24' })
+    }
+    return rows.sort((a, b) => a.price_inr - b.price_inr)
   },
-  ['laptops-v2'],
+  ['laptops-v3', DATA_VERSION],
   { revalidate: 3600, tags: ['laptops'] }
 )
+
+/** Laptops that can be recommended right now (excludes discontinued). */
+export async function getBuyableLaptops(): Promise<Laptop[]> {
+  return (await getLaptops()).filter((l) => l.availability !== 'discontinued')
+}
 
 export async function getLaptop(slug: string): Promise<Laptop | null> {
   const all = await getLaptops()
@@ -61,6 +89,6 @@ export async function getPost(slug: string): Promise<BlogPost | null> {
 
 /** Date the data was last touched, for "Prices checked on" trust labels. */
 export function lastChecked(laptops: Laptop[]): string {
-  const t = laptops.reduce((m, l) => Math.max(m, new Date(l.last_updated).getTime() || 0), 0)
+  const t = laptops.reduce((m, l) => Math.max(m, new Date(l.verified_at ?? l.last_updated).getTime() || 0), 0)
   return t ? new Date(t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''
 }

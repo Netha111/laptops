@@ -8,6 +8,8 @@ import type { Laptop } from '@/types/laptop'
 import {
   rankForUser,
   SOFTWARE,
+  PRIORITIES,
+  type Priority,
   formatINR,
   type Branch,
   type CarryAnswer,
@@ -23,12 +25,14 @@ import { BUDGETS } from './HomeDoors'
 
 const USES: { v: UseAnswer; label: string; sub: string }[] = [
   { v: 'college', label: 'College / studies', sub: 'Pick your branch next' },
+  { v: 'office', label: 'Office work / job', sub: 'Excel, Teams calls, emails, travel' },
+  { v: 'family', label: 'Home & family', sub: 'Kids classes, movies, browsing, video calls' },
+  { v: 'business', label: 'Running a business', sub: 'Tally, billing, accounts, meetings' },
   { v: 'coding', label: 'Coding / development', sub: 'Web, apps, DSA' },
   { v: 'gaming', label: 'Gaming', sub: 'Valorant to GTA V' },
   { v: 'editing', label: 'Video editing', sub: 'Reels, YouTube, Premiere' },
   { v: 'design', label: 'Design / photos', sub: 'Photoshop, Figma' },
-  { v: 'office', label: 'Office / business', sub: 'Excel, meetings, travel' },
-  { v: 'everyday', label: 'Everyday use', sub: 'Browsing, movies, calls' },
+  { v: 'everyday', label: 'Everyday personal use', sub: 'Browsing, movies, shopping, calls' },
 ]
 
 const BRANCHES: { v: Branch; label: string }[] = [
@@ -55,13 +59,15 @@ const OS: { v: OsAnswer; label: string }[] = [
   { v: 'mac', label: 'Mac' },
 ]
 
-type Step = 'use' | 'branch' | 'software' | 'budget' | 'carry' | 'os' | 'results'
+type Step = 'use' | 'branch' | 'software' | 'budget' | 'carry' | 'priorities' | 'os' | 'results'
 
 function suggestedSoftware(use?: UseAnswer, branch?: Branch): string[] {
   if (use === 'gaming') return ['valorant', 'gta', 'bgmi']
   if (use === 'editing') return ['premiere', 'photoshop', 'blender']
   if (use === 'design') return ['photoshop', 'premiere', 'blender']
   if (use === 'coding') return ['vscode', 'android', 'python-ml']
+  if (use === 'office' || use === 'business') return ['office', 'calls', 'movies']
+  if (use === 'family' || use === 'everyday') return ['kids', 'movies', 'calls', 'office']
   if (use === 'college') {
     if (branch === 'mech' || branch === 'civil') return ['autocad', 'solidworks', 'ansys', 'matlab']
     if (branch === 'ece') return ['matlab', 'vscode', 'autocad']
@@ -69,7 +75,7 @@ function suggestedSoftware(use?: UseAnswer, branch?: Branch): string[] {
     if (branch === 'aiml') return ['python-ml', 'vscode', 'android']
     if (branch === 'cse') return ['vscode', 'android', 'python-ml']
   }
-  return ['vscode', 'photoshop', 'valorant']
+  return ['office', 'calls', 'vscode', 'photoshop']
 }
 
 export function Finder({ laptops }: { laptops: Laptop[] }) {
@@ -82,13 +88,14 @@ export function Finder({ laptops }: { laptops: Laptop[] }) {
   const [stretch, setStretch] = useState(true)
   const [carry, setCarry] = useState<CarryAnswer | undefined>()
   const [os, setOs] = useState<OsAnswer>('any')
+  const [priorities, setPriorities] = useState<Priority[]>([])
 
   // Door 1 ("Just tell me") lands here with ?quick=1&budget=&use=
   useEffect(() => {
     const b = Number(params.get('budget'))
     const u = params.get('use') as UseAnswer | null
     if (params.get('quick') && b && u) {
-      setBudget(b)
+      setBudget(b >= 200000 ? 800000 : b)
       setUse(u)
       if (u === 'college') setBranch('other')
       setCarry('sometimes')
@@ -96,23 +103,23 @@ export function Finder({ laptops }: { laptops: Laptop[] }) {
     }
   }, [params])
 
-  const steps: Step[] = use === 'college' ? ['use', 'branch', 'software', 'budget', 'carry', 'os'] : ['use', 'software', 'budget', 'carry', 'os']
+  const steps: Step[] = use === 'college' ? ['use', 'branch', 'software', 'budget', 'carry', 'priorities', 'os'] : ['use', 'software', 'budget', 'carry', 'priorities', 'os']
   const idx = steps.indexOf(step)
   const next = () => setStep(idx >= 0 && idx < steps.length - 1 ? steps[idx + 1] : 'results')
   const back = () => setStep(idx > 0 ? steps[idx - 1] : 'use')
 
   const input: FinderInput | null =
-    use && budget && carry ? { use, branch, software, budget, stretch, carry, os } : null
-  const result = useMemo(() => (input ? rankForUser(laptops, input) : null), [laptops, input?.use, input?.branch, input?.budget, input?.stretch, input?.carry, input?.os, software.join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
+    use && budget && carry ? { use, branch, software, budget, stretch, carry, os, priorities } : null
+  const result = useMemo(() => (input ? rankForUser(laptops, input) : null), [laptops, input?.use, input?.branch, input?.budget, input?.stretch, input?.carry, input?.os, software.join(','), priorities.join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (step === 'results' && input) {
-      track('quiz_complete', { use: input.use, branch: input.branch ?? '', budget: input.budget, carry: input.carry, os: input.os, software: software.join('|'), best: result?.best?.laptop.slug ?? 'none' })
+      track('quiz_complete', { use: input.use, branch: input.branch ?? '', budget: input.budget, carry: input.carry, os: input.os, software: software.join('|'), priorities: priorities.join('|'), best: result?.best?.laptop.slug ?? 'none' })
     }
   }, [step]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (step === 'results' && input && result) {
-    return <Results input={input} result={result} onEdit={(s) => setStep(s)} onRestart={() => { setStep('use'); setUse(undefined); setBranch(undefined); setSoftware([]); setBudget(undefined); setCarry(undefined) }} />
+    return <Results input={input} result={result} onEdit={(s) => setStep(s)} onRestart={() => { setStep('use'); setUse(undefined); setBranch(undefined); setSoftware([]); setBudget(undefined); setCarry(undefined); setPriorities([]) }} />
   }
 
   const progress = Math.round(((idx + 1) / steps.length) * 100)
@@ -171,7 +178,7 @@ export function Finder({ laptops }: { laptops: Laptop[] }) {
           <Question title="What is your budget?">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {BUDGETS.map((b) => (
-                <Option key={b.v} on={budget === b.v} title={b.v >= 150000 ? '₹1.5 lakh+' : `Up to ${b.label}`} onClick={() => { setBudget(b.v >= 150000 ? 400000 : b.v); setStep('carry') }} compact />
+                <Option key={b.v} on={budget === b.v} title={b.v >= 200000 ? '₹2 lakh+' : `Up to ${b.label}`} onClick={() => { setBudget(b.v >= 200000 ? 800000 : b.v); setStep('carry') }} compact />
               ))}
             </div>
             <label className="mt-4 flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm">
@@ -186,10 +193,32 @@ export function Finder({ laptops }: { laptops: Laptop[] }) {
           <Question title="Will you carry it daily?" hint="Gaming laptops are 2.2 to 2.6 kg plus a big charger. That matters if you walk to college.">
             <div className="grid gap-2">
               {CARRY.map((c) => (
-                <Option key={c.v} on={carry === c.v} title={c.label} sub={c.sub} onClick={() => { setCarry(c.v); setStep('os') }} />
+                <Option key={c.v} on={carry === c.v} title={c.label} sub={c.sub} onClick={() => { setCarry(c.v); setStep('priorities') }} />
               ))}
             </div>
             <NextRow onBack={back} />
+          </Question>
+        )}
+
+        {step === 'priorities' && (
+          <Question title="What matters most to you?" hint="Optional. Pick up to 2 and we will lean the picks that way.">
+            <div className="grid grid-cols-2 gap-2">
+              {PRIORITIES.map((p) => {
+                const on = priorities.includes(p.id)
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setPriorities(on ? priorities.filter((x) => x !== p.id) : priorities.length >= 2 ? [priorities[1], p.id] : [...priorities, p.id])}
+                    className={`rounded-xl border px-3 py-3 text-left transition hover:border-primary ${on ? 'border-primary bg-accent' : 'bg-card'}`}
+                  >
+                    <span className="flex items-center gap-1.5 font-semibold">{on && <Check className="h-4 w-4 text-primary" aria-hidden />}{p.label}</span>
+                    <span className="mt-0.5 block text-xs text-muted-foreground">{p.why}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <NextRow onBack={back} onNext={next} nextLabel={priorities.length ? 'Next' : 'Skip'} />
           </Question>
         )}
 
@@ -262,7 +291,7 @@ function Results({
   onEdit: (s: Step) => void
   onRestart: () => void
 }) {
-  const budgetLabel = input.budget >= 400000 ? '₹1.5 lakh+' : formatINR(input.budget)
+  const budgetLabel = input.budget >= 800000 ? '₹2 lakh+' : formatINR(input.budget)
   const useLabel = USES.find((u) => u.v === input.use)?.label ?? input.use
   const branchLabel = input.branch && input.branch !== 'other' ? BRANCHES.find((b) => b.v === input.branch)?.label : null
   const picks: { tag: string; tone: string; r: Ranked | null }[] = [
@@ -292,6 +321,9 @@ function Results({
         <button type="button" className="lt-chip" onClick={() => onEdit('use')}>{useLabel}{branchLabel ? ` · ${branchLabel}` : ''} ✎</button>
         <button type="button" className="lt-chip" onClick={() => onEdit('budget')}>Budget {budgetLabel}{input.stretch ? ' (+10%)' : ''} ✎</button>
         <button type="button" className="lt-chip" onClick={() => onEdit('carry')}>{CARRY.find((c) => c.v === input.carry)?.label} ✎</button>
+        {(input.priorities?.length ?? 0) > 0 && (
+          <button type="button" className="lt-chip" onClick={() => onEdit('priorities')}>{input.priorities!.map((p) => PRIORITIES.find((x) => x.id === p)?.label).join(', ')} ✎</button>
+        )}
         {input.software.length > 0 && (
           <button type="button" className="lt-chip" onClick={() => onEdit('software')}>{input.software.map((s) => SOFTWARE.find((x) => x.id === s)?.label).join(', ')} ✎</button>
         )}
@@ -336,7 +368,20 @@ function Results({
         </section>
       )}
 
-      <p className="mt-8 text-xs text-muted-foreground">
+      <details className="mt-8 rounded-2xl border p-4 text-sm">
+        <summary className="cursor-pointer font-semibold">How we picked these for you</summary>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
+          <li>Started with all {result.stats.total} laptops on Laptick.</li>
+          <li>Removed {result.stats.overBudget} above your budget{input.stretch ? ' (plus 10% stretch)' : ''}.</li>
+          {result.stats.removed.map((r) => (
+            <li key={r.reason}>Removed {r.count} because {r.reason}.</li>
+          ))}
+          <li>Scored the remaining {result.all.length} on processor, graphics power, RAM, screen, battery and weight, weighted for {useLabel.toLowerCase()}{input.carry === 'daily' ? ' and daily carrying' : ''}{(input.priorities?.length ?? 0) > 0 ? `, leaning towards ${input.priorities!.map((p) => PRIORITIES.find((x) => x.id === p)?.label.toLowerCase()).join(' and ')}` : ''}.</li>
+          <li>Best = highest score. Cheaper = at least 12% cheaper and still close in score. Stretch = clearly better for up to 30% more.</li>
+        </ul>
+      </details>
+
+      <p className="mt-4 text-xs text-muted-foreground">
         How we pick: every laptop gets scored on processor speed and cores, graphics power at its real wattage (TGP), RAM, screen, battery and weight, weighted for what you told us. Brands cannot pay for these results. <Link href="/about" className="underline">Full method</Link>
       </p>
     </div>

@@ -8,6 +8,7 @@ import { explainSpecs } from '@/lib/engine/explain'
 import { FitGrid } from '@/components/v2/FitGrid'
 import { SpecExplainer } from '@/components/v2/SpecExplainer'
 import { BuyButton } from '@/components/v2/BuyButton'
+import { withAffiliate } from '@/lib/affiliate'
 import { LaptopImage, outOf10 } from '@/components/v2/bits'
 
 export const revalidate = 3600
@@ -56,10 +57,11 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
   const { analysis: a, rows, peersCount } = explainSpecs(l, all)
   const [c1] = topCategories(a)
   const checked = lastChecked([l])
+  const gone = l.availability === 'discontinued' || l.availability === 'not_found'
 
   // Door 3: better or cheaper options in the same price range for its best use
   const alternatives = all
-    .filter((x) => x.id !== l.id && x.price_inr >= l.price_inr * 0.8 && x.price_inr <= l.price_inr * 1.15)
+    .filter((x) => x.id !== l.id && x.availability !== 'discontinued' && x.price_inr >= l.price_inr * 0.8 && x.price_inr <= l.price_inr * 1.15)
     .map(analyse)
     .filter((x) => x.fit[c1] >= a.fit[c1] - 3)
     .sort((x, y) => y.fit[c1] - x.fit[c1] || x.laptop.price_inr - y.laptop.price_inr)
@@ -110,7 +112,7 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
         '@type': 'Offer',
         priceCurrency: 'INR',
         price: l.price_inr,
-        availability: 'https://schema.org/InStock',
+        availability: gone ? 'https://schema.org/Discontinued' : 'https://schema.org/InStock',
         url: `${SITE_URL}/laptops/${l.slug}`,
       },
     },
@@ -142,6 +144,19 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
         <span className="truncate">{l.name}</span>
       </nav>
 
+      {(l.availability === 'discontinued' || l.availability === 'not_found') && (
+        <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+          <p className="font-semibold">This exact model is no longer sold in India.</p>
+          {l.successor?.name && (
+            <p className="mt-1">
+              Closest current replacement: <strong>{l.successor.name}</strong>
+              {l.successor.price_inr ? ` (around ${formatINR(l.successor.price_inr)})` : ''}.
+            </p>
+          )}
+          <p className="mt-1">See the options below or <Link href="/find-my-laptop" className="font-semibold underline">find the right laptop for you</Link>.</p>
+        </div>
+      )}
+
       {/* Top: image + verdict */}
       <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
         <div className="lt-card aspect-[4/3] overflow-hidden bg-white p-6">
@@ -152,13 +167,13 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
           <h1 className="mt-1 text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">{l.name}</h1>
           <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="text-3xl font-extrabold">{formatINR(l.price_inr)}</span>
-            {checked && <span className="text-xs text-muted-foreground">Price checked {checked}. Final price on the store.</span>}
+            {gone ? <span className="text-xs text-muted-foreground">Last known price. No longer sold new.</span> : checked && <span className="text-xs text-muted-foreground">Price checked {checked}. Final price on the store.</span>}
           </div>
 
           <div className="mt-5 rounded-2xl border-2 border-primary/30 bg-accent/50 p-4">
             <div className="flex items-center gap-2">
-              <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${betterExists ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white'}`}>
-                {betterExists ? 'Good, but see better options below' : verdictLabel}
+              <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${gone ? 'bg-slate-500 text-white' : betterExists ? 'bg-amber-500 text-white' : 'bg-emerald-600 text-white'}`}>
+                {gone ? 'No longer sold' : betterExists ? 'Good, but see better options below' : verdictLabel}
               </span>
               <span className="text-xs font-medium text-muted-foreground">Laptick verdict</span>
             </div>
@@ -166,7 +181,15 @@ export default async function LaptopPage({ params }: { params: Promise<{ slug: s
           </div>
 
           <div className="mt-4 space-y-2">
-            <BuyButton url={l.affiliate_amazon_in} slug={l.slug} price={l.price_inr} placement="laptop_top" />
+            {l.availability === 'discontinued' || l.availability === 'not_found' ? (
+              l.successor?.url ? (
+                <a href={withAffiliate(l.successor.url)} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex w-full items-center justify-center rounded-xl border-2 border-primary px-4 py-3 text-sm font-bold text-primary">
+                  See the replacement: {l.successor.name}
+                </a>
+              ) : null
+            ) : (
+              <BuyButton url={l.affiliate_amazon_in} slug={l.slug} price={l.price_inr} placement="laptop_top" />
+            )}
             <Link href="/find-my-laptop" className="block rounded-xl border px-4 py-2.5 text-center text-sm font-semibold hover:border-primary">
               Not sure? Check if it fits you (40 sec)
             </Link>

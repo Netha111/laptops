@@ -20,6 +20,17 @@ const FACTORS = [
   { t: 'Weight', d: 'How easy it is to carry every day. Above 2 kg counts against a laptop for daily carry.' },
 ]
 
+const WEIGHTS: { use: string; parts: [string, number][] }[] = [
+  { use: 'College & daily carry', parts: [['Battery', 28], ['Weight', 27], ['Single-core speed', 20], ['RAM', 15], ['Storage', 10]] },
+  { use: 'Coding', parts: [['Single-core speed', 30], ['RAM', 25], ['Multi-core power', 20], ['Battery', 10], ['Weight', 10], ['Storage', 5]] },
+  { use: 'Engineering / CAD', parts: [['Single-core speed', 30], ['RAM', 25], ['Graphics', 25], ['Multi-core power', 15], ['Storage', 5]] },
+  { use: 'Gaming', parts: [['Graphics at real TGP', 55], ['Multi-core power', 15], ['Refresh rate', 15], ['RAM', 15]] },
+  { use: 'Video editing', parts: [['Multi-core power', 30], ['Graphics', 25], ['RAM', 20], ['Colour accuracy', 15], ['Storage', 10]] },
+  { use: 'Design & photos', parts: [['Colour accuracy', 35], ['Single-core speed', 15], ['Graphics', 15], ['RAM', 15], ['Brightness', 10], ['Weight', 10]] },
+  { use: 'Office & business', parts: [['Battery', 30], ['Weight', 25], ['Single-core speed', 20], ['Brightness', 15], ['RAM', 10]] },
+  { use: 'AI / ML', parts: [['Graphics', 40], ['RAM', 30], ['Multi-core power', 20], ['Storage', 10]] },
+]
+
 export default async function AboutPage() {
   const laptops = await getLaptops().catch(() => [])
   const checked = lastChecked(laptops)
@@ -54,6 +65,51 @@ export default async function AboutPage() {
           <p className="mt-4 leading-relaxed">
             When you use <Link href="/find-my-laptop" className="font-semibold text-primary">Find my laptop</Link>, your answers (branch, software, budget, daily carry) set minimum specs and weights. For example, SolidWorks needs 16 GB RAM and a dedicated graphics card, so laptops without them are removed first. Every pick shows its reasons and one honest weakness.
           </p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-xl font-bold">Exactly how each use is calculated</h2>
+          <p className="mt-2 leading-relaxed">Each spec first becomes a score from 0 to 100. Then each use combines them with these weights. Nothing is hidden and the same weights apply to every brand.</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {WEIGHTS.map((w) => (
+              <div key={w.use} className="rounded-2xl border p-4">
+                <p className="font-semibold">{w.use}</p>
+                <ul className="mt-3 space-y-2">
+                  {w.parts.map(([k, v]) => (
+                    <li key={k} className="text-sm">
+                      <div className="flex justify-between"><span className="text-muted-foreground">{k}</span><span className="font-semibold tabular-nums">{v}%</span></div>
+                      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-primary" style={{ width: `${v}%` }} /></div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
+            <li>Laptops with only integrated graphics are capped at 3/10 for gaming, because heavy games simply do not run well on them.</li>
+            <li>Graphics power is scored at the wattage (TGP) the laptop actually gives the chip, with diminishing returns at the top end.</li>
+            <li>Battery scores are adjusted for efficiency: Apple and U-series chips get more from each watt-hour; gaming chips get less.</li>
+            <li>In Find my laptop, carrying it daily adds a penalty for laptops above 2 kg, and your top priorities (battery, light, big screen, value and so on) shift the scores further.</li>
+          </ul>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-xl font-bold">What the scores mean</h2>
+          <div className="mt-3 grid gap-2 sm:grid-cols-4">
+            {[['8 to 10', 'Excellent for this use'], ['6 to 8', 'Good, a safe choice'], ['4 to 6', 'Works, with compromises'], ['Below 4', 'Not meant for this']].map(([k, v]) => (
+              <div key={k} className="rounded-xl border p-3 text-sm"><p className="font-bold">{k}</p><p className="text-muted-foreground">{v}</p></div>
+            ))}
+          </div>
+          <p className="mt-3 text-sm text-muted-foreground">Spec ratings on laptop pages (Great, Good, Okay, Weak) compare a laptop with others at a similar price (within 25%), so a ₹50,000 laptop is judged against ₹50,000 laptops, not ₹2 lakh ones.</p>
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-xl font-bold">Where the data comes from, and its limits</h2>
+          <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed">
+            <li>Specs come from manufacturer spec sheets and official product listings in India.</li>
+            <li>Processor and graphics scores are relative ratings built from public benchmark results. They rank laptops against each other; they are not exact benchmark numbers.</li>
+            <li>We do not yet measure things like keyboard feel, speakers, webcam quality or fan noise. Read reviews or try one in a store if those matter a lot to you.</li>
+          </ul>
         </section>
 
         <section className="mt-10">

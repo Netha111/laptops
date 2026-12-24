@@ -5,6 +5,7 @@ import { getLaptops, getPosts, lastChecked } from '@/lib/data'
 import { analyse, formatINR, CATEGORY_LABEL, type Category } from '@/lib/engine/score'
 import { QuickPick, GuidedDoor, CheckLaptop } from '@/components/v2/HomeDoors'
 import { LaptopImage, outOf10 } from '@/components/v2/bits'
+import { SEO_PAGES } from '@/lib/seo-pages'
 
 export const revalidate = 3600
 
@@ -24,7 +25,7 @@ const SHELVES: { title: string; cat: Category; max: number; min?: number }[] = [
 export default async function HomePage() {
   const [laptops, posts] = await Promise.all([getLaptops(), getPosts().catch(() => [])])
   const checked = lastChecked(laptops)
-  const analysed = laptops.map(analyse)
+  const analysed = laptops.filter((l) => l.availability !== 'discontinued').map(analyse)
   const searchItems = laptops.map((l) => ({ slug: l.slug, name: l.name, price: l.price_inr }))
 
   return (
@@ -87,6 +88,18 @@ export default async function HomePage() {
               </div>
             )
           })}
+        </div>
+      </section>
+
+      {/* Popular searches: internal links to landing pages */}
+      <section className="lt-container py-4">
+        <h2 className="text-lg font-bold">Popular searches</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {SEO_PAGES.map((p) => (
+            <Link key={p.slug} href={`/best/${p.slug}`} className="rounded-full border px-3 py-1.5 text-sm text-muted-foreground transition hover:border-primary hover:text-foreground">
+              {p.h1.replace(/^Best /, '')}
+            </Link>
+          ))}
         </div>
       </section>
 

@@ -1,0 +1,273 @@
+[
+  {
+    "slug": "hp-15s-core-i3-gen13",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/hp-15s-fy5011tu-laptop-12th-gen-core-i3-8gb-ppd1qmx62hmo",
+    "price_source_name": "Smartprix (HP 15s-fy5011TU, OUT OF STOCK, listed Rs 53,990)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-iRHPm5yN9-w1200-h1200/RHPm5yN9.webp",
+    "spec_fixes": {},
+    "sources": [
+      "https://www.smartprix.com/laptops/hp-15s-fy5011tu-laptop-12th-gen-core-i3-8gb-ppd1qmx62hmo",
+      "https://www.amazon.in/HP-i3-1315U-15-6-inch-Graphics-fd0019TU/dp/B0C3MFSVZR"
+    ],
+    "successor": {
+      "name": "HP 15 fd0018TU (Core i3-1315U, 8GB DDR4, 512GB, 15.6in FHD)",
+      "price_inr": 53000,
+      "url": "https://www.amazon.in/dp/B0DN61DH5X",
+      "price_source_url": "https://www.smartprix.com/laptops/hp-15-fd0018tu-laptop-13th-gen-core-i3-8gb-ppd19449jota"
+    },
+    "confidence": "medium",
+    "notes": "The HP 15s i3-1215U variants (fy5011TU/fy5003TU/fq5xxx) are out of stock on the aggregators. Smartprix lists fy5011TU as out of stock. The slug says gen13 but the specs are 12th gen (i3-1215U); our specs match the 15s fy5 family (41Wh, 1.69kg), so no fixes. Our current amzn.to link resolves to B0C3MFSVZR, which is a different laptop: HP 15 fd0019TU/FD0129TU with an i3-1315U. Successor price is Rs 53,000, lowest at Amazon per Smartprix, price changed 20 Dec 2026 (Flipkart Rs 59,490). Indian laptop prices rose sharply in 2026, so the DB price of 39,219 is stale. Amazon pages block automated fetches, so the ASIN comes from Amazon search-result titles."
+  },
+  {
+    "slug": "dell-inspiron-15-5630",
+    "status": "available",
+    "price_inr": 103999,
+    "price_source_url": "https://www.smartprix.com/laptops/dell-inspiron-5630-laptop-13th-gen-core-i7-ppd116h4f6d9",
+    "price_source_name": "Smartprix (lowest at Amazon, in stock)",
+    "buy_url": "https://www.amazon.in/dp/B0C4Z8QZW5",
+    "image_url": "https://cdn1.smartprix.com/rx-ieTAlbooR-w1200-h1200/eTAlbooR.webp",
+    "spec_fixes": {
+      "cpu_model": "Core i7-1360P",
+      "ram_type": "LPDDR5",
+      "display_size": 16,
+      "weight_kg": 1.85
+    },
+    "sources": [
+      "https://www.smartprix.com/laptops/dell-inspiron-5630-laptop-13th-gen-core-i7-ppd116h4f6d9",
+      "https://www.amazon.in/Dell-Inspiron-5630-Processor-Comfortview/dp/B0C4Z8QZW5"
+    ],
+    "successor": null,
+    "confidence": "medium",
+    "notes": "This model is the Inspiron 16 5630 (16-inch), not a 15-inch. No Inspiron 5630 ships with the i7-13620H; every i7 SKU uses the i7-1360P with Iris Xe and 16GB LPDDR5, and the 13620H appears on the Inspiron 7640. Price is Rs 1,03,999 at Amazon (Smartprix says the price last changed 8 Aug 2026; the Amazon search snippet shows the same price against MRP 1,15,000). The display is unclear: Smartprix lists 2560x1600 120Hz 300 nits, but the Amazon B0C4Z8QZW5 title says 16in FHD+ ComfortView, 250 nits. I left the Hz/nits fields alone; confirm before publishing. The existing ASIN B0CRZFLB6G could not be checked (Amazon blocks fetches). The DB price of 58,900 is far too low."
+  },
+  {
+    "slug": "dell-inspiron-16-rtx4060",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.bajajfinserv.in/dell-inspiron-16-plus-price-in-india",
+    "price_source_name": "Bajaj Finserv (last official-config price seen Feb 2025: Rs 1,29,999 for Ultra 7 155H/16GB/1TB/RTX 4060)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-iJ15Wuiaf-w1200-h1200/J15Wuiaf.webp",
+    "spec_fixes": {},
+    "sources": [
+      "https://www.bajajfinserv.in/dell-inspiron-16-plus-price-in-india",
+      "https://dell.com/en-in/shop/laptops/new-inspiron-16-plus/spd/inspiron-16-7640-laptop",
+      "https://www.amazon.in/Dell-Inspiron-16-Plus-Laptop/dp/B0FM82KF5Y"
+    ],
+    "successor": {
+      "name": "Dell 16 Premium DA16250 (Core Ultra 7 255H, RTX 5050 8GB, 16GB, 1TB)",
+      "price_inr": null,
+      "url": "https://www.dell.com/en-in/shop/laptop-notebook-computers/dell-16-premium-laptop/spd/dell-da16250-laptop/cda16250cto04rino"
+    },
+    "confidence": "medium",
+    "notes": "This is the Inspiron 16 Plus 7640. In 2025 Dell India's page said it could not be bought online (call for price), and Smartprix's 7640 listings are out of stock. On Amazon.in the RTX 4060 version appears only as third-party import listings with 64GB RAM (e.g. B0FM82KF5Y), and I found no price for them. Our current amzn.to/4gKp0zE link is BROKEN: it redirects to the amazon.com homepage. The image is the 7640 chassis from a Smartprix listing of the Ultra 5 variant. Our specs (2.5K 120Hz 300 nits, 90Wh) match retailer listings, so no fixes. The Dell 16 Premium successor shows on 91mobiles with an RTX 5050, but I found no INR price."
+  },
+  {
+    "slug": "hp-omnibook-5-ryzen-ai-350",
+    "status": "available",
+    "price_inr": 92345,
+    "price_source_url": "https://www.smartprix.com/laptops/hp-omnibook-5-16-ag1048au-laptop-amd-ryzen-ppd1ob6i30po",
+    "price_source_name": "Smartprix (lowest at Flipkart, in stock, last changed 22 Dec 2026)",
+    "buy_url": "https://www.amazon.in/dp/B0F1DDQFWS",
+    "image_url": "https://cdn1.smartprix.com/rx-ipytHQlmS-w1200-h1200/pytHQlmS.webp",
+    "spec_fixes": {
+      "cpu_model": "Ryzen AI 7 350",
+      "gpu_model": "AMD Radeon 860M",
+      "display_size": 16,
+      "display_nits": 300,
+      "display_color_gamut": "62.5% sRGB",
+      "battery_wh": 59,
+      "weight_kg": 1.79
+    },
+    "sources": [
+      "https://www.smartprix.com/laptops/hp-omnibook-5-16-ag1048au-laptop-amd-ryzen-ppd1ob6i30po",
+      "https://www.amazon.in/HP-OmniBook-Previously-Pavilion-Touchscreen/dp/B0F1DDQFWS"
+    ],
+    "successor": null,
+    "confidence": "high",
+    "notes": "Exact India SKU is the 16-ag1048AU: Ryzen AI 7 350, 16GB LPDDR5x, 512GB, 16in 1920x1200 IPS touch at 300 nits and 62.5% sRGB, 59Wh, 1.79kg (HP/Amazon title says 1.8kg). The 60Hz refresh in the DB is consistent. Price is Rs 92,345 at Flipkart, down 5% over the last month per Smartprix (22 Dec 2026). The Amazon ASIN B0F1DDQFWS is the new ag1048au listing; B0FTVWVRLC is the Renewed one, so avoid it. The DB link was HP's category page."
+  },
+  {
+    "slug": "lenovo-yoga-9i-oled",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/lenovo-yoga-9i-83b1002gin-laptop-13th-ge-ppd1bdgeb0si",
+    "price_source_name": "Smartprix (83B1002GIN out of stock; last price Rs 1,33,189 at Amazon, changed 28 Aug 2026)",
+    "buy_url": "https://www.flipkart.com/lenovo-yoga-9-4k-oled-intel-evo-core-i7-13th-gen-1360p-16-gb-1-tb-ssd-windows-11-home-14irp8-2-1-laptop/p/itm03adbbc74367c",
+    "image_url": "https://www.91-img.com/pictures/laptops/lenovo/lenovo-83b1002gin-154350-v1-large-1.jpg",
+    "spec_fixes": {
+      "cpu_model": "Core i7-1360P",
+      "gpu_model": "Intel Iris Xe",
+      "gpu_tgp_watts": 0,
+      "ram_type": "LPDDR5",
+      "storage_gb": 1024,
+      "display_hz": 60,
+      "display_color_gamut": "100% DCI-P3",
+      "battery_wh": 75,
+      "weight_kg": 1.4
+    },
+    "sources": [
+      "https://www.smartprix.com/laptops/lenovo-yoga-9i-83b1002gin-laptop-13th-ge-ppd1bdgeb0si",
+      "https://www.91mobiles.com/lenovo-83b1002gin-core-i7-13th-gen-16-gb-1-tb-windows-11-laptop-price-in-india-154350"
+    ],
+    "successor": {
+      "name": "Lenovo Yoga 9 2-in-1 83SE0006IN (Core Ultra 7 355, 32GB, 1TB, 14in 2.8K OLED)",
+      "price_inr": 272990,
+      "url": "https://www.smartprix.com/laptops/lenovo-yoga-9-2-in-1-83se0006in-laptop-intel-ppd1ka9atzsh",
+      "price_source_url": "https://www.smartprix.com/laptops/lenovo-yoga-9-2-in-1-83se0006in-laptop-intel-ppd1ka9atzsh"
+    },
+    "confidence": "high",
+    "notes": "The DB entry is badly wrong. No Yoga 9i has an RTX 4060 or i7-13620H. The model our Flipkart link points to (14IRP8, 83B1002GIN) is a 2-in-1 with i7-1360P, Iris Xe, 16GB LPDDR5, 1TB, 14in 4K OLED touch (400 nits, 100% DCI-P3), 75Wh, 1.4kg. It is out of stock everywhere checked, and 91mobiles shows its MRP of Rs 2,30,890. The Flipkart URL is kept only as the canonical page; it is likely out of stock. The successor costs Rs 2,72,990 on Amazon, in stock, last changed 13 Nov 2026; I found no ASIN. The cheaper Yoga 9 2-in-1 14ILL10 (258V) is out of stock at Rs 2,31,900."
+  },
+  {
+    "slug": "acer-nitro-v-16",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/acer-nitro-v16-gaming-laptop-amd-ryzen-7-ppd11w4rjmka",
+    "price_source_name": "Smartprix (Nitro V16 ANV16-41 Ryzen 7 8845HS/RTX 4060 out of stock; last Rs 1,15,990 at Amazon, changed 23 Sept 2026)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-isMqbVbno-w1200-h1200/sMqbVbno.webp",
+    "spec_fixes": {
+      "cpu_model": "Ryzen 7 8845HS",
+      "storage_gb": 1024,
+      "weight_kg": 2.5
+    },
+    "sources": [
+      "https://www.smartprix.com/laptops/acer-nitro-v16-gaming-laptop-amd-ryzen-7-ppd11w4rjmka",
+      "https://www.amazon.in/Acer-AI-Powered-7-8845HS-Processor-ANV16-41/dp/B0BBFGLQJ9",
+      "https://www.business-standard.com/technology/gadgets/acer-nitro-v-16-gaming-laptops-powered-by-intel-chipset-launched-in-india-124101800442_1.html"
+    ],
+    "successor": {
+      "name": "Acer Nitro V 16S ANV16S-71 (Core 5 210H, RTX 5050 8GB, 16GB DDR5, 512GB, 16in 180Hz)",
+      "price_inr": 128999,
+      "url": "https://www.amazon.in/dp/B0G57Y4932",
+      "price_source_url": "https://www.smartprix.com/laptops/acer-nitro-v16s-anv16s-nh-qxbsi-001-gaming-ppd1t3vkwcvd"
+    },
+    "confidence": "medium",
+    "notes": "The DB config (i7-13620H + RTX 4060, Nitro V 16) does not exist. The Intel Nitro V 16 (ANV16-71) uses 14th-gen HX CPUs with an RTX 4050, and the i7-13620H was in the Nitro V 15. The India Nitro V 16 with an RTX 4060 is the AMD ANV16-41 (Ryzen 7 8845HS, 16GB DDR5, 1TB, 16in WUXGA 165Hz, about 2.5kg). It is now out of stock, and its RTX 5060 follow-up ANV16S-41 is also out of stock (Rs 1,32,990, Aug 2026). The Amazon ANV16-41 title says 57Whr, which conflicts with our 90Wh, but I did not change battery_wh without an Acer spec sheet. The existing ASIN B0CZJ5XHQT could not be checked. Successor price is Rs 1,28,999, in stock per Smartprix (last changed 16 Dec 2026)."
+  },
+  {
+    "slug": "lenovo-yoga-pro-9-16iah8",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://psref.lenovo.com/syspool/Sys/Image/Yoga/Yoga_Pro_9_16IRP8/Yoga_Pro_9_16IRP8_CT1_01.png",
+    "spec_fixes": {
+      "cpu_model": "Core i9-13905H",
+      "ram_type": "LPDDR5X",
+      "display_type": "Mini-LED",
+      "display_hz": 165,
+      "battery_wh": 75,
+      "weight_kg": 2.23
+    },
+    "sources": [
+      "https://www.notebookcheck.net/Lenovo-Yoga-Pro-9-16IRP8-RTX-4070.754609.0.html",
+      "https://www.amazon.in/Lenovo-16IRP8-83C00004US-Touchscreen-Notebook/dp/B0C7BK61NV",
+      "https://www.amazon.in/Lenovo-Touchscreen-i9-13905H-GeForce-Windows/dp/B0CZJ4TRWW"
+    ],
+    "successor": {
+      "name": "Lenovo Yoga Pro 9 83N7003AIN (NVIDIA RTX Spark N1X, 64GB, 1TB)",
+      "price_inr": 499991,
+      "url": "https://www.smartprix.com/laptops/lenovo-yoga-pro-9-83n7003ain-laptop-rtx-spark-ppd1tlrlg2ft",
+      "price_source_url": "https://www.smartprix.com/laptops/lenovo-yoga-pro-9-83n7003ain-laptop-rtx-spark-ppd1tlrlg2ft"
+    },
+    "confidence": "medium",
+    "notes": "The real model code is 16IRP8, not 16IAH8. It has an i9-13905H (not 13900H), RTX 4050/4060/4070 options, soldered LPDDR5X, a 16in 3.2K Mini-LED 165Hz panel (not OLED), and a 75Wh battery (the 2024 successor moved to 84Wh). Notebookcheck lists the RTX 4070 config at 2.23kg. I found no India retail listing with a price for the 16IRP8 + RTX 4070 + 32GB. Amazon.in has only US-import 'Slim Pro 9 16IRP8' listings with RTX 4050/4060 and no price. The existing ASIN B0CTYX4RLY could not be checked. The 2024 16IMH9 (Ultra 9 185H) is also out of stock (Rs 2,51,890, Jul 2026). The successor is the in-stock Yoga Pro 9 RTX Spark at Rs 4,99,991 (changed 23 Dec 2026). A 32GB Yoga Pro 9n is on pre-order on Smartprix at Rs 2,49,999, but TechEnclave reports the line launched in India 'from Rs 3,19,990', so that price is unconfirmed. I did not change the GPU TGP (no official figure found). The image is Lenovo PSREF (official)."
+  },
+  {
+    "slug": "lenovo-thinkpad-x1-carbon-gen12",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/lenovo-thinkpad-x1-carbon-gen-12-laptop-intel-ppd1s31jbyf6",
+    "price_source_name": "Smartprix (only India Gen 12 165U listing is 32GB/1TB, out of stock, Rs 2,79,990, last changed 27 Nov 2024)",
+    "buy_url": null,
+    "image_url": "https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_Gen_12/ThinkPad_X1_Carbon_Gen_12_CT1_01.png",
+    "spec_fixes": {
+      "battery_wh": 57,
+      "weight_kg": 1.08
+    },
+    "sources": [
+      "https://us.smartprix.com/laptops/lenovo-thinkpad-x1-carbon-gen-12-21kdsn2100-ppd15c8plb7l",
+      "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X1_Carbon_Gen_12/ThinkPad_X1_Carbon_Gen_12_Spec.PDF",
+      "https://www.smartprix.com/laptops/lenovo-thinkpad-x1-carbon-gen-12-laptop-intel-ppd1s31jbyf6"
+    ],
+    "successor": {
+      "name": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition 21NTS18F00 (Core Ultra 7 258V, 32GB, 512GB)",
+      "price_inr": 209990,
+      "url": "https://store.lenovo.com/in/en/nb-tp-x1-carbon-g13-u7-32g-512g-11p-21nts18f00-2191.html",
+      "price_source_url": "https://store.lenovo.com/in/en/nb-tp-x1-carbon-g13-u7-32g-512g-11p-21nts18f00-2191.html"
+    },
+    "confidence": "medium",
+    "notes": "I found no India listing for the Gen 12 with Ultra 7 165U, 16GB and 512GB. Gen 12 India listings are 32GB variants that have been out of stock since late 2024, and Gen 13 has replaced it. The DB price of Rs 1,19,999 has no India source behind it. The Amazon.in Gen 12 listings are third-party US imports (32GB/64GB) with no prices shown. The existing ASIN B0DQFQ8F3L could not be checked. The Gen 12 battery is 57Wh, and weight is about 1.08kg per the Smartprix US spec page (PSREF starting weight is about 1.09kg). The 14in WUXGA IPS 400-nit display in the DB is plausible. The Gen 13 successor is Rs 2,09,990 on the Lenovo India store (MRP 3,65,000), seen 24 Dec 2026 with in-stock schema."
+  },
+  {
+    "slug": "gigabyte-aero-16",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": "https://www.amazon.in/dp/B0BVRLCN99",
+    "image_url": "https://www.notebookcheck.net/typo3temp/_processed_/5/0/csm_title2a_e8f59f9d02.jpg",
+    "spec_fixes": {
+      "cpu_model": "Core i9-13900H",
+      "gpu_model": "RTX 4070",
+      "gpu_tgp_watts": 105,
+      "storage_gb": 1024,
+      "display_type": "OLED",
+      "display_hz": 60,
+      "display_color_gamut": "100% DCI-P3",
+      "battery_wh": 88,
+      "weight_kg": 2.1
+    },
+    "sources": [
+      "https://www.notebookcheck.net/Gigabyte-AERO-16-OLED-BSF.713664.0.html",
+      "https://www.amazon.in/Gigabyte-AERO-16-OLED-BSF-A3US964SP/dp/B0BVRLCN99",
+      "https://gigabyte.com/Laptop/AERO-16-OLED--2023/sp"
+    ],
+    "successor": {
+      "name": "Gigabyte AERO X16 (Ryzen AI 7 350, RTX 5070) - import only",
+      "price_inr": 304010,
+      "url": "https://www.tanotis.com/products/gigabyte-16-aero-x16-laptop-copilot-pc-space-gray-1"
+    },
+    "confidence": "low",
+    "notes": "The DB config (i9-13900HX + RTX 4080 130W, IPS 120Hz, 2TB) does not match any AERO 16. The 2023 AERO 16 OLED (BSF) has an i9-13900H, RTX 4070 (105W), 32GB DDR5, 1TB, a 16in 4K (3840x2400) OLED 60Hz panel (100% DCI-P3), and an 88Wh battery. Weight is 2.1kg measured by Notebookcheck (Gigabyte says about 1.9-2.0kg). The only Amazon.in listing is a US import (BSF-A3US964SP, B0BVRLCN99) with no price shown, so it is likely unavailable. I found no India retail price; the old AERO 16 XE5/YE5 listings are 12th gen. The existing ASIN B0D8TNQGHH could not be checked. The AERO X16 is not officially sold in India: the Tanotis import price includes duties and the listing is undated. Consider dropping this laptop from the site."
+  },
+  {
+    "slug": "asus-rog-zephyrus-g14-2024",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/asus-rog-zephyrus-g14-ga403uv-qs085ws-gaming-ppd1lgg8myeg",
+    "price_source_name": "Smartprix (GA403UV-QS085WS out of stock; last Rs 1,49,990 at Amazon, changed 29 May 2026)",
+    "buy_url": "https://www.amazon.in/dp/B0DBVNBH25",
+    "image_url": "https://cdn1.smartprix.com/rx-iLRXQEQIc-w1200-h1200/LRXQEQIc.webp",
+    "spec_fixes": {
+      "cpu_model": "Ryzen 9 8945HS",
+      "gpu_model": "RTX 4060",
+      "gpu_tgp_watts": 90,
+      "ram_gb": 16,
+      "ram_type": "LPDDR5X",
+      "display_hz": 120,
+      "display_color_gamut": "100% DCI-P3",
+      "battery_wh": 73,
+      "weight_kg": 1.5
+    },
+    "sources": [
+      "https://www.smartprix.com/laptops/asus-rog-zephyrus-g14-ga403uv-qs085ws-gaming-ppd1lgg8myeg",
+      "https://www.amazon.in/ASUS-Zephyrus-500nits-Processor-GA403UV-QS086WS/dp/B0DBVNBH25",
+      "https://www.fonearena.com/blog/426680/asus-rog-zephyrus-g14-2024-price-india-features.html"
+    ],
+    "successor": {
+      "name": "ASUS ROG Zephyrus G14 GA403GM-SY163WS (Ryzen AI 9 465, RTX 5060 8GB, 16GB, 1TB)",
+      "price_inr": 259990,
+      "url": "https://www.smartprix.com/laptops/asus-rog-zephyrus-g14-ga403gm-sy163ws-gaming-ppd1xs9ar0ir",
+      "price_source_url": "https://www.smartprix.com/laptops/asus-rog-zephyrus-g14-ga403gm-sy163ws-gaming-ppd1xs9ar0ir"
+    },
+    "confidence": "high",
+    "notes": "The DB specs are wrong. There is no 8945HX3D CPU or RTX 4090 in the G14 2024. India got a single variant: Ryzen 9 8945HS, RTX 4060 8GB at 90W (65W + 25W Dynamic Boost), 16GB LPDDR5X, 1TB, 14in 3K (2880x1800) OLED at 120Hz, 500 nits and 100% DCI-P3, 73Wh, 1.5kg. India launch price was Rs 1,74,990. It is now out of stock per Smartprix (last Rs 1,49,990, May 2026) and 91mobiles. buy_url B0DBVNBH25 is the GA403UV-QS086WS (same specs with Office); it is likely unavailable. The existing ASIN B0DQHJ4VKL could not be checked. Successor price is Rs 2,59,990, in stock, last changed 8 Oct 2026."
+  }
+]

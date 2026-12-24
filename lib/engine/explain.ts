@@ -39,6 +39,7 @@ export function explainSpecs(l: Laptop, all: Laptop[]): { analysis: Analysis; ro
     ? `${a.cpu.cores} cores: ${a.cpu.pCores} performance cores for heavy tasks and ${a.cpu.cores - a.cpu.pCores} efficiency cores for background work, ${a.cpu.threads} threads.`
     : `${a.cpu.cores} cores, ${a.cpu.threads} threads.`
 
+  const assumed = (f: string) => (l.assumed ?? []).includes(f)
   const rows: SpecRow[] = [
     {
       key: 'cpu',
@@ -92,7 +93,7 @@ export function explainSpecs(l: Laptop, all: Laptop[]): { analysis: Analysis; ro
       key: 'refresh',
       group: 'Screen',
       label: 'Refresh rate',
-      value: `${l.display_hz} Hz`,
+      value: assumed('display_hz') ? 'Not listed (likely 60 Hz)' : `${l.display_hz} Hz`,
       meaning: 'How many times per second the screen updates. 60 Hz is normal; 120 Hz and above makes scrolling and games look much smoother.',
       verdict: l.display_hz >= 144 ? 'Great for fast games.' : l.display_hz >= 120 ? 'Smooth everyday use and casual gaming.' : 'Normal screen; fine for study and work.',
       whoNeeds: 'Gamers most; everyone notices smoother scrolling.',
@@ -114,9 +115,9 @@ export function explainSpecs(l: Laptop, all: Laptop[]): { analysis: Analysis; ro
       key: 'brightness',
       group: 'Screen',
       label: 'Brightness',
-      value: l.display_nits ? `${l.display_nits} nits` : 'Not listed',
+      value: assumed('display_nits') || !l.display_nits ? 'Not listed by the brand' : `${l.display_nits} nits`,
       meaning: 'How bright the screen gets. 300 nits is fine indoors; 400+ stays readable near windows and outdoors.',
-      verdict: (l.display_nits ?? 0) >= 400 ? 'Bright enough for sunny rooms.' : (l.display_nits ?? 0) >= 300 ? 'Fine indoors.' : 'Dim: hard to use near windows.',
+      verdict: assumed('display_nits') ? 'The brand does not list brightness. Budget laptops are usually 250 to 300 nits, fine indoors.' : (l.display_nits ?? 0) >= 400 ? 'Bright enough for sunny rooms.' : (l.display_nits ?? 0) >= 300 ? 'Fine indoors.' : 'Dim: hard to use near windows.',
       whoNeeds: 'Anyone working near windows, in cafes or outdoors.',
       score: a.sub.brightness,
       ...r('brightness'),
@@ -125,9 +126,9 @@ export function explainSpecs(l: Laptop, all: Laptop[]): { analysis: Analysis; ro
       key: 'battery',
       group: 'Everyday',
       label: 'Battery',
-      value: `${l.battery_wh} Wh`,
+      value: assumed('battery_wh') ? 'Not listed by the brand' : `${l.battery_wh} Wh`,
       meaning: 'Battery size in watt-hours. Bigger lasts longer, but an efficient processor matters as much as size. Gaming laptops drain fast.',
-      verdict: a.sub.battery >= 80 ? 'Lasts a full college day.' : a.sub.battery >= 55 ? 'About half a day of real use.' : 'Short: plan to sit near a socket.',
+      verdict: assumed('battery_wh') ? 'The brand does not list the battery size, so we scored it cautiously.' : a.sub.battery >= 80 ? 'Lasts a full college day.' : a.sub.battery >= 55 ? 'About half a day of real use.' : 'Short: plan to sit near a socket.',
       whoNeeds: 'Students and anyone who works away from a desk.',
       score: a.sub.battery,
       ...r('battery'),

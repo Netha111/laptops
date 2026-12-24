@@ -1,0 +1,50 @@
+hp-15s-core-i3-gen13 [discontinued, medium] link -> successor; image replaced
+dell-inspiron-15-5630 [available, medium] price 58900 -> 103999; link -> https://www.amazon.in/dp/B0C4Z8QZW5; image added; cpu_model: Core i7-13620H -> Core i7-1360P; ram_type: DDR5 -> LPDDR5; display_size: 15.6 -> 16; weight_kg: 1.95 -> 1.85
+dell-inspiron-16-rtx4060 [discontinued, medium] link -> successor; image replaced
+hp-omnibook-5-ryzen-ai-350 [available, high] price 85000 -> 92345; link -> https://www.amazon.in/dp/B0F1DDQFWS; image replaced; cpu_model: Ryzen AI 350 -> Ryzen AI 7 350; gpu_model: Radeon Graphics -> AMD Radeon 860M; display_size: 15.6 -> 16; display_nits: 350 -> 300; display_color_gamut: 100 -> 62.5% sRGB; battery_wh: 75 -> 59; weight_kg: 1.8 -> 1.79
+lenovo-yoga-9i-oled [discontinued, high] link -> successor; image replaced; cpu_model: Core i7-13620H -> Core i7-1360P; gpu_model: RTX 4060 -> Intel Iris Xe; gpu_tgp_watts: 70 -> 0; ram_type: LPDDR5X -> LPDDR5; storage_gb: 512 -> 1024; display_hz: 120 -> 60; display_color_gamut: 99 -> 100% DCI-P3; battery_wh: 80 -> 75; weight_kg: 1.65 -> 1.4
+acer-nitro-v-16 [discontinued, medium] link -> successor; image added; cpu_model: Core i7-13620H -> Ryzen 7 8845HS; storage_gb: 512 -> 1024; weight_kg: 2.4 -> 2.5
+lenovo-yoga-pro-9-16iah8 [discontinued, medium] link -> successor; image added; cpu_model: Core i9-13900H -> Core i9-13905H; ram_type: DDR5 -> LPDDR5X; display_type: OLED -> Mini-LED; display_hz: 120 -> 165; battery_wh: 96 -> 75; weight_kg: 2.1 -> 2.23
+lenovo-thinkpad-x1-carbon-gen12 [discontinued, medium] link -> successor; image added; battery_wh: 54 -> 57; weight_kg: 1.25 -> 1.08
+gigabyte-aero-16 [discontinued, low] link -> successor; image added
+asus-rog-zephyrus-g14-2024 [discontinued, high] link -> successor; image added; cpu_model: Ryzen 9 8945HX3D -> Ryzen 9 8945HS; gpu_model: RTX 4090 -> RTX 4060; gpu_tgp_watts: 150 -> 90; ram_gb: 32 -> 16; ram_type: DDR5 -> LPDDR5X; display_hz: 165 -> 120; display_color_gamut: null -> 100% DCI-P3; battery_wh: 80 -> 73; weight_kg: 1.75 -> 1.5
+acer-aspire-lite-al15-41 [available, high] price 45990 -> 58990; link -> https://www.amazon.in/dp/B0DG2GCTD7; image replaced; weight_kg: 1.8 -> 1.59
+hp-pavilion-x360-14-touchscreen [discontinued, medium] link -> successor; image replaced; display_nits: 350 -> 250; ram_type: LPDDR5 -> DDR4
+acer-swift-go-14-ai [available, medium] price 75730 -> 68999; link -> https://www.amazon.in/dp/B0BJDJY8LY; image replaced; cpu_model: Core Ultra 5/7 -> Snapdragon X Plus X1P-42-100; gpu_model: Intel Graphics -> Qualcomm Adreno; display_size: 14 -> 14.5
+asus-tuf-gaming-f16 [discontinued, medium] link -> successor; image added
+asus-vivobook-pro-16 [discontinued, medium] link -> successor; image added; display_hz: 240 -> 120; display_nits: 500 -> 600; weight_kg: 2.3 -> 1.9
+lenovo-yoga-slim-7-core-ultra [available, medium] price 109990 -> 159890; link -> https://www.amazon.in/dp/B0FNQYPBT9; image replaced
+lenovo-legion-5 [discontinued, medium] link -> successor; image added
+hp-envy-16-h2043dx [not_found, low] link -> successor
+alienware-m16-r2-rtx4070 [discontinued, medium] link -> successor; image replaced; battery_wh: 86 -> 90
+apple-macbook-pro-16-m3-pro [discontinued, high] link -> successor; image added; display_size: 16 -> 16.2; display_nits: 3000 -> 1600; weight_kg: 2.15 -> 2.14
+asus-vivobook-go-15 [available, high] price 50990 -> 48042; link -> https://www.amazon.in/dp/B09BB6DTW9; image replaced
+hp-victus-15-fb1101tx [discontinued, medium] link -> successor; image added
+asus-vivobook-s14-core-ultra [available, high] price 75990 -> 96990; link -> https://www.amazon.in/dp/B0F9YFTS75; image replaced; cpu_model: Core Ultra 5/7 -> Core Ultra 5 225H
+lenovo-slim-5-pro-16 [discontinued, medium] link -> successor; image added
+hp-envy-x360-14-oled [discontinued, medium] link -> successor; image replaced
+msi-prestige-16-evo [available, high] price 109999 -> 149571; link -> https://www.amazon.in/dp/B0BWMKCH78; image added; gpu_model: RTX 4070 -> Intel Iris Xe; gpu_tgp_watts: 100 -> 0; ram_type: DDR5 -> LPDDR5; display_type: OLED -> IPS; display_hz: 120 -> 165; display_color_gamut: null -> 100% DCI-P3; battery_wh: 96 -> 82; weight_kg: 2.35 -> 1.9
+macbook-air-m5-15 [available, high] price 119900 -> 155990; link -> https://www.amazon.in/dp/B0GR1528P7; image replaced
+lenovo-thinkpad-x1-carbon-core-ultra [discontinued, medium] link -> successor; image replaced
+asus-proart-studiobook-16 [discontinued, medium] link -> successor; image replaced; display_hz: 60 -> 120; ram_type: LPDDR5X -> DDR5; weight_kg: 1.85 -> 2.4
+razer-blade-16-2024 [discontinued, medium] link -> successor; image added; cpu_model: Core i9-13900HX -> Core i9-14900HX; gpu_tgp_watts: 150 -> 175; display_type: Mini-LED -> OLED
+lenovo-ideapad-slim-3 [available, medium] price 52000 -> 64990; link -> https://www.amazon.in/dp/B0GT4MJ1K6; image replaced; display_size: 15.6 -> 15.3; display_nits: 220 -> 300; display_color_gamut: 45 -> 45% NTSC; battery_wh: 56 -> 50; weight_kg: 1.65 -> 1.59
+hp-victus-15-rtx5060 [available, low] price 65990 -> 129990; link -> https://www.amazon.in/dp/B0G3VKS29Q; image replaced
+dell-inspiron-14-plus-rtx4050 [not_found, medium] link -> successor; image replaced; gpu_model: RTX 4050 -> Intel Graphics (integrated); gpu_tgp_watts: 70 -> 0; display_nits: 350 -> 300
+asus-zenbook-s-14 [not_found, medium] link -> successor; image added
+hp-spectre-x360-14-2026 [not_found, low] link -> successor
+hp-zbook-firefly-14-g9 [discontinued, medium] link -> successor; image replaced; cpu_model: Core i7-12700H -> Core i5-1235U; gpu_model: RTX 2050 Ada -> Intel Iris Xe (integrated); gpu_tgp_watts: 30 -> 0; ram_type: DDR5 -> DDR5; storage_gb: 512 -> 1024; battery_wh: 70 -> 51; weight_kg: 1.38 -> 1.47
+asus-zenbook-14-core-ultra [discontinued, medium] link -> successor; image replaced; cpu_model: Core Ultra 7 (Series 2) -> Core Ultra 7 255H
+dell-xps-15-9530 [discontinued, high] link -> successor; gpu_tgp_watts: 100 -> 50; display_hz: 120 -> 60; display_nits: 600 -> 400; display_color_gamut: null -> 100% DCI-P3; weight_kg: 2.15 -> 1.94
+lenovo-legion-5-rtx4060 [discontinued, medium] price 165090 -> 126999; link -> successor; image replaced; display_hz: 240 -> 144; display_nits: 400 -> 300; display_color_gamut: 100 -> 100% sRGB; battery_wh: 80 -> 60; weight_kg: 2.3 -> 2.32
+asus-rog-strix-g16-rtx5070ti [discontinued, medium] price 299000 -> 249990; link -> successor; image replaced
+dell-inspiron-15-ryzen5 [discontinued, medium] price 53015 -> 61990; link -> successor; image replaced; battery_wh: 54 -> 41; ram_type: DDR5 -> DDR4
+lenovo-loq-15iax9 [available, high] price 70000 -> 139990; link -> https://www.flipkart.com/lenovo-loq-intel-core-i7-12th-gen-12650hx-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-4050-6gb-gddr6-144-hz-15iax9e-gaming-laptop/p/itm3c923dd73a353?pid=COMHGAKFDXE92HUG; image replaced
+dell-xps-13-2026 [available, low] price 79999 -> 94990; link -> https://www.reliancedigital.in/product/dell-new-xps-13-ai-enabled-laptop-series-3-intel-core-5-320-intel-graphics-16gb-lpddr5x-ram-512gb-ssd-3404-cm-134-inch-touchscreen-infinityedge-25k-30-120hz-500nits-backlit-keyboard-windows-11-home-ms-office-2024-sky-dx13260-ms7d6u-10332167; image added
+macbook-air-m4-13 [discontinued, medium] link -> successor; image replaced; battery_wh: 52 -> 53.8
+hp-elitebook-660-core-ultra [not_found, low] link -> successor
+asus-tuf-gaming-a16-2025 [discontinued, medium] link -> successor; image replaced
+apple-macbook-air-15-m3 [discontinued, high] price 119999 -> 124990; link -> successor; image added; gpu_model: Apple GPU 8-core -> Apple M3 GPU (10-core); ram_type: LPDDR5X -> LPDDR5; battery_wh: 70 -> 66.5; weight_kg: 1.55 -> 1.51
+asus-tuf-a16-2026 [not_found, medium] link -> successor; image added; gpu_model: RTX 4070 -> RTX 5070; gpu_tgp_watts: 110 -> 115; ram_gb: 32 -> 16; display_nits: 300 -> 400; weight_kg: 2.4 -> 2.2
+dell-xps-15 [discontinued, medium] link -> successor; image added
+razer-blade-16-rtx5090 [not_found, medium] link -> successor; image replaced; storage_gb: 1024 -> 2048

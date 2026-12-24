@@ -1,0 +1,216 @@
+[
+  {
+    "slug": "acer-aspire-lite-al15-41",
+    "status": "available",
+    "price_inr": 58990,
+    "price_source_url": "https://www.amazon.in/dp/B0DG2GCTD7",
+    "price_source_name": "Amazon.in (live page, 24 Dec 2026)",
+    "buy_url": "https://www.amazon.in/dp/B0DG2GCTD7",
+    "alt_buy_url": "https://www.amazon.in/dp/B0DG2LSP9N",
+    "image_url": "https://m.media-amazon.com/images/I/718UBZxpxrL._SL1500_.jpg",
+    "spec_fixes": {
+      "weight_kg": 1.59
+    },
+    "sources": {
+      "weight_kg": "https://www.amazon.in/dp/B0DG2GCTD7"
+    },
+    "successor": null,
+    "confidence": "high",
+    "notes": "Exact config (Ryzen 5 5625U / 16GB / 512GB, AL15-41) in stock. B0DG2GCTD7 (SmartChoice, no Office) Rs 58,990, MRP 74,999. B0DG2LSP9N (with Office 2024, our current amzn.to link resolves to it) Rs 59,990. Price up ~Rs 13,000 vs DB (2026 RAM price rise). Both listings say 1.59 kg. Image loads (200, jpeg)."
+  },
+  {
+    "slug": "hp-pavilion-x360-14-touchscreen",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.flipkart.com/a/p/itm1560B170CB029",
+    "price_source_name": "Flipkart (16GB variant, 24 Dec 2026)",
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/618zAXbM4uL._SL1500_.jpg",
+    "spec_fixes": {
+      "display_nits": 250,
+      "ram_type": "DDR4"
+    },
+    "sources": {
+      "display_nits": "https://www.flipkart.com/a/p/itm1560B170CB029",
+      "ram_type": "https://www.amazon.in/dp/B0CJ2KWNNQ"
+    },
+    "successor": {
+      "name": "HP Pavilion x360 14-ek1148TU (i5-1335U / 16GB DDR4 / 512GB)",
+      "price_inr": 95629,
+      "url": "https://www.flipkart.com/a/p/itm1560B170CB029"
+    },
+    "confidence": "medium",
+    "notes": "No 8GB i5-1335U Pavilion x360 14 found in India; every i5-1335U listing (ek1148TU, ek1010TU, ek1151TU) is 16GB DDR4. Our Amazon ASIN B0CJ2KWNNQ is now the 16GB DDR4 ek1148TU and shows 'Currently unavailable'. The 16GB ek1148TU is in stock on Flipkart at Rs 95,629 (title MRP 1,04,500). Simplest fix may be to change our entry to the 16GB config (ram_gb 16, ram_type DDR4) at that price. HP has renamed Pavilion to OmniBook 5, so the line is winding down. Image is the Amazon photo of this model (B0CJ2KWNNQ), loads OK."
+  },
+  {
+    "slug": "acer-swift-go-14-ai",
+    "status": "available",
+    "price_inr": 68999,
+    "price_source_url": "https://www.flipkart.com/acer-swift-go-14-ai-office-2024-m365-basic-snapdragon-x-plus-16-gb-512-gb-ssd-windows-11-home-sfg14-01-x9c8-thin-light-laptop/p/itmd59652b059190?pid=COMH6ZKTTGFFBJZA",
+    "price_source_name": "Flipkart (live page JSON-LD, InStock, 24 Dec 2026)",
+    "buy_url": "https://www.amazon.in/dp/B0BJDJY8LY",
+    "alt_buy_url": "https://www.flipkart.com/acer-swift-go-14-ai-office-2024-m365-basic-snapdragon-x-plus-16-gb-512-gb-ssd-windows-11-home-sfg14-01-x9c8-thin-light-laptop/p/itmd59652b059190?pid=COMH6ZKTTGFFBJZA",
+    "image_url": "https://m.media-amazon.com/images/I/71D2EbViX0L._SL1500_.jpg",
+    "spec_fixes": {
+      "cpu_model": "Snapdragon X Plus X1P-42-100",
+      "gpu_model": "Qualcomm Adreno",
+      "display_size": 14.5
+    },
+    "sources": {
+      "cpu_model": "https://www.amazon.in/dp/B0BJDJY8LY",
+      "gpu_model": "https://www.amazon.in/dp/B0BJDJY8LY",
+      "display_size": "https://www.notebookcheck.net/Acer-Swift-Go-14-AI.983735.0.html"
+    },
+    "successor": null,
+    "confidence": "medium",
+    "notes": "Our link (fktr.in) and our battery/weight (75Wh, 1.32kg) are the Snapdragon X Plus SFG14-01 model, not Intel Core Ultra. The Intel Swift Go 14 AI (SFG14-73) is no longer listed on Amazon.in. Snapdragon SFG14-01-X9C8, 16GB LPDDR5X/512GB: Flipkart Rs 68,999 (lowest), Amazon B0BJDJY8LY Rs 79,990 (MRP 1,08,799). Amazon lists it as 14.5in WUXGA; reviews of some SKUs say 2560x1600 120Hz, so refresh rate and resolution for the India SKU are not confirmed and were left alone. 75Wh and 1.32kg confirmed by Acer/Notebookcheck."
+  },
+  {
+    "slug": "asus-tuf-gaming-f16",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/81s9D9cey-L._SL1500_.jpg",
+    "spec_fixes": {},
+    "sources": {},
+    "successor": {
+      "name": "ASUS TUF F16 (2026) FX608JMI-TU251WS, Core i7-14650HX, RTX 5060 8GB, 16GB, 1TB, 144Hz",
+      "price_inr": 224990,
+      "url": "https://www.amazon.in/dp/B09BFPNHGM"
+    },
+    "confidence": "medium",
+    "notes": "Our ASIN B0CYSFVQ8Z now returns Amazon 'Page Not Found'. No Indian listing found for TUF F16 with i9-13900H + RTX 4060; Amazon.in only sells 2026 TUF F16 SKUs (Core 5 210H/RTX 4050 at Rs 1,37,990; i7-14650HX/RTX 5050 at Rs 2,09,990; i7-14650HX/RTX 5060 at Rs 2,24,990, also on Smartprix as of 17 Nov 2026). Closest like-for-like successor is the RTX 5060 model. The image is from the TUF F16 FX607 chassis (2026 FX607VU listing B0HK8L1VTG), not the exact i9/4060 SKU; swap it if you want the exact SKU. CPU pairing (i9-13900H in F16) not verified, specs left alone."
+  },
+  {
+    "slug": "asus-vivobook-pro-16",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/asus-vivobook-pro-16-oled-2023-k6602vu-lz952ws-ppd1l3i9kah2",
+    "price_source_name": "Smartprix (sister K6602VU SKU, out of stock)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-iy9QIOtvW-w1200-h1200/y9QIOtvW.webp",
+    "spec_fixes": {
+      "display_hz": 120,
+      "display_nits": 600,
+      "weight_kg": 1.9
+    },
+    "sources": {
+      "display_hz": "https://www.smartprix.com/laptops/asus-vivobook-pro-16-oled-2023-k6602vu-lz952ws-ppd1l3i9kah2",
+      "display_nits": "https://www.smartprix.com/laptops/asus-vivobook-pro-16-oled-2023-k6602vu-lz952ws-ppd1l3i9kah2",
+      "weight_kg": "https://www.smartprix.com/laptops/asus-vivobook-pro-16-oled-2023-k6602vu-lz952ws-ppd1l3i9kah2"
+    },
+    "successor": {
+      "name": "ASUS ProArt P16 (2026) H7606GM, Ryzen AI 9 465, RTX 5060 8GB, 16GB LPDDR5X, 1TB, 3K OLED",
+      "price_inr": 289990,
+      "url": "https://www.amazon.in/dp/B0HLFVQTTB"
+    },
+    "confidence": "medium",
+    "notes": "Our ASIN B0CYGH5Q3Q now returns Amazon 'Page Not Found'. No Indian listing for K6602VV (i7-13700H/RTX 4060/32GB). Sister K6602VU-LZ952WS (i9/RTX 4050) is out of stock on Smartprix (last Rs 1,39,485). The Vivobook Pro 16 dGPU line no longer appears on Amazon.in; the ProArt P16 (2026) with RTX 5060 is the nearest ASUS 16in OLED creator laptop with a dGPU, and costs far more. K6602 OLED is 3.2K 120Hz (not 240Hz), 96Wh (matches DB), 1.9kg. Image is the K6602 chassis (same body)."
+  },
+  {
+    "slug": "lenovo-yoga-slim-7-core-ultra",
+    "status": "available",
+    "price_inr": 159890,
+    "price_source_url": "https://www.smartprix.com/laptops/lenovo-yoga-slim-7-14imh9-83cv00dfin-laptop-ppd1vpqat7zi",
+    "price_source_name": "Amazon.in via Smartprix (last changed 18 Dec 2026; Amazon live page shows same)",
+    "buy_url": "https://www.amazon.in/dp/B0FNQYPBT9",
+    "image_url": "https://m.media-amazon.com/images/I/81PaO9Q1WFL._SL1500_.jpg",
+    "spec_fixes": {},
+    "sources": {},
+    "successor": null,
+    "confidence": "medium",
+    "notes": "Exact config 83CV00DFIN (Core Ultra 5 125H/16GB/512GB/14in WUXGA OLED, 1.39kg) is in stock on Amazon, but at Rs 1,59,890 (MRP 2,00,000). Smartprix says the price rose 37% in the last month and Amazon is the only store listing it. It was Rs 77,490 in June 2026 (DealsMagnet), so today's price looks like a scarcity/3rd-party price for an old model. Consider hiding it or flagging it as poor value. Lenovo usually ships this model with LPDDR5X, not DDR5, but that was not confirmed here, so it was left alone."
+  },
+  {
+    "slug": "lenovo-legion-5",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/lenovo-legion-slim-5-82y9009jin-gaming-laptop-ppd1271zv0pp",
+    "price_source_name": "Smartprix (Out Of Stock, last Rs 1,81,890 on 24 Nov 2026)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-iJ0pkQUTw-w1200-h1200/J0pkQUTw.webp",
+    "spec_fixes": {},
+    "sources": {},
+    "successor": {
+      "name": "Lenovo Legion 5 2026 (83Q7009KIN), Ryzen 7 250, RTX 5060 8GB, 16GB, 512GB, 15.3in WQXGA OLED 165Hz",
+      "price_inr": 215990,
+      "url": "https://www.amazon.in/dp/B0HF8J2R34"
+    },
+    "confidence": "medium",
+    "notes": "The Ryzen 7 7840HS + RTX 4060 + 16GB + 1TB config is really the Legion SLIM 5 16APH8 (82Y9009JIN), not Legion 5; consider renaming. Smartprix lists it as Out Of Stock (16in 2560x1600, 80Wh, matches our battery). There was no link in our DB. Successor on Amazon: Legion 5 2026 Ryzen 7 250/RTX 5060 at Rs 2,15,990, in stock. A Legion 5 2025 Ryzen 7 260/RTX 5060/1TB (B0FY33Z1YB) exists but showed no price or stock. GPU TGP (115W) not verified."
+  },
+  {
+    "slug": "hp-envy-16-h2043dx",
+    "status": "not_found",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": null,
+    "spec_fixes": {
+      "cpu_model": "Core i9-13900H",
+      "weight_kg": 2.32
+    },
+    "sources": {
+      "cpu_model": "https://www.notebookcheck.net/HP-Envy-16-h1000.750145.0.html",
+      "weight_kg": "https://laptoping.com/specs/product/hp-envy-16-h1023dx"
+    },
+    "successor": {
+      "name": "HP OMEN 16 (am0279TX), Core i9-14900HX, RTX 5060 8GB, 24GB DDR5, 1TB, 16in 2K 165Hz",
+      "price_inr": 249990,
+      "url": "https://www.amazon.in/dp/B0FM3SP8QZ"
+    },
+    "confidence": "low",
+    "notes": "Our ASIN B0D1FQC7V9 now returns Amazon 'Page Not Found'. 'h2043dx' is a US SKU code, and no Indian listing for an Envy 16 with RTX 4070/32GB/OLED was found. The 2023 Envy 16 (h1000 series) uses i9-13900H (H, not HX) and the US SKUs found have RTX 4060, 16GB, 2.8K OLED 120Hz or WQXGA IPS, about 2.3kg. HP has since folded Envy into OmniBook, which has no dGPU option. The nearest HP 16in with an RTX GPU sold in India is the OMEN 16, a gaming laptop rather than a creator one. Suggest removing this entry or swapping it for an India-sold model. GPU and battery not changed because the exact SKU could not be confirmed."
+  },
+  {
+    "slug": "alienware-m16-r2-rtx4070",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://smartprix.com/laptops/dell-alienware-m16-r2-2024-gaming-laptop-32gb-ppd1zmhse3r1",
+    "price_source_name": "Smartprix (Out Of Stock, last Rs 2,14,989)",
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/71VgrFF9PcL._SL1500_.jpg",
+    "spec_fixes": {
+      "battery_wh": 90
+    },
+    "sources": {
+      "battery_wh": "https://smartprix.com/laptops/dell-alienware-m16-r2-2024-gaming-laptop-32gb-ppd1zmhse3r1"
+    },
+    "successor": {
+      "name": "Alienware 16 Aurora, Core 7 240H, RTX 5060 8GB, 16GB DDR5, 1TB, 16in WQXGA 120Hz",
+      "price_inr": 201990,
+      "url": "https://www.amazon.in/dp/B07H3LJ1XW"
+    },
+    "confidence": "medium",
+    "notes": "Our ASIN B0CYLXD4K5 is the exact config (Ultra 9 185H/32GB/1TB/RTX 4070, 240Hz, 2.61kg) but Amazon says 'Currently unavailable. We don't know when or if this item will be back in stock.' Smartprix also shows it Out Of Stock. Reliance Digital and 91mobiles had older listings around Rs 2.17-2.20 lakh. Successor price is from an Amazon search result snippet on 24 Dec 2026; the dp page was not opened. A cheaper Aurora RTX 5060 listing (B0FBHXJG7K, Rs 1,84,000) also exists but its seller was not checked. TGP 130W not verified."
+  },
+  {
+    "slug": "apple-macbook-pro-16-m3-pro",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/apple-macbook-pro-16-2023-laptop-apple-ppd1td8xyxzb",
+    "price_source_name": "Smartprix (18GB/512GB, Out Of Stock, last Rs 2,19,900 on 18 Nov 2026)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-ipO0D0DmL-w1200-h1200/pO0D0DmL.webp",
+    "spec_fixes": {
+      "display_size": 16.2,
+      "display_nits": 1600,
+      "weight_kg": 2.14
+    },
+    "sources": {
+      "display_size": "https://www.smartprix.com/laptops/apple-macbook-pro-16-2023-laptop-apple-ppd1td8xyxzb",
+      "display_nits": "https://www.smartprix.com/laptops/apple-macbook-pro-16-2023-laptop-apple-ppd1td8xyxzb",
+      "weight_kg": "https://www.smartprix.com/laptops/apple-macbook-pro-16-2023-laptop-apple-ppd1td8xyxzb"
+    },
+    "successor": {
+      "name": "Apple MacBook Pro 16 (2026) M5 Pro 18-core CPU / 20-core GPU, 24GB, 1TB",
+      "price_inr": 323900,
+      "url": "https://www.amazon.in/dp/B0GR1KMQ29"
+    },
+    "confidence": "high",
+    "notes": "Our ASIN B0CZLD8RYM now returns Amazon 'Page Not Found'. Apple replaced the M3 Pro MacBook Pro in late 2024, and the 18GB/1TB config was build-to-order only. Smartprix lists the 18GB/512GB M3 Pro 16 as Out Of Stock. Display is 16.2in, 600 nits SDR, 1000 sustained / 1600 peak HDR. 3000 nits is wrong, so 1600 peak was used. 100Wh matches. The M3 Pro uses LPDDR5, not LPDDR5X, but that is not in the cited source so it was not added as a fix. The successor (M5 Pro 16, 24GB/1TB) is in stock on Amazon at Rs 3,23,900 (MRP 3,59,900)."
+  }
+]

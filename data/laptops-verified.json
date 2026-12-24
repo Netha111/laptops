@@ -1,0 +1,678 @@
+[
+  {
+    "slug": "hp-15s-core-i3-gen13",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0DN61DH5X",
+    "image_url": "https://cdn1.smartprix.com/rx-iRHPm5yN9-w1200-h1200/RHPm5yN9.webp",
+    "successor": {
+      "name": "HP 15 fd0018TU (Core i3-1315U, 8GB DDR4, 512GB, 15.6in FHD)",
+      "price_inr": 53000,
+      "url": "https://www.amazon.in/dp/B0DN61DH5X"
+    }
+  },
+  {
+    "slug": "dell-inspiron-15-5630",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 103999,
+    "price_source": "Smartprix (lowest at Amazon, in stock)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0C4Z8QZW5",
+    "image_url": "https://cdn1.smartprix.com/rx-ieTAlbooR-w1200-h1200/eTAlbooR.webp",
+    "cpu_model": "Core i7-1360P",
+    "ram_type": "LPDDR5",
+    "display_size": 16,
+    "weight_kg": 1.85
+  },
+  {
+    "slug": "dell-inspiron-16-rtx4060",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.dell.com/en-in/shop/laptop-notebook-computers/dell-16-premium-laptop/spd/dell-da16250-laptop/cda16250cto04rino",
+    "image_url": "https://cdn1.smartprix.com/rx-iJ15Wuiaf-w1200-h1200/J15Wuiaf.webp",
+    "successor": {
+      "name": "Dell 16 Premium DA16250 (Core Ultra 7 255H, RTX 5050 8GB, 16GB, 1TB)",
+      "price_inr": null,
+      "url": "https://www.dell.com/en-in/shop/laptop-notebook-computers/dell-16-premium-laptop/spd/dell-da16250-laptop/cda16250cto04rino"
+    }
+  },
+  {
+    "slug": "hp-omnibook-5-ryzen-ai-350",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 92345,
+    "price_source": "Smartprix (lowest at Flipkart, in stock, last changed 22 Dec 2026)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0F1DDQFWS",
+    "image_url": "https://cdn1.smartprix.com/rx-ipytHQlmS-w1200-h1200/pytHQlmS.webp",
+    "cpu_model": "Ryzen AI 7 350",
+    "gpu_model": "AMD Radeon 860M",
+    "display_size": 16,
+    "display_nits": 300,
+    "display_color_gamut": 63,
+    "battery_wh": 59,
+    "weight_kg": 1.79
+  },
+  {
+    "slug": "lenovo-yoga-9i-oled",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.smartprix.com/laptops/lenovo-yoga-9-2-in-1-83se0006in-laptop-intel-ppd1ka9atzsh",
+    "image_url": "https://www.91-img.com/pictures/laptops/lenovo/lenovo-83b1002gin-154350-v1-large-1.jpg",
+    "cpu_model": "Core i7-1360P",
+    "gpu_model": "Intel Iris Xe",
+    "gpu_tgp_watts": 0,
+    "ram_type": "LPDDR5",
+    "storage_gb": 1024,
+    "display_hz": 60,
+    "display_color_gamut": 133,
+    "battery_wh": 75,
+    "weight_kg": 1.4,
+    "successor": {
+      "name": "Lenovo Yoga 9 2-in-1 83SE0006IN (Core Ultra 7 355, 32GB, 1TB, 14in 2.8K OLED)",
+      "price_inr": 272990,
+      "url": "https://www.smartprix.com/laptops/lenovo-yoga-9-2-in-1-83se0006in-laptop-intel-ppd1ka9atzsh"
+    }
+  },
+  {
+    "slug": "acer-nitro-v-16",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0G57Y4932",
+    "image_url": "https://cdn1.smartprix.com/rx-isMqbVbno-w1200-h1200/sMqbVbno.webp",
+    "cpu_model": "Ryzen 7 8845HS",
+    "storage_gb": 1024,
+    "weight_kg": 2.5,
+    "successor": {
+      "name": "Acer Nitro V 16S ANV16S-71 (Core 5 210H, RTX 5050 8GB, 16GB DDR5, 512GB, 16in 180Hz)",
+      "price_inr": 128999,
+      "url": "https://www.amazon.in/dp/B0G57Y4932"
+    }
+  },
+  {
+    "slug": "lenovo-yoga-pro-9-16iah8",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.smartprix.com/laptops/lenovo-yoga-pro-9-83n7003ain-laptop-rtx-spark-ppd1tlrlg2ft",
+    "image_url": "https://psref.lenovo.com/syspool/Sys/Image/Yoga/Yoga_Pro_9_16IRP8/Yoga_Pro_9_16IRP8_CT1_01.png",
+    "cpu_model": "Core i9-13905H",
+    "ram_type": "LPDDR5X",
+    "display_type": "Mini-LED",
+    "display_hz": 165,
+    "battery_wh": 75,
+    "weight_kg": 2.23,
+    "successor": {
+      "name": "Lenovo Yoga Pro 9 83N7003AIN (NVIDIA RTX Spark N1X, 64GB, 1TB)",
+      "price_inr": 499991,
+      "url": "https://www.smartprix.com/laptops/lenovo-yoga-pro-9-83n7003ain-laptop-rtx-spark-ppd1tlrlg2ft"
+    }
+  },
+  {
+    "slug": "lenovo-thinkpad-x1-carbon-gen12",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://store.lenovo.com/in/en/nb-tp-x1-carbon-g13-u7-32g-512g-11p-21nts18f00-2191.html",
+    "image_url": "https://psref.lenovo.com/syspool/Sys/Image/ThinkPad/ThinkPad_X1_Carbon_Gen_12/ThinkPad_X1_Carbon_Gen_12_CT1_01.png",
+    "battery_wh": 57,
+    "weight_kg": 1.08,
+    "successor": {
+      "name": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition 21NTS18F00 (Core Ultra 7 258V, 32GB, 512GB)",
+      "price_inr": 209990,
+      "url": "https://store.lenovo.com/in/en/nb-tp-x1-carbon-g13-u7-32g-512g-11p-21nts18f00-2191.html"
+    }
+  },
+  {
+    "slug": "gigabyte-aero-16",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.tanotis.com/products/gigabyte-16-aero-x16-laptop-copilot-pc-space-gray-1",
+    "image_url": "https://www.notebookcheck.net/typo3temp/_processed_/5/0/csm_title2a_e8f59f9d02.jpg",
+    "successor": {
+      "name": "Gigabyte AERO X16 (Ryzen AI 7 350, RTX 5070) - import only",
+      "price_inr": 304010,
+      "url": "https://www.tanotis.com/products/gigabyte-16-aero-x16-laptop-copilot-pc-space-gray-1"
+    }
+  },
+  {
+    "slug": "asus-rog-zephyrus-g14-2024",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.smartprix.com/laptops/asus-rog-zephyrus-g14-ga403gm-sy163ws-gaming-ppd1xs9ar0ir",
+    "image_url": "https://cdn1.smartprix.com/rx-iLRXQEQIc-w1200-h1200/LRXQEQIc.webp",
+    "cpu_model": "Ryzen 9 8945HS",
+    "gpu_model": "RTX 4060",
+    "gpu_tgp_watts": 90,
+    "ram_gb": 16,
+    "ram_type": "LPDDR5X",
+    "display_hz": 120,
+    "display_color_gamut": 133,
+    "battery_wh": 73,
+    "weight_kg": 1.5,
+    "successor": {
+      "name": "ASUS ROG Zephyrus G14 GA403GM-SY163WS (Ryzen AI 9 465, RTX 5060 8GB, 16GB, 1TB)",
+      "price_inr": 259990,
+      "url": "https://www.smartprix.com/laptops/asus-rog-zephyrus-g14-ga403gm-sy163ws-gaming-ppd1xs9ar0ir"
+    }
+  },
+  {
+    "slug": "acer-aspire-lite-al15-41",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 58990,
+    "price_source": "Amazon.in (live page, 24 Dec 2026)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0DG2GCTD7",
+    "image_url": "https://m.media-amazon.com/images/I/718UBZxpxrL._SL1500_.jpg",
+    "weight_kg": 1.59
+  },
+  {
+    "slug": "hp-pavilion-x360-14-touchscreen",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.flipkart.com/a/p/itm1560B170CB029",
+    "image_url": "https://m.media-amazon.com/images/I/618zAXbM4uL._SL1500_.jpg",
+    "display_nits": 250,
+    "ram_type": "DDR4",
+    "successor": {
+      "name": "HP Pavilion x360 14-ek1148TU (i5-1335U / 16GB DDR4 / 512GB)",
+      "price_inr": 95629,
+      "url": "https://www.flipkart.com/a/p/itm1560B170CB029"
+    }
+  },
+  {
+    "slug": "acer-swift-go-14-ai",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 68999,
+    "price_source": "Flipkart (live page JSON-LD, InStock, 24 Dec 2026)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0BJDJY8LY",
+    "image_url": "https://m.media-amazon.com/images/I/71D2EbViX0L._SL1500_.jpg",
+    "cpu_model": "Snapdragon X Plus X1P-42-100",
+    "gpu_model": "Qualcomm Adreno",
+    "display_size": 14.5
+  },
+  {
+    "slug": "asus-tuf-gaming-f16",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B09BFPNHGM",
+    "image_url": "https://m.media-amazon.com/images/I/81s9D9cey-L._SL1500_.jpg",
+    "successor": {
+      "name": "ASUS TUF F16 (2026) FX608JMI-TU251WS, Core i7-14650HX, RTX 5060 8GB, 16GB, 1TB, 144Hz",
+      "price_inr": 224990,
+      "url": "https://www.amazon.in/dp/B09BFPNHGM"
+    }
+  },
+  {
+    "slug": "asus-vivobook-pro-16",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0HLFVQTTB",
+    "image_url": "https://cdn1.smartprix.com/rx-iy9QIOtvW-w1200-h1200/y9QIOtvW.webp",
+    "display_hz": 120,
+    "display_nits": 600,
+    "weight_kg": 1.9,
+    "successor": {
+      "name": "ASUS ProArt P16 (2026) H7606GM, Ryzen AI 9 465, RTX 5060 8GB, 16GB LPDDR5X, 1TB, 3K OLED",
+      "price_inr": 289990,
+      "url": "https://www.amazon.in/dp/B0HLFVQTTB"
+    }
+  },
+  {
+    "slug": "lenovo-yoga-slim-7-core-ultra",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 159890,
+    "price_source": "Amazon.in via Smartprix (last changed 18 Dec 2026; Amazon live page shows same)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0FNQYPBT9",
+    "image_url": "https://m.media-amazon.com/images/I/81PaO9Q1WFL._SL1500_.jpg"
+  },
+  {
+    "slug": "lenovo-legion-5",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0HF8J2R34",
+    "image_url": "https://cdn1.smartprix.com/rx-iJ0pkQUTw-w1200-h1200/J0pkQUTw.webp",
+    "successor": {
+      "name": "Lenovo Legion 5 2026 (83Q7009KIN), Ryzen 7 250, RTX 5060 8GB, 16GB, 512GB, 15.3in WQXGA OLED 165Hz",
+      "price_inr": 215990,
+      "url": "https://www.amazon.in/dp/B0HF8J2R34"
+    }
+  },
+  {
+    "slug": "hp-envy-16-h2043dx",
+    "verified_at": "2026-12-24",
+    "availability": "not_found",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0FM3SP8QZ",
+    "successor": {
+      "name": "HP OMEN 16 (am0279TX), Core i9-14900HX, RTX 5060 8GB, 24GB DDR5, 1TB, 16in 2K 165Hz",
+      "price_inr": 249990,
+      "url": "https://www.amazon.in/dp/B0FM3SP8QZ"
+    }
+  },
+  {
+    "slug": "alienware-m16-r2-rtx4070",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B07H3LJ1XW",
+    "image_url": "https://m.media-amazon.com/images/I/71VgrFF9PcL._SL1500_.jpg",
+    "battery_wh": 90,
+    "successor": {
+      "name": "Alienware 16 Aurora, Core 7 240H, RTX 5060 8GB, 16GB DDR5, 1TB, 16in WQXGA 120Hz",
+      "price_inr": 201990,
+      "url": "https://www.amazon.in/dp/B07H3LJ1XW"
+    }
+  },
+  {
+    "slug": "apple-macbook-pro-16-m3-pro",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0GR1KMQ29",
+    "image_url": "https://cdn1.smartprix.com/rx-ipO0D0DmL-w1200-h1200/pO0D0DmL.webp",
+    "display_size": 16.2,
+    "display_nits": 1600,
+    "weight_kg": 2.14,
+    "successor": {
+      "name": "Apple MacBook Pro 16 (2026) M5 Pro 18-core CPU / 20-core GPU, 24GB, 1TB",
+      "price_inr": 323900,
+      "url": "https://www.amazon.in/dp/B0GR1KMQ29"
+    }
+  },
+  {
+    "slug": "asus-vivobook-go-15",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 48042,
+    "price_source": "Amazon.in (seen 24 Dec 2026, In stock, MRP 72,990)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B09BB6DTW9",
+    "image_url": "https://m.media-amazon.com/images/I/817JdBvUQTL._SL1500_.jpg"
+  },
+  {
+    "slug": "hp-victus-15-fb1101tx",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0FDKQ4TPZ",
+    "image_url": "https://cdn1.smartprix.com/rx-i2qrPTp67-w420-h420/hp-victus-15-fb1001a.webp",
+    "successor": {
+      "name": "HP Victus 15 fb3185AX (Ryzen 7 260, RTX 5050 8GB, 24GB DDR5, 1TB, 15.6in FHD 144Hz)",
+      "price_inr": 155000,
+      "url": "https://www.amazon.in/dp/B0FDKQ4TPZ"
+    }
+  },
+  {
+    "slug": "asus-vivobook-s14-core-ultra",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 96990,
+    "price_source": "Amazon.in (seen 24 Dec 2026, In stock, MRP 99,990)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0F9YFTS75",
+    "image_url": "https://m.media-amazon.com/images/I/71GI0RNH4pL._SL1500_.jpg",
+    "cpu_model": "Core Ultra 5 225H"
+  },
+  {
+    "slug": "lenovo-slim-5-pro-16",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0CW5WKR2T",
+    "image_url": "https://store.lenovo.com/media/catalog/product/8/3/83AQ005SIN-0_1.png",
+    "successor": {
+      "name": "Lenovo IdeaPad Pro 5 16AHP9 (Ryzen 7 8845HS, RTX 4050 6GB, 16GB, 1TB, 16in 2K OLED 120Hz, 84Wh, 1.91 kg)",
+      "price_inr": 172890,
+      "url": "https://www.amazon.in/dp/B0CW5WKR2T"
+    }
+  },
+  {
+    "slug": "hp-envy-x360-14-oled",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B07BS2GWTB",
+    "image_url": "https://cdn1.smartprix.com/rx-i1vVwc7D7-w420-h420/hp-envy-x360-14-fc01.webp",
+    "successor": {
+      "name": "HP OmniBook X Flip 14 OLED fm0099TU (previously Envy x360; Core Ultra 5 226V, 16GB LPDDR5x, 1TB, 3K 120Hz OLED, 1.38 kg)",
+      "price_inr": 155000,
+      "url": "https://www.amazon.in/dp/B07BS2GWTB"
+    }
+  },
+  {
+    "slug": "msi-prestige-16-evo",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 149571,
+    "price_source": "Amazon.in (seen 24 Dec 2026, In stock, MRP 1,51,990; Smartprix confirms Rs 1,49,571 lowest, changed 24 Oct 2026)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0BWMKCH78",
+    "image_url": "https://m.media-amazon.com/images/I/712M13ZaI-L._SL1500_.jpg",
+    "gpu_model": "Intel Iris Xe",
+    "gpu_tgp_watts": 0,
+    "ram_type": "LPDDR5",
+    "display_type": "IPS",
+    "display_hz": 165,
+    "display_color_gamut": 133,
+    "battery_wh": 82,
+    "weight_kg": 1.9
+  },
+  {
+    "slug": "macbook-air-m5-15",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 155990,
+    "price_source": "Flipkart (seen 24 Dec 2026, MRP 1,79,900); Amazon.in Rs 1,61,900",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0GR1528P7",
+    "image_url": "https://m.media-amazon.com/images/I/716M8uhjvSL._SL1500_.jpg"
+  },
+  {
+    "slug": "lenovo-thinkpad-x1-carbon-core-ultra",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0FP5WXWZJ",
+    "image_url": "https://m.media-amazon.com/images/I/51TjZ1nza0L._SL1100_.jpg",
+    "successor": {
+      "name": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition (Core Ultra 7 258V, 32GB, 1TB, 14in 2.8K OLED 120Hz)",
+      "price_inr": 286000,
+      "url": "https://www.amazon.in/dp/B0FP5WXWZJ"
+    }
+  },
+  {
+    "slug": "asus-proart-studiobook-16",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0HLFVQTTB",
+    "image_url": "https://dlcdnwebimgs.asus.com/gain/43654d41-0fed-42ed-9705-9b3104dc030b/",
+    "display_hz": 120,
+    "ram_type": "DDR5",
+    "weight_kg": 2.4,
+    "successor": {
+      "name": "ASUS ProArt P16 (2026) H7606GM-SR021WS (Ryzen AI 9 465, RTX 5060 8GB, 16GB LPDDR5X, 1TB, 16in 3K OLED touch, 1.85 kg)",
+      "price_inr": 289990,
+      "url": "https://www.amazon.in/dp/B0HLFVQTTB"
+    }
+  },
+  {
+    "slug": "razer-blade-16-2024",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0999JSXWH",
+    "image_url": "https://assets2.razerzone.com/images/pnx.assets/ae201ef1807358006992dcaa0bc35697/blade16-og-1200x630.webp",
+    "cpu_model": "Core i9-14900HX",
+    "gpu_tgp_watts": 175,
+    "display_type": "OLED",
+    "successor": {
+      "name": "ASUS ROG Zephyrus G16 (2026) GU606AW (Core Ultra 9 386H, RTX 5080 16GB, 32GB, 2TB, 16in OLED 240Hz, 1.9 kg); closest premium thin 16in sold in India",
+      "price_inr": 502096,
+      "url": "https://www.amazon.in/dp/B0999JSXWH"
+    }
+  },
+  {
+    "slug": "lenovo-ideapad-slim-3",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 64990,
+    "price_source": "Amazon.in (product page, fetched 24 Dec 2026)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0GT4MJ1K6",
+    "image_url": "https://m.media-amazon.com/images/I/61+RdJ8Z4mL._SL1500_.jpg",
+    "display_size": 15.3,
+    "display_nits": 300,
+    "display_color_gamut": 63,
+    "battery_wh": 50,
+    "weight_kg": 1.59
+  },
+  {
+    "slug": "hp-victus-15-rtx5060",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 129990,
+    "price_source": "Amazon.in price widget on TechStoriesIndia (updated 24 Dec 2026, item currently unavailable)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0G3VKS29Q",
+    "image_url": "https://m.media-amazon.com/images/I/7151OUMSUaL._SL1500_.jpg"
+  },
+  {
+    "slug": "dell-inspiron-14-plus-rtx4050",
+    "verified_at": "2026-12-24",
+    "availability": "not_found",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0F2K5DYNK",
+    "image_url": "https://m.media-amazon.com/images/I/61o70JKdoLL._SL1080_.jpg",
+    "gpu_model": "Intel Graphics (integrated)",
+    "gpu_tgp_watts": 0,
+    "display_nits": 300,
+    "successor": {
+      "name": "Dell 14 Plus (DB14250), Core Ultra 7 256V, 16GB, 1TB, 14in 2.5K",
+      "price_inr": 152900,
+      "url": "https://www.amazon.in/dp/B0F2K5DYNK"
+    }
+  },
+  {
+    "slug": "asus-zenbook-s-14",
+    "verified_at": "2026-12-24",
+    "availability": "not_found",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0GXJYZ4X8",
+    "image_url": "https://m.media-amazon.com/images/I/71PRamKERLL._SL1500_.jpg",
+    "successor": {
+      "name": "ASUS Zenbook S14 (UX5406SA-PZ658WS), Core Ultra 5 226V, 16GB, 512GB, 14in 3K OLED touch",
+      "price_inr": 138990,
+      "url": "https://www.amazon.in/dp/B0GXJYZ4X8"
+    }
+  },
+  {
+    "slug": "hp-spectre-x360-14-2026",
+    "verified_at": "2026-12-24",
+    "availability": "not_found",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0DFYJ3RGV",
+    "successor": {
+      "name": "HP OmniBook Ultra Flip 14 (previously Spectre x360 14) fh0026TU, Core Ultra 7 256V, 16GB, 1TB, 2.8K OLED",
+      "price_inr": 171900,
+      "url": "https://www.amazon.in/dp/B0DFYJ3RGV"
+    }
+  },
+  {
+    "slug": "hp-zbook-firefly-14-g9",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0CPXYDDVH",
+    "image_url": "https://m.media-amazon.com/images/I/71QzmyBMAqL._SL1500_.jpg",
+    "cpu_model": "Core i5-1235U",
+    "gpu_model": "Intel Iris Xe (integrated)",
+    "gpu_tgp_watts": 0,
+    "ram_type": "DDR5",
+    "storage_gb": 1024,
+    "battery_wh": 51,
+    "weight_kg": 1.47,
+    "successor": {
+      "name": "HP ZBook Firefly 14 G10 (8F6C8PA), Core i7-1355U, 16GB, 1TB, 14in WUXGA",
+      "price_inr": 130450,
+      "url": "https://www.amazon.in/dp/B0CPXYDDVH"
+    }
+  },
+  {
+    "slug": "asus-zenbook-14-core-ultra",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "price_inr": 118249,
+    "price_source": "91mobiles (Flipkart, undated last-tracked price)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0GX9K5JJF",
+    "image_url": "https://m.media-amazon.com/images/I/61bAGzFXzdL._SL1500_.jpg",
+    "cpu_model": "Core Ultra 7 255H",
+    "successor": {
+      "name": "ASUS Zenbook 14 (2026) UX3405CA-QL1111WS, Core Ultra 5 225H, 16GB, 1TB, FHD+ OLED touch",
+      "price_inr": 125990,
+      "url": "https://www.amazon.in/dp/B0GX9K5JJF"
+    }
+  },
+  {
+    "slug": "dell-xps-15-9530",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0GY15NLKX",
+    "gpu_tgp_watts": 50,
+    "display_hz": 60,
+    "display_nits": 400,
+    "display_color_gamut": 133,
+    "weight_kg": 1.94,
+    "successor": {
+      "name": "Dell XPS 16 (2026) DA16260, Core Ultra X7 358H, 32GB, 1TB, 16in 3.2K touch (no discrete GPU)",
+      "price_inr": 328490,
+      "url": "https://www.amazon.in/dp/B0GY15NLKX"
+    }
+  },
+  {
+    "slug": "lenovo-legion-5-rtx4060",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "price_inr": 126999,
+    "price_source": "Flipkart (out of stock, 'Notify Me', last price)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0HJHRCN5P",
+    "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/computer/y/l/s/-original-imahg4v4eyyfphvd.jpeg",
+    "display_hz": 144,
+    "display_nits": 300,
+    "display_color_gamut": 100,
+    "battery_wh": 60,
+    "weight_kg": 2.32,
+    "successor": {
+      "name": "Lenovo Legion 5 2025 (83LY0106IN), i7-13650HX, RTX 5060 8GB, 16GB, 512GB, 15.3in WUXGA 165Hz",
+      "price_inr": 229990,
+      "url": "https://www.amazon.in/dp/B0HJHRCN5P"
+    }
+  },
+  {
+    "slug": "asus-rog-strix-g16-rtx5070ti",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "price_inr": 249990,
+    "price_source": "Flipkart (out of stock, 'Notify Me', last price)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0F66VZTBM",
+    "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/computer/b/o/b/-original-imahrvfsz4uwrsrs.jpeg",
+    "successor": {
+      "name": "ASUS ROG Strix G16 G614PR-RV032WS, Ryzen 9 8940HX, RTX 5070 Ti 140W, 16GB, 1TB, 16in 165Hz",
+      "price_inr": 284201,
+      "url": "https://www.amazon.in/dp/B0F66VZTBM"
+    }
+  },
+  {
+    "slug": "dell-inspiron-15-ryzen5",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "price_inr": 61990,
+    "price_source": "Smartprix (last listed price, Out of Stock at all stores, changed 18 Dec 2026)",
+    "affiliate_amazon_in": "https://www.flipkart.com/dell-15-2026-amd-ryzen-5-hexa-core-7530u-16-gb-512-gb-ssd-windows-11-home-dc15255-thin-light-laptop/p/itmd20ac87f34826?pid=COMHDWZ6CMGSZFHJ",
+    "image_url": "https://cdn1.smartprix.com/rx-id3vmGDCe-w1200-h1200/d3vmGDCe.webp",
+    "battery_wh": 41,
+    "ram_type": "DDR4",
+    "successor": {
+      "name": "Dell 15 (2026) DC15255, Ryzen 5 7530U / 16GB / 512GB, 15.6in FHD",
+      "price_inr": 79549,
+      "url": "https://www.flipkart.com/dell-15-2026-amd-ryzen-5-hexa-core-7530u-16-gb-512-gb-ssd-windows-11-home-dc15255-thin-light-laptop/p/itmd20ac87f34826?pid=COMHDWZ6CMGSZFHJ"
+    }
+  },
+  {
+    "slug": "lenovo-loq-15iax9",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 139990,
+    "price_source": "Flipkart (confirmed by Smartprix: Rs 1,39,990, up 6% in last month, changed 23 Dec 2026)",
+    "affiliate_amazon_in": "https://www.flipkart.com/lenovo-loq-intel-core-i7-12th-gen-12650hx-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-4050-6gb-gddr6-144-hz-15iax9e-gaming-laptop/p/itm3c923dd73a353?pid=COMHGAKFDXE92HUG",
+    "image_url": "https://cdn1.smartprix.com/rx-iiEZFvu7u-w1200-h1200/iEZFvu7u.webp"
+  },
+  {
+    "slug": "dell-xps-13-2026",
+    "verified_at": "2026-12-24",
+    "availability": "available",
+    "price_inr": 94990,
+    "price_source": "Reliance Digital (from search snippet, page updated 14 Aug 2026; MRP Rs 1,19,725)",
+    "affiliate_amazon_in": "https://www.reliancedigital.in/product/dell-new-xps-13-ai-enabled-laptop-series-3-intel-core-5-320-intel-graphics-16gb-lpddr5x-ram-512gb-ssd-3404-cm-134-inch-touchscreen-infinityedge-25k-30-120hz-500nits-backlit-keyboard-windows-11-home-ms-office-2024-sky-dx13260-ms7d6u-10332167",
+    "image_url": "https://cdn1.smartprix.com/rx-imufFqaqN-w1200-h1200/mufFqaqN.webp"
+  },
+  {
+    "slug": "macbook-air-m4-13",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "price_inr": 97900,
+    "price_source": "Flipkart (Rs 97,900 listed, 'Buy at' Rs 93,900 with offers; Smartprix shows Out of Stock, last changed 4 Nov 2026)",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0GR1HPR1W",
+    "image_url": "https://cdn1.smartprix.com/rx-iwKbUUYsj-w1200-h1200/wKbUUYsj.webp",
+    "battery_wh": 53.8,
+    "successor": {
+      "name": "Apple MacBook Air 13 (M5, 2026) 16GB / 512GB",
+      "price_inr": 133990,
+      "url": "https://www.amazon.in/dp/B0GR1HPR1W"
+    }
+  },
+  {
+    "slug": "hp-elitebook-660-core-ultra",
+    "verified_at": "2026-12-24",
+    "availability": "not_found",
+    "affiliate_amazon_in": "https://www.flipkart.com/hp-elitebook-intel-core-ultra-5-225u-16-gb-512-gb-ssd-windows-11-pro-6-g1i-thin-light-laptop/p/itma3ef2c7dd7f46?pid=COMHRX78DFHYDAFF",
+    "successor": {
+      "name": "HP EliteBook 6 G1i (Core Ultra 5 225U / 16GB / 512GB, Win 11 Pro)",
+      "price_inr": 134910,
+      "url": "https://www.flipkart.com/hp-elitebook-intel-core-ultra-5-225u-16-gb-512-gb-ssd-windows-11-pro-6-g1i-thin-light-laptop/p/itma3ef2c7dd7f46?pid=COMHRX78DFHYDAFF"
+    }
+  },
+  {
+    "slug": "asus-tuf-gaming-a16-2025",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.flipkart.com/asus-tuf-gaming-a16-2026-office-2024-m365-basic-amd-ryzen-7-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-4050-144-hz-fa607nuq-rl047ws-laptop/p/itmcac2714aed5d9?pid=COMHMARKPPAPNHJG",
+    "image_url": "https://cdn1.smartprix.com/rx-iIv325Y0L-w1200-h1200/Iv325Y0L.webp",
+    "successor": {
+      "name": "ASUS TUF Gaming A16 (2026) FA607NUQ-RL047WS, Ryzen 7 / RTX 4050 6GB / 16GB / 512GB, 144Hz",
+      "price_inr": 149000,
+      "url": "https://www.flipkart.com/asus-tuf-gaming-a16-2026-office-2024-m365-basic-amd-ryzen-7-16-gb-512-gb-ssd-windows-11-home-6-graphics-nvidia-geforce-rtx-4050-144-hz-fa607nuq-rl047ws-laptop/p/itmcac2714aed5d9?pid=COMHMARKPPAPNHJG"
+    }
+  },
+  {
+    "slug": "apple-macbook-air-15-m3",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "price_inr": 124990,
+    "price_source": "Smartprix (last listed price, Out of Stock, changed 18 Nov 2026)",
+    "affiliate_amazon_in": "https://www.flipkart.com/apple-macbook-air-m5-2026-m5-16-gb-512-gb-ssd-tahoe-mdvh4hn-a/p/itmd6e6f3c7a6603?pid=COMHZQX43F53YMDH",
+    "image_url": "https://cdn1.smartprix.com/rx-irma2zQaG-w1200-h1200/rma2zQaG.webp",
+    "gpu_model": "Apple M3 GPU (10-core)",
+    "ram_type": "LPDDR5",
+    "battery_wh": 66.5,
+    "weight_kg": 1.51,
+    "successor": {
+      "name": "Apple MacBook Air 15 (M5, 2026) 16GB / 512GB",
+      "price_inr": 155990,
+      "url": "https://www.flipkart.com/apple-macbook-air-m5-2026-m5-16-gb-512-gb-ssd-tahoe-mdvh4hn-a/p/itmd6e6f3c7a6603?pid=COMHZQX43F53YMDH"
+    }
+  },
+  {
+    "slug": "asus-tuf-a16-2026",
+    "verified_at": "2026-12-24",
+    "availability": "not_found",
+    "affiliate_amazon_in": "https://www.flipkart.com/asus-tuf-gaming-a16-2025-office-2024-m365-basic-amd-ryzen-9-16-core-8940hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5070-165-hz-fa608pp-qt014ws-laptop/p/itm6438f9a1e531a?pid=COMHCQ4K7VASTYHG",
+    "image_url": "https://m.media-amazon.com/images/I/71Pl5RylrZL._SL1500_.jpg",
+    "gpu_model": "RTX 5070",
+    "gpu_tgp_watts": 115,
+    "ram_gb": 16,
+    "display_nits": 400,
+    "weight_kg": 2.2,
+    "successor": {
+      "name": "ASUS TUF Gaming A16 FA608PP-QT014WS, Ryzen 9 8940HX / RTX 5070 8GB 115W / 16GB / 1TB / 2.5K 165Hz / 90Wh",
+      "price_inr": 236990,
+      "url": "https://www.flipkart.com/asus-tuf-gaming-a16-2025-office-2024-m365-basic-amd-ryzen-9-16-core-8940hx-16-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5070-165-hz-fa608pp-qt014ws-laptop/p/itm6438f9a1e531a?pid=COMHCQ4K7VASTYHG"
+    }
+  },
+  {
+    "slug": "dell-xps-15",
+    "verified_at": "2026-12-24",
+    "availability": "discontinued",
+    "affiliate_amazon_in": "https://www.91mobiles.com/hub/dell-brings-back-the-xps-14-and-xps-16-in-india-starting-at-rs-205990-the-thinnest-and-lightest-xps-yet/",
+    "image_url": "https://m.media-amazon.com/images/I/71cuBsl83UL._SL1500_.jpg",
+    "successor": {
+      "name": "Dell XPS 16 (2026, Intel Core Ultra Series 3)",
+      "price_inr": 278550,
+      "url": "https://www.91mobiles.com/hub/dell-brings-back-the-xps-14-and-xps-16-in-india-starting-at-rs-205990-the-thinnest-and-lightest-xps-yet/"
+    }
+  },
+  {
+    "slug": "razer-blade-16-rtx5090",
+    "verified_at": "2026-12-24",
+    "availability": "not_found",
+    "affiliate_amazon_in": "https://www.amazon.in/dp/B0H25RSXK8",
+    "image_url": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/razer-blade-16-2026-release-kv.jpg",
+    "storage_gb": 2048,
+    "successor": {
+      "name": "ASUS ROG Zephyrus Duo 16 (2026) GX651AX, Core Ultra 9 386H / RTX 5090 24GB / 64GB / 2TB / 3K OLED (dual-screen)",
+      "price_inr": 719991,
+      "url": "https://www.amazon.in/dp/B0H25RSXK8"
+    }
+  }
+]

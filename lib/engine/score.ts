@@ -84,7 +84,8 @@ export function analyse(l: Laptop): Analysis {
   const isApple = l.cpu_brand === 'Apple' || cpu.klass === 'apple'
   const ramSoldered = /^LP/i.test(l.ram_type) || isApple
 
-  const ram = curve(l.ram_gb, [[4, 10], [8, 40], [16, 75], [24, 86], [32, 96], [64, 100]])
+  // Soldered 8 GB can never be upgraded: a real long-term limit, so it scores lower.
+  const ram = curve(l.ram_gb, [[4, 10], [8, 40], [16, 75], [24, 86], [32, 96], [64, 100]]) - (ramSoldered && l.ram_gb <= 8 ? 15 : 0)
   const storage = curve(l.storage_gb, [[256, 35], [512, 65], [1000, 88], [2000, 100]]) - (l.storage_type === 'SATA' ? 15 : 0)
   const refresh = curve(l.display_hz, [[60, 35], [90, 55], [120, 72], [144, 85], [165, 95], [240, 100]])
   let colour: number
@@ -148,12 +149,28 @@ export function analyse(l: Laptop): Analysis {
 /* Finder: quiz answers -> ranking                                     */
 /* ------------------------------------------------------------------ */
 
-export type UseAnswer = 'college' | 'coding' | 'gaming' | 'editing' | 'design' | 'office' | 'everyday'
+export type UseAnswer = 'college' | 'coding' | 'gaming' | 'editing' | 'design' | 'office' | 'everyday' | 'family' | 'business'
+export type Priority = 'battery' | 'light' | 'bigscreen' | 'compact' | 'premium' | 'value' | 'touch' | 'quiet'
+
+export const PRIORITIES: { id: Priority; label: string; why: string }[] = [
+  { id: 'battery', label: 'Long battery', why: 'lasts a full day away from a socket' },
+  { id: 'light', label: 'Light to carry', why: 'easy to carry every day' },
+  { id: 'bigscreen', label: 'Big screen', why: '15.6 inches or more, easier on the eyes' },
+  { id: 'compact', label: 'Small & compact', why: '14 inches or less, fits any bag' },
+  { id: 'premium', label: 'Premium look & feel', why: 'slim metal design and a great screen' },
+  { id: 'value', label: 'Best value', why: 'the most laptop for every rupee' },
+  { id: 'touch', label: 'Touchscreen / 2-in-1', why: 'flips into a tablet for notes and drawing' },
+  { id: 'quiet', label: 'Quiet & cool', why: 'runs silent and cool on your lap' },
+]
+
+const PREMIUM_SERIES = /(xps|spectre|zenbook|yoga|macbook|swift go|thinkpad x1|envy|proart|aero|blade|zephyrus|prestige|omnibook|elitebook|slim 7|slim 5)/i
+const TOUCH_SERIES = /(x360|flip|touch|2-in-1|yoga 9|yoga 7)/i
 export type Branch = 'cse' | 'aiml' | 'ece' | 'mech' | 'civil' | 'arch' | 'commerce' | 'medical' | 'other'
 export type CarryAnswer = 'daily' | 'sometimes' | 'desk'
 export type OsAnswer = 'windows' | 'mac' | 'any'
 
 export interface FinderInput {
+  priorities?: Priority[]
   use: UseAnswer
   branch?: Branch
   software: string[]
@@ -175,6 +192,10 @@ export interface SoftwareRule {
 }
 
 export const SOFTWARE: SoftwareRule[] = [
+  { id: 'office', label: 'Excel / Word / Tally', kind: 'app', boost: { office: 1 }, why: 'Office apps and Tally run on any modern laptop; 16 GB keeps big Excel sheets and many tabs smooth.' },
+  { id: 'calls', label: 'Zoom / Teams / Meet calls', kind: 'app', boost: { office: 0.6, student: 0.3 }, why: 'Video calls want a decent processor, 16 GB RAM and a battery that lasts through meetings.' },
+  { id: 'kids', label: 'Kids online classes', kind: 'app', boost: { student: 0.8 }, why: 'Online classes need reliable battery, a clear screen and nothing fancy.' },
+  { id: 'movies', label: 'Movies / YouTube', kind: 'app', boost: { design: 0.3, student: 0.3 }, why: 'Streaming looks best on a bright, colourful screen.' },
   { id: 'vscode', label: 'VS Code / coding', kind: 'app', boost: { coding: 1 }, why: 'Coding tools want a fast single core and 16 GB RAM for many tabs and emulators.' },
   { id: 'android', label: 'Android Studio', kind: 'app', minRam: 16, boost: { coding: 1.2 }, why: 'The Android emulator alone eats 4 to 6 GB of RAM, so 16 GB is the safe minimum.' },
   { id: 'matlab', label: 'MATLAB', kind: 'app', minRam: 16, boost: { engineering: 0.8, coding: 0.4 }, why: 'MATLAB simulations use many cores and a lot of RAM.' },
@@ -199,6 +220,8 @@ function baseWeights(input: FinderInput): Record<Category, number> {
     case 'design': z.design = 1; z.editing = 0.3; break
     case 'office': z.office = 1; break
     case 'everyday': z.student = 1; z.office = 0.3; break
+    case 'family': z.student = 0.8; z.office = 0.6; z.design = 0.2; break
+    case 'business': z.office = 1; z.coding = 0.2; z.student = 0.3; break
     case 'college':
       switch (input.branch) {
         case 'cse': z.coding = 1; z.student = 0.6; break
@@ -243,11 +266,33 @@ function hardRuleFailure(a: Analysis, input: FinderInput): string | undefined {
   return undefined
 }
 
+export function priorityBonus(a: Analysis, ps: Priority[]): number {
+  const l = a.laptop
+  let b = 0
+  for (const p of ps) {
+    if (p === 'battery') b += (a.sub.battery - 60) * 0.25
+    if (p === 'light') b += (a.sub.portability - 60) * 0.25
+    if (p === 'bigscreen') b += l.display_size >= 15.5 ? 6 : -6
+    if (p === 'compact') b += l.display_size <= 14.5 ? 6 : -6
+    if (p === 'premium') b += (PREMIUM_SERIES.test(l.name) ? 6 : -3) + (a.sub.colour >= 85 ? 3 : 0) + (l.weight_kg <= 1.5 ? 2 : 0)
+    if (p === 'touch') b += TOUCH_SERIES.test(l.name) ? 10 : -4
+    if (p === 'quiet') b += a.gpu.dedicated && a.gpu.base >= 60 ? -6 : a.cpu.klass === 'efficient' || a.cpu.klass === 'apple' ? 5 : 0
+  }
+  return b
+}
+
+export interface RankStats {
+  total: number
+  overBudget: number
+  removed: { reason: string; count: number }[]
+}
+
 export function rankForUser(laptops: Laptop[], input: FinderInput): {
   best: Ranked | null
   cheaper: Ranked | null
   stretch: Ranked | null
   all: Ranked[]
+  stats: RankStats
 } {
   const weights = baseWeights(input)
   const total = Object.values(weights).reduce((s, v) => s + v, 0) || 1
@@ -260,9 +305,11 @@ export function rankForUser(laptops: Laptop[], input: FinderInput): {
     fitScore /= total
     // Carrying daily: heavy laptops get a direct penalty on top of the weight.
     if (input.carry === 'daily' && l.weight_kg > 2.0) fitScore -= (l.weight_kg - 2.0) * 25
+    fitScore += priorityBonus(a, input.priorities ?? [])
     const failsRule = hardRuleFailure(a, input)
     // Value: small bonus for leaving money in the pocket.
-    const value = l.price_inr <= cap ? ((cap - l.price_inr) / cap) * 8 : 0
+    const valueWeight = input.priorities?.includes('value') ? 22 : 8
+    const value = l.price_inr <= cap ? ((cap - l.price_inr) / cap) * valueWeight : 0
     const score = Math.round(fitScore + value)
     return { ...a, score, matchPct: clamp(fitScore), failsRule, ...explainFor(a, input, weights) }
   })
@@ -283,7 +330,14 @@ export function rankForUser(laptops: Laptop[], input: FinderInput): {
       .filter((r) => !r.failsRule && r.laptop.price_inr > cap && r.laptop.price_inr <= input.budget * 1.3 && (!best || r.matchPct >= best.matchPct + 6))
       .sort((a, b) => b.matchPct - a.matchPct)[0] ?? null
 
-  return { best, cheaper, stretch, all: eligible }
+  const reasons = new Map<string, number>()
+  for (const r of ranked) if (r.failsRule && r.laptop.price_inr <= cap) reasons.set(r.failsRule, (reasons.get(r.failsRule) ?? 0) + 1)
+  const stats: RankStats = {
+    total: ranked.length,
+    overBudget: ranked.filter((r) => r.laptop.price_inr > cap).length,
+    removed: Array.from(reasons, ([reason, count]) => ({ reason, count })).sort((x, y) => y.count - x.count),
+  }
+  return { best, cheaper, stretch, all: eligible, stats }
 }
 
 /* ------------------------------------------------------------------ */
@@ -295,29 +349,49 @@ function explainFor(a: Analysis, input: FinderInput, weights: Record<Category, n
   const top = (Object.keys(weights) as Category[]).sort((x, y) => weights[y] - weights[x])[0]
   const reasons: { score: number; text: string }[] = []
   const add = (score: number, text: string) => reasons.push({ score, text })
-
-  const cores = a.cpu.pCores ? `${a.cpu.cores} cores (${a.cpu.pCores} performance cores)` : `${a.cpu.cores} cores`
-  if (['coding', 'engineering', 'student', 'office'].includes(top) && a.sub.cpuSingle >= 75)
-    add(a.sub.cpuSingle, `Fast processor: ${a.cpu.label} has strong single-core speed, which is what coding tools and AutoCAD lean on most.`)
-  if (['editing', 'ai', 'engineering', 'gaming'].includes(top) && a.sub.cpuMulti >= 65)
-    add(a.sub.cpuMulti, `${cores}, so exports, compiling and simulations finish faster.`)
-  if (a.gpu.dedicated && weights.gaming + weights.editing + weights.engineering + weights.ai > 0.5) {
-    const tgp = l.gpu_tgp_watts > 0 ? ` running at ${l.gpu_tgp_watts}W` : ''
-    add(a.sub.gpu + 5, `Real graphics card: ${a.gpu.label}${tgp}. ${tgpLine(l, a.gpu)}`)
+  const daily = input.carry === 'daily' ? 1 : input.carry === 'sometimes' ? 0.4 : 0
+  // How much each spec matters for THIS person (from their answers)
+  const rel = {
+    single: weights.coding + weights.engineering + 0.5 * (weights.student + weights.office),
+    multi: weights.editing + weights.ai + 0.6 * weights.engineering + 0.3 * weights.gaming,
+    gpu: weights.gaming + weights.editing + weights.engineering + weights.ai,
+    ram: weights.coding + weights.editing + weights.engineering + weights.ai + 0.3,
+    refresh: weights.gaming,
+    colour: weights.design + weights.editing,
+    battery: weights.student + weights.office + daily,
+    weight: weights.student + weights.office + daily,
   }
-  if (l.ram_gb >= 16) add(a.sub.ram, `${l.ram_gb} GB RAM handles 30+ browser tabs, coding tools and multitasking without slowing down.${a.ramSoldered ? '' : ' You can add more RAM later.'}`)
-  if (!a.ramSoldered && l.ram_gb < 16) add(50, `RAM can be upgraded later, so you can start at ${l.ram_gb} GB and add more for about ₹3,000.`)
-  if (l.display_hz >= 120 && (weights.gaming > 0.3 || weights.student > 0.3)) add(a.sub.refresh, `${l.display_hz} Hz screen: scrolling and games look visibly smoother than a normal 60 Hz screen.`)
-  if (a.sub.colour >= 80 && weights.design + weights.editing > 0.3) add(a.sub.colour, `Colour accurate ${l.display_type} screen, so photos and videos look right everywhere.`)
-  if (a.sub.battery >= 70 && (input.carry !== 'desk' || weights.student > 0.3)) add(a.sub.battery, `Long battery (${l.battery_wh} Wh${a.cpu.klass === 'apple' || a.cpu.klass === 'efficient' ? ' with an efficient chip' : ''}) lasts through a full college day.`)
-  if (a.sub.portability >= 75 && input.carry !== 'desk') add(a.sub.portability, `Only ${l.weight_kg} kg, easy to carry in a backpack every day.`)
+  const cores = a.cpu.pCores ? `${a.cpu.cores} cores (${a.cpu.pCores} performance cores)` : `${a.cpu.cores} cores`
+  if (a.sub.cpuSingle >= 70) {
+    const forWhat = weights.engineering >= weights.coding ? 'AutoCAD and SolidWorks modelling' : weights.coding > 0.3 ? 'coding tools and compiling' : 'everyday apps and multitasking'
+    add(a.sub.cpuSingle * rel.single, `Fast processor: ${a.cpu.label} has strong single-core speed, which ${forWhat} depend on most.`)
+  }
+  if (a.sub.cpuMulti >= 62) add(a.sub.cpuMulti * rel.multi, `${cores}, so video exports, rendering, compiling and simulations finish faster.`)
+  if (a.gpu.dedicated) {
+    const tgp = l.gpu_tgp_watts > 0 ? ` running at ${l.gpu_tgp_watts}W` : ''
+    const forWhat = weights.engineering >= weights.gaming && weights.engineering > 0.3 ? 'It keeps 3D models in CAD smooth.' : weights.ai > 0.5 ? 'NVIDIA CUDA runs AI and ML training.' : weights.editing > 0.5 ? 'It speeds up video exports and effects.' : ''
+    add((a.sub.gpu + 40) * rel.gpu, `Real graphics card: ${a.gpu.label}${tgp}. ${tgpLine(l, a.gpu)} ${forWhat}`.trim())
+  }
+  if (l.ram_gb >= 16) add(a.sub.ram * rel.ram, `${l.ram_gb} GB RAM handles 30+ browser tabs, heavy apps and multitasking without slowing down.${a.ramSoldered ? '' : ' You can add more RAM later.'}`)
+  if (!a.ramSoldered && l.ram_gb < 16) add(45 * rel.ram, `RAM can be upgraded later, so you can start at ${l.ram_gb} GB and add more for about ₹3,000 to ₹5,000.`)
+  if (l.display_hz >= 120) add(a.sub.refresh * rel.refresh, `${l.display_hz} Hz screen: games and scrolling look visibly smoother than a normal 60 Hz screen.`)
+  if (a.sub.colour >= 80) add(a.sub.colour * rel.colour, `Colour accurate ${l.display_type} screen, so photos and videos look right everywhere.`)
+  if (a.sub.battery >= 68) add(a.sub.battery * rel.battery, `Long battery (${l.battery_wh} Wh${a.cpu.klass === 'apple' || a.cpu.klass === 'efficient' ? ' with an efficient chip' : ''}) lasts through a full day of classes or work.`)
+  if (a.sub.portability >= 72) add(a.sub.portability * rel.weight, `Only ${l.weight_kg} kg, easy to carry in a bag every day.`)
 
+  for (const p of input.priorities ?? []) {
+    if (p === 'touch' && TOUCH_SERIES.test(l.name)) add(95, 'Touchscreen that flips into a tablet, handy for notes, drawing and watching videos.')
+    if (p === 'premium' && PREMIUM_SERIES.test(l.name)) add(90, `Premium design: ${l.name.split(' ').slice(0, 3).join(' ')} is one of the slimmer, better built lines.`)
+    if (p === 'bigscreen' && l.display_size >= 15.5) add(85, `Big ${l.display_size}-inch screen, comfortable for long hours.`)
+    if (p === 'compact' && l.display_size <= 14.5) add(85, `Compact ${l.display_size}-inch size fits small bags easily.`)
+    if (p === 'quiet' && (a.cpu.klass === 'efficient' || a.cpu.klass === 'apple')) add(85, 'Efficient chip, so it stays cool and quiet for daily work.')
+  }
   const picked = reasons.sort((x, y) => y.score - x.score).slice(0, 3).map((r) => r.text)
   if (picked.length === 0) picked.push(`Balanced laptop for its price at ${fmt(l.price_inr)}.`)
 
   // Weakness = the lowest sub-score that matters for this user.
   const relevant: { key: keyof SubScores; text: string }[] = [
-    { key: 'portability', text: `Heavy at ${l.weight_kg} kg: tiring to carry to college every day.` },
+    { key: 'portability', text: `Heavy at ${l.weight_kg} kg: tiring to carry around every day.` },
     { key: 'battery', text: `Battery is short (${l.battery_wh} Wh${a.gpu.dedicated ? ' plus a power hungry graphics card' : ''}): keep the charger with you.` },
     { key: 'ram', text: `Only ${l.ram_gb} GB RAM${a.ramSoldered ? ' and it cannot be upgraded' : ''}: heavy multitasking will slow it down.` },
     { key: 'gpu', text: `No dedicated graphics card: not for heavy games, 3D or big video projects.` },
@@ -336,11 +410,19 @@ function explainFor(a: Analysis, input: FinderInput, weights: Record<Category, n
     ai: ['gpu', 'ram'],
   }
   const keys = new Set<keyof SubScores>([...relevantKeys[top], ...(input.carry === 'daily' ? (['portability', 'battery'] as const) : [])])
+  if (input.carry === 'desk') { keys.delete('portability'); keys.delete('battery') }
+  // Never call an ASSUMED (unlisted) spec a weakness.
+  const assumedKey: Partial<Record<keyof SubScores, string>> = { brightness: 'display_nits', refresh: 'display_hz', battery: 'battery_wh' }
+  const isAssumed = (k: keyof SubScores) => !!assumedKey[k] && (l.assumed ?? []).includes(assumedKey[k]!)
+  for (let i = relevant.length - 1; i >= 0; i--) if (isAssumed(relevant[i].key)) relevant.splice(i, 1)
   // Only call something a weakness when it is genuinely below par.
   const bar: Partial<Record<keyof SubScores, number>> = { portability: 55, battery: 55, ram: 60, gpu: 30, colour: 55, refresh: 50, brightness: 45 }
   const weakest =
     relevant.filter((r) => keys.has(r.key) && a.sub[r.key] < (bar[r.key] ?? 50)).sort((x, y) => a.sub[x.key] - a.sub[y.key])[0] ??
-    relevant.filter((r) => a.sub[r.key] < (bar[r.key] ?? 50)).sort((x, y) => a.sub[x.key] - a.sub[y.key])[0]
+    // general weaknesses everyone feels; skip carry-related ones for desk users
+    relevant
+      .filter((r) => (['ram', 'brightness'] as (keyof SubScores)[]).concat(input.carry === 'desk' ? [] : ['battery', 'portability']).includes(r.key) && a.sub[r.key] < (bar[r.key] ?? 50))
+      .sort((x, y) => a.sub[x.key] - a.sub[y.key])[0]
   const weakness = weakest
     ? weakest.text
     : a.ramSoldered
@@ -349,7 +431,7 @@ function explainFor(a: Analysis, input: FinderInput, weights: Record<Category, n
 
   let skipIf = 'you need a light laptop with all-day battery.'
   if (a.sub.portability >= 70 && a.sub.gpu < 30) skipIf = 'you want to play heavy games or edit 4K video.'
-  else if (a.sub.portability < 45) skipIf = 'you will carry it to college every day.'
+  else if (a.sub.portability < 45) skipIf = 'you need to carry it around every day.'
   else if (a.sub.ram <= 40) skipIf = 'you keep many apps and tabs open at once.'
 
   return { reasons: picked, weakness, skipIf }

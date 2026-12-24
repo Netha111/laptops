@@ -7,6 +7,7 @@ import { AiAssistant } from '@/components/AiAssistant'
 
 const NAV = [
   { href: '/find-my-laptop', label: 'Find my laptop' },
+  { href: '/best', label: 'Best laptops' },
   { href: '/laptops', label: 'All laptops' },
   { href: '/blog', label: 'Buying guides' },
   { href: '/about', label: 'How we pick' },
@@ -60,6 +61,7 @@ function SiteFooter() {
           <p className="font-semibold">Explore</p>
           <ul className="space-y-1.5 text-muted-foreground">
             <li><Link href="/find-my-laptop" className="hover:text-foreground">Find my laptop</Link></li>
+            <li><Link href="/best" className="hover:text-foreground">Best laptops by budget</Link></li>
             <li><Link href="/laptops" className="hover:text-foreground">All laptops</Link></li>
             <li><Link href="/blog" className="hover:text-foreground">Buying guides</Link></li>
             <li><Link href="/understanding" className="hover:text-foreground">Specs explained</Link></li>

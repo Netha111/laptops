@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import { getLaptops } from '@/lib/data'
+import { getBuyableLaptops as getLaptops } from '@/lib/data'
 import { Finder } from '@/components/v2/Finder'
 
 export const revalidate = 3600
