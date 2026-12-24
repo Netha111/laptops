@@ -1,0 +1,260 @@
+[
+  {
+    "slug": "lenovo-ideapad-slim-3",
+    "status": "available",
+    "price_inr": 64990,
+    "price_source_url": "https://www.amazon.in/dp/B0GT4MJ1K6",
+    "price_source_name": "Amazon.in (product page, fetched 24 Dec 2026)",
+    "buy_url": "https://www.amazon.in/dp/B0GT4MJ1K6",
+    "image_url": "https://m.media-amazon.com/images/I/61+RdJ8Z4mL._SL1500_.jpg",
+    "spec_fixes": {
+      "display_size": 15.3,
+      "display_nits": 300,
+      "display_color_gamut": "45% NTSC",
+      "battery_wh": 50,
+      "weight_kg": 1.59
+    },
+    "sources": {
+      "price": "https://www.amazon.in/dp/B0GT4MJ1K6",
+      "display_size": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.html",
+      "display_nits": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.html",
+      "display_color_gamut": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.html",
+      "battery_wh": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.html",
+      "weight_kg": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRH10/IdeaPad_Slim_3_15IRH10_Spec.html"
+    },
+    "successor": null,
+    "confidence": "medium",
+    "notes": "The i5-13420H/8GB/512GB IdeaPad Slim 3 now sold is the 15IRH10 (83K100RYIN), which has a 15.3in WUXGA IPS 300-nit 60Hz panel, not 15.6in 220 nits. Amazon lists it at Rs 64,990, in stock (only 1 left). The other 8GB SKU, 83K100CAIN (B0F5WZMSQ4), is Rs 65,800. Our current link (amzn.to/4ak7mrZ) is wrong: it goes to an i3-1315U model (82X700HMIN, B0FPGBDLHS), so replace it. PSREF lists 50Wh and 60Wh batteries. 50Wh at 1.59 kg is the IPS base, but Amazon does not state which battery this SKU has, so battery and weight are medium confidence. RAM is DDR5-5600 running at 4800."
+  },
+  {
+    "slug": "hp-victus-15-rtx5060",
+    "status": "available",
+    "price_inr": 129990,
+    "price_source_url": "https://techstoriesindia.com/hp-victus-15-fa2405tx-amazon-india-price-specs/amp/",
+    "price_source_name": "Amazon.in price widget on TechStoriesIndia (updated 24 Dec 2026, item currently unavailable)",
+    "buy_url": "https://www.amazon.in/dp/B0G3VKS29Q",
+    "image_url": "https://m.media-amazon.com/images/I/7151OUMSUaL._SL1500_.jpg",
+    "spec_fixes": {
+      "storage_gb": 1024,
+      "display_nits": 300,
+      "display_color_gamut": "62.5% sRGB",
+      "weight_kg": 2.29
+    },
+    "sources": {
+      "storage_gb": "https://www.amazon.in/dp/B0G3VKS29Q",
+      "display_nits": "https://www.amazon.in/dp/B0G3VKS29Q",
+      "display_color_gamut": "https://techstoriesindia.com/hp-victus-15-fa2405tx-amazon-india-price-specs/amp/",
+      "weight_kg": "https://www.amazon.in/dp/B0G3VKS29Q",
+      "flipkart": "https://www.flipkart.com/hp-intel-core-7-24-gb-1-tb-ssd-windows-11-home-8-gb-graphics-nvidia-geforce-rtx-5060-15-fa2405tx-gaming-laptop/p/itmb9213a2559591"
+    },
+    "successor": null,
+    "confidence": "low",
+    "notes": "The exact config is the HP Victus 15-fa2405TX (CF5L7PA): Core 7 240H, RTX 5060 8GB, 24GB DDR5, 1TB SSD (not 512GB). It is OUT OF STOCK everywhere as of 24 Dec 2026. Amazon B0G3VKS29Q shows 'Currently unavailable' and Flipkart shows 'Notify Me' at Rs 1,35,621, which is also its MRP. Rs 1,29,990 is the last Amazon price, and the launch price was Rs 1,14,990 (Dec 2025). Our DB price of Rs 65,990 is far too low. The sibling fa2409TX (RTX 5050, B0G1YPZS51) is in stock at Rs 1,58,000, which suggests a market-wide price rise. 70Wh and 144Hz are confirmed. GPU TGP was not found, so 115W is left unchanged. Keep this out of 'available' listings until stock returns."
+  },
+  {
+    "slug": "dell-inspiron-14-plus-rtx4050",
+    "status": "not_found",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/61o70JKdoLL._SL1080_.jpg",
+    "spec_fixes": {
+      "gpu_model": "Intel Graphics (integrated)",
+      "gpu_tgp_watts": 0,
+      "display_nits": 300
+    },
+    "sources": {
+      "gpu_model": "https://www.smartprix.com/laptops/dell-inspiron-14-plus-laptop-intel-core-7-ppd19q1z191q",
+      "display_nits": "https://www.amazon.in/dp/B0CYLXZ28F",
+      "core7_240h_listing": "https://www.smartprix.com/laptops/dell-inspiron-14-plus-laptop-intel-core-7-ppd19q1z191q"
+    },
+    "successor": {
+      "name": "Dell 14 Plus (DB14250), Core Ultra 7 256V, 16GB, 1TB, 14in 2.5K",
+      "price_inr": 152900,
+      "url": "https://www.amazon.in/dp/B0F2K5DYNK"
+    },
+    "confidence": "medium",
+    "notes": "No Inspiron 14 Plus (7440) with Core 7 240H plus RTX 4050 exists in India. Smartprix lists the Core 7 240H/16GB/512GB version with integrated Intel graphics (around Rs 78,490 at Amazon, date unknown), and I could not find an Amazon listing for it now. Our current ASIN B0CYLXZ28F is a Core Ultra 7 155H/1TB variant and is 'Currently unavailable'. The 7440 line has been replaced by the Dell 14 Plus. The successor 512GB SKU (B0FBWRSL99) shows no price on Amazon, and the 1TB SKU is Rs 1,52,900. The image is the Inspiron 14 Plus chassis from the B0CYLXZ28F listing. Recommendation: drop the 'RTX 4050' from the slug/name or retire this entry."
+  },
+  {
+    "slug": "asus-zenbook-s-14",
+    "status": "not_found",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/71PRamKERLL._SL1500_.jpg",
+    "spec_fixes": {},
+    "sources": {
+      "successor": "https://www.amazon.in/dp/B0GXJYZ4X8",
+      "alt_series3": "https://www.amazon.in/dp/B0GTVQNFZP"
+    },
+    "successor": {
+      "name": "ASUS Zenbook S14 (UX5406SA-PZ658WS), Core Ultra 5 226V, 16GB, 512GB, 14in 3K OLED touch",
+      "price_inr": 138990,
+      "url": "https://www.amazon.in/dp/B0GXJYZ4X8"
+    },
+    "confidence": "medium",
+    "notes": "The Zenbook S 14 was never sold with a Core Ultra 7 165U. The UX5406 uses Lunar Lake (226V/258V) or, in 2026, Panther Lake Series 3 (Ultra 7 355/Ultra 9), all with a 3K OLED panel, so our CPU and IPS display data are wrong. Our ASIN B0D5L9YK9R returns Amazon 'Page Not Found'. The cheapest current S14, UX5406SA (B0GXJYZ4X8), is Rs 1,38,990, in stock. The Ultra 7 355 version (B0GTVQNFZP) is Rs 1,71,990. The image is the current Zenbook S14 (same UX5406 chassis). I made no spec_fixes because the base config does not exist; re-point the entry to the successor."
+  },
+  {
+    "slug": "hp-spectre-x360-14-2026",
+    "status": "not_found",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": null,
+    "spec_fixes": {},
+    "sources": {
+      "successor": "https://www.amazon.in/dp/B0DFYJ3RGV",
+      "successor_price": "https://www.91mobiles.com/hp-14-fh0026tu-b13xrpa-core-ultra-7-16-gb-1-tb-windows-11-laptop-price-in-india-164912"
+    },
+    "successor": {
+      "name": "HP OmniBook Ultra Flip 14 (previously Spectre x360 14) fh0026TU, Core Ultra 7 256V, 16GB, 1TB, 2.8K OLED",
+      "price_inr": 171900,
+      "url": "https://www.amazon.in/dp/B0DFYJ3RGV"
+    },
+    "confidence": "low",
+    "notes": "There is no 2026 Spectre x360 14 with a Core Ultra 7 165U. The 2024 Spectre x360 14 used the Core Ultra 7 155H, and HP has since renamed the line OmniBook Ultra Flip 14 (Amazon titles it '(Previously Spectre)'). Our ASIN B0D7N3K9WF returns Amazon 'Page Not Found'. The successor fh0026TU is out of stock on Amazon as of 24 Dec 2026, and its last tracked price was about Rs 1,71,900 per 91mobiles (undated; launched at Rs 1,81,999). The HP India store page for the fh0368TU (Core Ultra 9) now redirects to a different model. I found no verified image of the original config."
+  },
+  {
+    "slug": "hp-zbook-firefly-14-g9",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.amazon.in/dp/B0C9R14QN3",
+    "price_source_name": "Amazon.in (currently unavailable)",
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/71QzmyBMAqL._SL1500_.jpg",
+    "spec_fixes": {
+      "cpu_model": "Core i5-1235U",
+      "gpu_model": "Intel Iris Xe (integrated)",
+      "gpu_tgp_watts": 0,
+      "ram_type": "DDR5",
+      "storage_gb": 1024,
+      "battery_wh": 51,
+      "weight_kg": 1.47
+    },
+    "sources": {
+      "cpu_model": "https://www.amazon.in/dp/B0C9R14QN3",
+      "gpu_model": "https://www.amazon.in/dp/B0C9R14QN3",
+      "storage_gb": "https://www.amazon.in/dp/B0C9R14QN3",
+      "battery_wh": "https://www.amazon.in/dp/B0C9R14QN3",
+      "weight_kg": "https://www.amazon.in/dp/B0C9R14QN3"
+    },
+    "successor": {
+      "name": "HP ZBook Firefly 14 G10 (8F6C8PA), Core i7-1355U, 16GB, 1TB, 14in WUXGA",
+      "price_inr": 130450,
+      "url": "https://www.amazon.in/dp/B0CPXYDDVH"
+    },
+    "confidence": "medium",
+    "notes": "The ZBook Firefly 14 G9 uses U-series CPUs only (i5-1235U/i7-1255U/1265U) with integrated graphics or an optional NVIDIA T550. An i7-12700H plus 'RTX 2050 Ada' config does not exist. The only India listing, which our amzn.to link points to (B0C9R14QN3), is the i5-1235U/16GB/1TB version. It is 'Currently unavailable' on Amazon with a stale listed price of Rs 2,37,990. The G10 successor is in stock on Amazon at Rs 1,30,450 (only 1 left). The CPU/GPU fixes reflect the actual India SKU. Weight is from the Amazon listing; HP's starting weight is lower."
+  },
+  {
+    "slug": "asus-zenbook-14-core-ultra",
+    "status": "discontinued",
+    "price_inr": 118249,
+    "price_source_url": "https://www.91mobiles.com/asus-ux3405ca-pz163ws-core-ultra-7-32-gb-1-tb-windows-11-laptop-price-in-india-167496",
+    "price_source_name": "91mobiles (Flipkart, undated last-tracked price)",
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/61bAGzFXzdL._SL1500_.jpg",
+    "spec_fixes": {
+      "cpu_model": "Core Ultra 7 255H"
+    },
+    "sources": {
+      "cpu_model": "https://www.digit.in/?p=974535",
+      "amazon_listing": "https://www.amazon.in/dp/B0DSHWNR64"
+    },
+    "successor": {
+      "name": "ASUS Zenbook 14 (2026) UX3405CA-QL1111WS, Core Ultra 5 225H, 16GB, 1TB, FHD+ OLED touch",
+      "price_inr": 125990,
+      "url": "https://www.amazon.in/dp/B0GX9K5JJF"
+    },
+    "confidence": "medium",
+    "notes": "This is the UX3405CA-PZ163WS (Core Ultra 7 255H, 32GB LPDDR5X, 1TB, 3K OLED 120Hz, 75Wh, 1.28 kg), and our other specs match. It is 'Currently unavailable' on Amazon (B0DSHWNR64, last listed at Rs 1,25,990), and a Flipkart search does not return it. Its last tracked prices were Rs 1,12,740 to 1,18,249 (2025-26, undated). No 32GB Ultra 7 Zenbook 14 is currently listed on Amazon. The closest in-stock options are the same-chassis Ultra 5 225H/16GB/1TB at Rs 1,25,990 (B0GX9K5JJF) and the Ultra 9 285H/16GB/512GB at Rs 1,43,990 (B0H8P96YRY)."
+  },
+  {
+    "slug": "dell-xps-15-9530",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": null,
+    "spec_fixes": {
+      "gpu_tgp_watts": 50,
+      "display_hz": 60,
+      "display_nits": 400,
+      "display_color_gamut": "100% DCI-P3",
+      "weight_kg": 1.94
+    },
+    "sources": {
+      "gpu_tgp_watts": "https://www.notebookcheck.net/Dell-XPS-15-9530-RTX-4070-laptop-review-Both-impressive-and-underwhelming.709129.0.html",
+      "display_hz": "https://www.notebookcheck.net/Dell-XPS-15-9530-RTX-4070-laptop-review-Both-impressive-and-underwhelming.709129.0.html",
+      "display_nits": "https://www.notebookcheck.net/Dell-XPS-15-9530-RTX-4070-laptop-review-Both-impressive-and-underwhelming.709129.0.html",
+      "display_color_gamut": "https://www.notebookcheck.net/Dell-XPS-15-9530-RTX-4070-laptop-review-Both-impressive-and-underwhelming.709129.0.html",
+      "weight_kg": "https://www.notebookcheck.net/Dell-XPS-15-9530-RTX-4070-laptop-review-Both-impressive-and-underwhelming.709129.0.html",
+      "successor_price": "https://www.smartprix.com/laptops/dell-xps-16-da16260-ai-laptop-intel-core-ppd1cb3nb8cq"
+    },
+    "successor": {
+      "name": "Dell XPS 16 (2026) DA16260, Core Ultra X7 358H, 32GB, 1TB, 16in 3.2K touch (no discrete GPU)",
+      "price_inr": 328490,
+      "url": "https://www.amazon.in/dp/B0GY15NLKX"
+    },
+    "confidence": "high",
+    "notes": "The XPS 15 9530 (2023) is discontinued, and no new units are listed on Amazon.in. Our ASIN B0CQR3P5Y7 returns Amazon 'Page Not Found'. Notebookcheck's review of this exact config (i7-13700H/RTX 4070/32GB/3.5K OLED) gives a 50W GPU (not 100W), a 60Hz panel (not 120Hz), about 400 nits, 86Wh and 1.94 kg. The successor XPS 16 DA16260 was Rs 3,28,490 on Amazon per Smartprix (19 Aug 2026), and the Amazon page currently shows no price. Note that it has no RTX GPU. I found no verified product image."
+  },
+  {
+    "slug": "lenovo-legion-5-rtx4060",
+    "status": "discontinued",
+    "price_inr": 126999,
+    "price_source_url": "https://www.flipkart.com/lenovo-legion-5-intel-core-i7-13th-gen-13650hx-24-gb-512-gb-ssd-windows-11-home-8-graphics-nvidia-geforce-rtx-4060-15irx9-gaming-laptop/p/itm591a1e64b6eb5",
+    "price_source_name": "Flipkart (out of stock, 'Notify Me', last price)",
+    "buy_url": "https://www.flipkart.com/lenovo-legion-5-intel-core-i7-13th-gen-13650hx-24-gb-512-gb-ssd-windows-11-home-8-graphics-nvidia-geforce-rtx-4060-15irx9-gaming-laptop/p/itm591a1e64b6eb5",
+    "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/computer/y/l/s/-original-imahg4v4eyyfphvd.jpeg",
+    "spec_fixes": {
+      "display_hz": 144,
+      "display_nits": 300,
+      "display_color_gamut": "100% sRGB",
+      "battery_wh": 60,
+      "weight_kg": 2.32
+    },
+    "sources": {
+      "display_hz": "https://www.flipkart.com/lenovo-legion-5-intel-core-i7-13th-gen-13650hx-24-gb-512-gb-ssd-windows-11-home-8-graphics-nvidia-geforce-rtx-4060-15irx9-gaming-laptop/p/itm591a1e64b6eb5",
+      "display_nits": "https://www.flipkart.com/lenovo-legion-5-intel-core-i7-13th-gen-13650hx-24-gb-512-gb-ssd-windows-11-home-8-graphics-nvidia-geforce-rtx-4060-15irx9-gaming-laptop/p/itm591a1e64b6eb5",
+      "display_color_gamut": "https://www.flipkart.com/lenovo-legion-5-intel-core-i7-13th-gen-13650hx-24-gb-512-gb-ssd-windows-11-home-8-graphics-nvidia-geforce-rtx-4060-15irx9-gaming-laptop/p/itm591a1e64b6eb5",
+      "battery_wh": "https://www.digit.in/?p=1011723",
+      "weight_kg": "https://www.flipkart.com/lenovo-legion-5-intel-core-i7-13th-gen-13650hx-24-gb-512-gb-ssd-windows-11-home-8-graphics-nvidia-geforce-rtx-4060-15irx9-gaming-laptop/p/itm591a1e64b6eb5"
+    },
+    "successor": {
+      "name": "Lenovo Legion 5 2025 (83LY0106IN), i7-13650HX, RTX 5060 8GB, 16GB, 512GB, 15.3in WUXGA 165Hz",
+      "price_inr": 229990,
+      "url": "https://www.amazon.in/dp/B0HJHRCN5P"
+    },
+    "confidence": "medium",
+    "notes": "This is the Legion 5 15IRX9 (83JJ000DIN/83JJ0010IN): 15.6in FHD IPS 300 nits, 144Hz, 100% sRGB, 2.32 kg, 60Wh. Our 240Hz/400nits/80Wh figures are wrong. Flipkart lists it as out of stock at Rs 1,26,999 (MRP Rs 1,74,890), and it is not on Amazon. The 2025 Legion 5 (83LY) replaces it. The successor is in stock on Amazon at Rs 2,29,990 (RTX 5060); the RTX 5050 version (B0HF7RRCS7) is Rs 1,79,990. GPU TGP was not confirmed, so 70W is left unchanged (it looks low for a Legion; verify)."
+  },
+  {
+    "slug": "asus-rog-strix-g16-rtx5070ti",
+    "status": "discontinued",
+    "price_inr": 249990,
+    "price_source_url": "https://www.flipkart.com/asus-rog-strix-g16-2025-ai-pc-office-2024-m365-basic-intel-core-ultra-9-275hx-32-gb-1-tb-ssd-windows-11-home-12-gb-graphics-nvidia-geforce-rtx-5070-ti-240-hz-140-w-g615lr-s5190ws-gaming-laptop/p/itm59ca3b2dafe6c",
+    "price_source_name": "Flipkart (out of stock, 'Notify Me', last price)",
+    "buy_url": "https://www.flipkart.com/asus-rog-strix-g16-2025-ai-pc-office-2024-m365-basic-intel-core-ultra-9-275hx-32-gb-1-tb-ssd-windows-11-home-12-gb-graphics-nvidia-geforce-rtx-5070-ti-240-hz-140-w-g615lr-s5190ws-gaming-laptop/p/itm59ca3b2dafe6c",
+    "image_url": "https://rukminim2.flixcart.com/image/832/832/xif0q/computer/b/o/b/-original-imahrvfsz4uwrsrs.jpeg",
+    "spec_fixes": {},
+    "sources": {
+      "flipkart": "https://www.flipkart.com/asus-rog-strix-g16-2025-ai-pc-office-2024-m365-basic-intel-core-ultra-9-275hx-32-gb-1-tb-ssd-windows-11-home-12-gb-graphics-nvidia-geforce-rtx-5070-ti-240-hz-140-w-g615lr-s5190ws-gaming-laptop/p/itm59ca3b2dafe6c",
+      "launch_price": "https://techstoriesindia.in/2025/05/asus-rog-strix-g16-g615lr-s5190ws-gaming-laptop/",
+      "successor": "https://www.amazon.in/dp/B0F66VZTBM"
+    },
+    "successor": {
+      "name": "ASUS ROG Strix G16 G614PR-RV032WS, Ryzen 9 8940HX, RTX 5070 Ti 140W, 16GB, 1TB, 16in 165Hz",
+      "price_inr": 284201,
+      "url": "https://www.amazon.in/dp/B0F66VZTBM"
+    },
+    "confidence": "medium",
+    "notes": "This is the G615LR-S5190WS (2025): Core Ultra 9 275HX, RTX 5070 Ti 140W, 32GB, 1TB, 16in 2.5K 240Hz, 2.65 kg per Croma. Our specs match it. Flipkart shows it out of stock ('Notify Me') at Rs 2,49,990 (MRP Rs 3,35,990). It launched at Rs 2,59,990 and is not on Amazon.in. ASUS has a 2026 G615 refresh (Ultra 9 290HX) priced from Rs 2,99,990 on the ASUS estore (per search snippet); on Amazon the 5070 version (B09BLFBB9D) is Rs 3,22,096. The closest in-stock 5070 Ti G16 is the AMD G614PR at Rs 2,84,201. I could not verify the panel brightness (DB says 400 nits; ASUS may rate it 500), so it is left unchanged."
+  }
+]

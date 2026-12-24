@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { chatProductContext } from '@/lib/chat-context'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 import { GoogleGenAI } from '@google/genai'
@@ -119,7 +120,9 @@ async function generateChatResponse(
 - Honest about trade-offs and weaknesses
 - Always verify specs before recommending
 
-${productContext ? `\n## Relevant Laptops Available:\n${productContext}` : ''}
+${productContext ? `\n## Laptops verified in stock on Amazon.in (use ONLY these):\n${productContext}` : ''}
+
+Rules: only recommend laptops from the list above, with the exact price shown. Never invent models, prices or specs. If nothing fits, say so and suggest raising the budget or using https://www.laptick.com/find-my-laptop. Link each pick to its laptick.com page.
 
 Keep responses concise (2-4 paragraphs max) unless asked for detail. Use bullet points for specs.`
 
@@ -211,12 +214,8 @@ export async function POST(req: NextRequest) {
 
     // If asking for recommendations, fetch from search pipeline
     if (latestUserMsg && shouldSearch(latestUserMsg.content)) {
-      const sessionId = getSessionId(req)
-      const result = await searchPipeline(latestUserMsg.content, sessionId, ip)
-
-      if (result.products.length > 0) {
-        productContext = formatProductsAsContext(result.products)
-      }
+      // Verified, in-stock laptops scored by the Laptick engine (no old DB rows)
+      productContext = await chatProductContext(latestUserMsg.content)
     }
 
     const reply = await generateChatResponse(messages, productContext)

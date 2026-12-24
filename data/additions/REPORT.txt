@@ -1,0 +1,66 @@
+lenovo-thinkpad-e14-gen-7-amd-ryzen-5-220-16gb-512gb ₹82990 | battery_wh=45 (smallest listed option)
+hp-omnibook-5-14-oled-snapdragon-x-he0014qu-16gb-512gb ₹81990
+asus-vivobook-s14-flip-tp3402va-i5-13420h-16gb-512gb ₹70990
+lenovo-ideapad-slim-5-13arp10-ryzen-7-7735hs-16gb-512gb ₹89000
+acer-swift-pro-14-sfp14-55-core-ultra-5-125h-16gb-512gb ₹79990
+dell-15-core-ultra-5-225u-16gb-512gb ₹85499
+lenovo-thinkbook-14-gen-8-ryzen-7-250-16gb-512gb ₹87990
+hp-15-fd0682tu-core-5-120u-16gb-512gb ₹67990 | display_type=LCD (panel type not listed)
+msi-modern-15-b13m-i5-1335u-16gb-512gb ₹51990 | display_nits=250 (not listed, assume budget panel)
+dell-inspiron-15-3535-ryzen-3-7320u-8gb-512gb ₹52500 | battery_wh=45 (smallest listed option)
+dell-15-dc15250-core-3-100u-8gb-512gb ₹58500
+dell-inspiron-15-3530-i3-1305u-8gb-512gb ₹56990
+dell-15-dc15250-core-3-100u-16gb-512gb ₹67490
+dell-vostro-15-3530-i5-1334u-16gb-512gb ₹73950
+dell-15-i5-1334u-16gb-1tb ₹76990 | display_nits=250 (not listed, assume budget panel)
+dell-15-dc15255-ryzen-7-7730u-16gb-512gb ₹77900
+msi-thin-15-b13uc-i5-13420h-rtx3050-16gb ₹89600 | display_nits=250 (not listed, assume budget panel)
+asus-tuf-a15-fa506ncr-ryzen7-7435hs-rtx3050-16gb ₹91400
+lenovo-loq-essential-15arp10e-ryzen5-7535hs-rtx3050-6gb-16gb ₹95960
+hp-victus-15-fa1279tx-i5-13420h-rtx4050-16gb ₹104800
+acer-nitro-v-16-anv16-71-i5-14450hx-rtx4050-16gb ₹137000 | display_nits=250 (not listed, assume budget panel)
+hp-hyperx-omen-15-gb0038ax-ryzen7-260-rtx5050-24gb ₹144990
+asus-tuf-f16-fx688jhi-i5-14450hx-rtx5050-16gb ₹159990 | display_nits=250 (not listed, assume budget panel)
+dell-alienware-15-ryzen7-260-rtx5060-16gb ₹167490
+hp-omen-16-ap0182ax-ryzen9-8940hx-rtx5070-24gb ₹207990
+asus-rog-strix-g16-g614pr-ryzen9-8940hx-rtx5070ti-16gb ₹284201
+hp-14-2026-athlon-silver-10-8gb-512gb ₹38700 | display_type=LCD (panel type not listed)
+hp-15-2026-ryzen-3-7335u-8gb-512gb ₹42000 | display_type=LCD (panel type not listed)
+hp-15-fd0883tu-core-3-100u-8gb-512gb ₹49400 | display_type=LCD (panel type not listed)
+hp-omnibook-3-14-hy0030au-ryzen-3-30-8gb-512gb ₹58250
+hp-15-fc0690au-ryzen-5-7520u-16gb-512gb ₹65000 | display_type=LCD (panel type not listed)
+hp-250-g10-i5-1334u-16gb-512gb ₹72000
+hp-15-fc0761au-ryzen-7-7730u-16gb-512gb ₹74400 | display_type=LCD (panel type not listed)
+hp-victus-15-fa2196tx-i5-13420h-rtx3050-16gb ₹89500
+lenovo-ideapad-slim-1-15amn7-ryzen-3-7320u-8gb-512gb ₹51570
+lenovo-ideapad-slim-3-15iru8-i3-1315u-8gb-512gb ₹52200
+lenovo-ideapad-flex-5-14iru8-i3-1315u-8gb-512gb ₹60890
+lenovo-ideapad-slim-3-15amn8-ryzen-5-7520u-16gb-512gb ₹64700
+lenovo-ideapad-slim-5-16iah8-i5-12450h-16gb-512gb ₹67999
+lenovo-ideapad-slim-3-15abr8-ryzen-7-5825u-16gb-512gb ₹69990
+lenovo-v15-g5-irl-i5-13420h-16gb-512gb ₹69990
+lenovo-thinkbook-16-g7-arp-ryzen-5-7535hs-16gb-512gb ₹75990 | battery_wh=45 (smallest listed option)
+apple-macbook-air-13-m5-16gb-512gb ₹133990 | ram_type=LPDDR5X (not stated)
+apple-macbook-pro-14-m6-16gb-1tb ₹223490 | ram_type=LPDDR5X (not stated)
+asus-zenbook-s14-ux5406sa-ultra-5-226v-16gb ₹138990
+asus-proart-p16-h7606gm-ryzen-ai-9-465-rtx-5060-16gb ₹289990
+lenovo-thinkpad-x1-carbon-gen-13-ultra-7-258v-32gb-1tb ₹286000
+hp-omen-16-an0012tx-ultra-9-285h-rtx-5070-32gb ₹285990
+samsung-galaxy-book5-360-ultra-5-226v-16gb-512gb ₹143800
+lenovo-yoga-pro-7-aura-14iah10-ultra-9-285h-32gb-1tb ₹193990
+acer-aspire-lite-al15-53-i3-1305u-16gb ₹48950 | display_nits=250 (not listed, assume budget panel)
+acer-aspire-15-as15-42-ryzen-3-7330u-16gb ₹49990 | display_hz=60 (no refresh spec listed = standard 60 Hz); display_nits=250 (not listed, assume budget panel); storage_type=NVMe (SSD)
+SKIP acer-travellite-tl04-41m-ryzen-3-5400u-16gb: no verified weight
+dell-inspiron-15-3535-ryzen-5-7520u-8gb ₹48700
+asus-expertbook-p1-p1503cvay-core-3-100u-8gb ₹48990
+asus-vivobook-go-14-e1404fa-ryzen-3-30-8gb ₹49990
+hp-15-fc0499au-ryzen-3-7320u-8gb ₹49890 | display_hz=60 (no refresh spec listed = standard 60 Hz); display_type=LCD (panel type not listed)
+lenovo-ideapad-slim-1-15alc7-ryzen-5-5500u-8gb ₹37990
+acer-aspire-one-a114-43-ryzen-3-7320u-8gb-256gb ₹34990 | display_hz=60 (no refresh spec listed = standard 60 Hz); display_nits=250 (not listed, assume budget panel); storage_type=NVMe (SSD)
+msi-modern-14-c7m-ryzen-7-7730u-16gb ₹75990 | display_nits=250 (not listed, assume budget panel)
+msi-thin-15-b12uc-i5-12450h-rtx-3050-16gb ₹90900 | display_nits=250 (not listed, assume budget panel)
+hp-victus-15-fa2700tx-i5-13420h-rtx-3050-6gb-16gb ₹91500
+asus-vivobook-15-x1504vap-core-5-120u-16gb ₹70900
+asus-vivobook-16-m1605naq-ryzen-5-150-16gb ₹75940
+acer-aspire-5-a514-54h-core-ultra-5-125h-16gb ₹76990 | display_nits=250 (not listed, assume budget panel)
+samsung-galaxy-book4-np750xgj-i5-1335u-16gb ₹65990

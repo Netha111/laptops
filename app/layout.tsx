@@ -1,27 +1,25 @@
 import type { Metadata } from 'next'
-import { EB_Garamond, Inter, Geist_Mono } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import { generateOrganizationSchema } from '@/lib/seo-helpers'
 import { ClientLayoutWrapper } from '@/components/ClientLayoutWrapper'
 
-const interSans = Inter({ variable: '--font-sans', subsets: ['latin'] })
-const garamond = EB_Garamond({ variable: '--font-display', subsets: ['latin'] })
-const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] })
+const interSans = Inter({ variable: '--font-sans', subsets: ['latin'], display: 'swap' })
 
 export const metadata: Metadata = {
   title: {
-    default: 'Laptick — Find Your Perfect Laptop in India',
+    default: 'Laptick (Laptic): Find the Right Laptop in India',
     template: '%s | Laptick',
   },
   description:
-    'AI-powered laptop recommendations for students, developers, creators and gamers in India. Get expert advice with real specs explained simply. Free, no signup.',
+    'Tell us what you do and your budget. Laptick picks the right laptop for you, explains every spec in plain words and shows prices in India. Free, no signup.',
   keywords: ['best laptop India', 'laptop buying guide', 'laptop recommendations India 2026'],
-  metadataBase: new URL('https://laptick.in'),
+  metadataBase: new URL('https://www.laptick.com'),
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://laptick.in',
+    url: 'https://www.laptick.com',
     siteName: 'Laptick',
   },
 }
@@ -30,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const organizationSchema = generateOrganizationSchema()
 
   return (
-    <html lang="en" className={`${interSans.variable} ${garamond.variable} ${geistMono.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${interSans.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <Script
           id="theme-init"

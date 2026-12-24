@@ -22,7 +22,7 @@ export function generateProductSchema(laptop: {
     '@context': 'https://schema.org/',
     '@type': 'Product',
     name: laptop.name,
-    image: laptop.image_url || 'https://laptick.in/api/og/laptop/' + laptop.slug,
+    image: laptop.image_url || 'https://www.laptick.com/api/og/laptop/' + laptop.slug,
     description: laptop.pros?.substring(0, 200) || `High-performance ${laptop.brand} laptop`,
     brand: {
       '@type': 'Brand',
@@ -67,8 +67,8 @@ export function generateOrganizationSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'Laptop Advisor',
-    url: 'https://laptick.in',
-    logo: 'https://laptick.in/logo.png',
+    url: 'https://www.laptick.com',
+    logo: 'https://www.laptick.com/logo.png',
     description: "India's most trusted AI-powered laptop recommendation engine",
     sameAs: [
       'https://twitter.com/laptickadvisor',
@@ -77,7 +77,7 @@ export function generateOrganizationSchema() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Support',
-      email: 'support@laptick.in'
+      email: 'hello@laptick.com'
     }
   }
 }
@@ -96,7 +96,7 @@ export function generateBlogPostingSchema(blog: {
     '@type': 'BlogPosting',
     headline: blog.title,
     description: blog.meta_description,
-    image: blog.image_url || `https://laptick.in/api/og/blog/${blog.slug}`,
+    image: blog.image_url || `https://www.laptick.com/api/og/blog/${blog.slug}`,
     datePublished: blog.created_at,
     dateModified: blog.updated_at,
     author: {

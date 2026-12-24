@@ -1,109 +1,30 @@
-import { MetadataRoute } from 'next'
-import { createClient } from '@supabase/supabase-js'
+import type { MetadataRoute } from 'next'
+import { getLaptops, getPosts, SITE_URL } from '@/lib/data'
+import { SEO_PAGES } from '@/lib/seo-pages'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-  process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-)
-
-const BASE_URL = 'https://laptick.com'
+export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const sitemapEntries: MetadataRoute.Sitemap = []
+  const [laptops, posts] = await Promise.all([getLaptops().catch(() => []), getPosts().catch(() => [])])
+  const newest = laptops.reduce((m, l) => Math.max(m, new Date(l.last_updated).getTime() || 0), 0)
+  const dataDate = newest ? new Date(newest) : new Date()
 
-  // Static pages with high priority
-  sitemapEntries.push(
-    {
-      url: BASE_URL,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1.0
-    },
-    {
-      url: `${BASE_URL}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7
-    },
-    {
-      url: `${BASE_URL}/laptops`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.9
-    },
-    {
-      url: `${BASE_URL}/blog`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8
-    }
-  )
-
-  // Fetch all active laptops
-  try {
-    const { data: laptops } = await supabase
-      .from('laptops')
-      .select('slug, last_updated')
-      .eq('is_active', true)
-      .order('last_updated', { ascending: false })
-
-    if (laptops) {
-      laptops.forEach(laptop => {
-        sitemapEntries.push({
-          url: `${BASE_URL}/laptops/${laptop.slug}`,
-          lastModified: new Date(laptop.last_updated),
-          changeFrequency: 'monthly',
-          priority: 0.8
-        })
-      })
-    }
-  } catch (error) {
-    console.error('Error fetching laptops for sitemap:', error)
+  const pages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, lastModified: dataDate, changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}/find-my-laptop`, lastModified: dataDate, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITE_URL}/laptops`, lastModified: dataDate, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITE_URL}/blog`, lastModified: dataDate, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/laptop-prices-india`, lastModified: dataDate, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${SITE_URL}/understanding`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/about`, changeFrequency: 'monthly', priority: 0.5 },
+  ]
+  pages.push({ url: `${SITE_URL}/best`, lastModified: dataDate, changeFrequency: 'weekly', priority: 0.9 })
+  for (const p of SEO_PAGES) pages.push({ url: `${SITE_URL}/best/${p.slug}`, lastModified: dataDate, changeFrequency: 'weekly', priority: 0.85 })
+  for (const l of laptops) {
+    pages.push({ url: `${SITE_URL}/laptops/${l.slug}`, lastModified: new Date(l.last_updated), changeFrequency: 'weekly', priority: 0.8 })
   }
-
-  // Fetch all published blog posts
-  try {
-    const { data: blogs } = await supabase
-      .from('blog_posts')
-      .select('slug, created_at, updated_at, published')
-      .eq('published', true)
-      .order('updated_at', { ascending: false })
-
-    if (blogs) {
-      blogs.forEach(blog => {
-        sitemapEntries.push({
-          url: `${BASE_URL}/blog/${blog.slug}`,
-          lastModified: new Date(blog.updated_at || blog.created_at),
-          changeFrequency: 'weekly',
-          priority: 0.9
-        })
-      })
-    }
-  } catch (error) {
-    console.error('Error fetching blog posts for sitemap:', error)
+  for (const p of posts) {
+    pages.push({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: new Date(p.updated_at), changeFrequency: 'monthly', priority: 0.8 })
   }
-
-  // Category pages for use-cases
-  const useCases = ['students', 'programming', 'gaming', 'video-editing', 'ai-ml', 'design', 'business', 'content']
-  useCases.forEach(useCase => {
-    sitemapEntries.push({
-      url: `${BASE_URL}/laptops?best_for=${useCase}`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7
-    })
-  })
-
-  // Budget category pages
-  const budgets = ['budget-30k', 'budget-50k', 'budget-50k-1l', 'budget-1l-2l', 'budget-2l-plus']
-  budgets.forEach(budget => {
-    sitemapEntries.push({
-      url: `${BASE_URL}/laptops?budget=${budget}`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.7
-    })
-  })
-
-  return sitemapEntries
+  return pages
 }

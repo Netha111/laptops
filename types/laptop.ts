@@ -53,6 +53,13 @@ export interface Laptop {
   is_active: boolean
   last_updated: string
   created_at: string
+  /** Set from data/laptops-verified.json (manual + agent verification) */
+  verified_at?: string
+  /** Fields not listed by the brand; filled with a cautious default */
+  assumed?: string[]
+  availability?: 'available' | 'discontinued' | 'not_found' | 'out_of_stock'
+  price_source?: string | null
+  successor?: { name: string; price_inr: number | null; url: string | null } | null
 }
 
 export type LaptopInsert = Omit<Laptop, 'id' | 'created_at' | 'last_updated'>

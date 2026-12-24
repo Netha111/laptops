@@ -1,302 +1,147 @@
-import { Metadata } from 'next'
-import { getServiceClient } from '@/lib/supabase'
-import { generateBlogPostingSchema } from '@/lib/seo-helpers'
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { ArrowRight, ChevronRight } from 'lucide-react'
+import { getLaptops, getPost, getPosts, SITE_URL } from '@/lib/data'
+import { analyse, formatINR, CATEGORY_LABEL } from '@/lib/engine/score'
+import { BuyButton } from '@/components/v2/BuyButton'
+import { LaptopImage, outOf10 } from '@/components/v2/bits'
 
-const getSupabase = () => getServiceClient()
+export const revalidate = 3600
 
-interface BlogPost {
-  slug: string
-  title: string
-  meta_description: string
-  target_keyword: string
-  content_html: string
-  featured_laptop_ids: string[]
-  created_at: string
-  updated_at: string
-  published: boolean
-  image_url?: string
-}
-
-interface Laptop {
-  id: string
-  slug: string
-  name: string
-  price_inr: number
-  brand: string
-  affiliate_amazon_in?: string
-}
-
-export async function generateMetadata({
-  params
-}: {
-  params: Promise<{ slug: string }>
-}): Promise<Metadata> {
-  const { slug } = await params
-  const { data: post } = await getSupabase()
-    .from('blog_posts')
-    .select('*')
-    .eq('slug', slug)
-    .eq('published', true)
-    .single()
-
-  if (!post) {
-    return {
-      title: 'Blog Post Not Found',
-      robots: { index: false }
-    }
-  }
-
-  return {
-    title: post.title,
-    description: post.meta_description,
-    keywords: [post.target_keyword, 'laptop', 'india', 'recommendation'],
-    openGraph: {
-      title: post.title,
-      description: post.meta_description,
-      type: 'article',
-      publishedTime: post.created_at,
-      modifiedTime: post.updated_at,
-      authors: ['Laptop Advisor'],
-      url: `https://laptick.com/blog/${post.slug}`,
-      images: [
-        {
-          url: post.image_url || `https://laptick.com/api/og/blog/${post.slug}`,
-          width: 1200,
-          height: 630,
-          alt: post.title
-        }
-      ]
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.meta_description,
-      images: [post.image_url || `https://laptick.com/api/og/blog/${post.slug}`]
-    }
-  }
+/**
+ * SEO overrides for posts Google already shows (Search Console, Sep to Dec 2026).
+ * Titles match how Indian buyers type the search ("1 lakh 20 thousand", "CSE").
+ */
+const SEO: Record<string, { title: string; description: string }> = {
+  'best-gaming-laptop-under-120000-india': {
+    title: 'Best Gaming Laptop Under 1.2 Lakh (₹1,20,000) in India: Picks by Real GPU Power',
+    description:
+      'Best gaming laptops under ₹1.2 lakh (1 lakh 20 thousand) in India, ranked by real graphics power (TGP), cooling and screen. Prices, honest weaknesses and who should skip each one.',
+  },
+  'best-laptop-for-students-under-60k-india-2026': {
+    title: 'Best Laptop for Students Under ₹60,000 in India: Picks by Branch',
+    description:
+      'Best laptops under ₹60,000 (60 thousand) for college students in India: CSE, ECE, mechanical and commerce. Battery, weight and RAM explained simply, with prices.',
+  },
+  'best-laptop-for-programming-india': {
+    title: 'Best Laptop for Programming in India: For CSE Students and Developers',
+    description:
+      'The best laptops for coding in India for CSE students and developers: what processor, RAM and battery you really need, with picks at every budget and Indian prices.',
+  },
 }
 
 export async function generateStaticParams() {
-  const { data: posts } = await getSupabase()
-    .from('blog_posts')
-    .select('slug')
-    .eq('published', true)
-
-  return (posts || []).map(post => ({
-    slug: post.slug
-  }))
+  const posts = await getPosts().catch(() => [])
+  return posts.map((p) => ({ slug: p.slug }))
 }
 
-async function getBlogPost(slug: string): Promise<BlogPost | null> {
-  const { data } = await getSupabase()
-    .from('blog_posts')
-    .select('*')
-    .eq('slug', slug)
-    .eq('published', true)
-    .single()
-
-  return data
-}
-
-async function getFeaturedLaptops(laptopIds: string[]): Promise<Laptop[]> {
-  if (!laptopIds || laptopIds.length === 0) return []
-
-  const { data } = await getSupabase()
-    .from('laptops')
-    .select('id, slug, name, price_inr, brand, affiliate_amazon_in')
-    .in('id', laptopIds)
-    .eq('is_active', true)
-
-  return data || []
-}
-
-async function getRelatedBlogPosts(
-  currentSlug: string,
-  limit: number = 3
-): Promise<BlogPost[]> {
-  const { data } = await getSupabase()
-    .from('blog_posts')
-    .select('*')
-    .eq('published', true)
-    .neq('slug', currentSlug)
-    .order('created_at', { ascending: false })
-    .limit(limit)
-
-  return data || []
-}
-
-export default async function BlogPostPage({
-  params
-}: {
-  params: Promise<{ slug: string }>
-}) {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const post = await getBlogPost(slug)
+  const post = await getPost(slug)
+  if (!post) return { title: 'Guide not found', robots: { index: false } }
+  const seo = SEO[slug]
+  const title = seo?.title ?? post.title
+  const description = seo?.description ?? post.meta_description ?? undefined
+  return {
+    title: { absolute: `${title} | Laptick` },
+    description,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: { title, description, type: 'article', url: `${SITE_URL}/blog/${slug}`, publishedTime: post.created_at, modifiedTime: post.updated_at },
+    twitter: { card: 'summary_large_image', title, description },
+  }
+}
 
-  if (!post) {
-    return (
-      <div className="min-h-screen bg-white px-4 py-20 sm:px-6 sm:py-32 lg:px-8">
-        <div className="max-w-2xl mx-auto text-center">
-          <h1 className="text-4xl font-bold text-gray-900">Post Not Found</h1>
-          <p className="mt-4 text-gray-600">
-            Sorry, we couldn&apos;t find this blog post.
-          </p>
-          <Link href="/blog" className="mt-8 text-blue-600 hover:text-blue-800">
-            ← Back to Blog
-          </Link>
-        </div>
-      </div>
-    )
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const [post, posts, laptops] = await Promise.all([getPost(slug), getPosts().catch(() => []), getLaptops()])
+  if (!post) notFound()
+
+  const featured = (post.featured_laptop_ids ?? [])
+    .map((id) => laptops.find((l) => l.id === id))
+    .filter((l): l is NonNullable<typeof l> => Boolean(l))
+    .map(analyse)
+  const related = posts.filter((p) => p.slug !== slug).slice(0, 3)
+  const title = SEO[slug]?.title ?? post.title
+  const updated = new Date(post.updated_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description: SEO[slug]?.description ?? post.meta_description,
+    datePublished: post.created_at,
+    dateModified: post.updated_at,
+    author: { '@type': 'Person', name: 'Chandan', url: `${SITE_URL}/about` },
+    publisher: { '@type': 'Organization', name: 'Laptick', url: SITE_URL },
+    mainEntityOfPage: `${SITE_URL}/blog/${slug}`,
   }
 
-  const featuredLaptops = await getFeaturedLaptops(post.featured_laptop_ids)
-  const relatedPosts = await getRelatedBlogPosts(post.slug)
-
-  const schema = generateBlogPostingSchema({
-    title: post.title,
-    meta_description: post.meta_description,
-    slug: post.slug,
-    created_at: post.created_at,
-    updated_at: post.updated_at,
-    content_html: post.content_html,
-    image_url: post.image_url
-  })
-
   return (
-    <>
-      {/* JSON-LD Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+    <article className="lt-container py-6 sm:py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <nav className="flex items-center gap-1 text-xs text-muted-foreground" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-foreground">Home</Link>
+        <ChevronRight className="h-3 w-3" aria-hidden />
+        <Link href="/blog" className="hover:text-foreground">Guides</Link>
+      </nav>
 
-      <article className="min-h-screen bg-white">
-        {/* Header */}
-        <header className="bg-gray-50 px-4 py-20 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mx-auto">
-            <div className="flex items-center gap-2 text-sm text-gray-600 mb-4">
-              <Link href="/blog" className="hover:text-blue-600">
-                Blog
-              </Link>
-              <span>/</span>
-              <span>{post.title}</span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-              {post.title}
-            </h1>
-            <p className="text-xl text-gray-600 mb-6">{post.meta_description}</p>
-            <div className="flex flex-wrap gap-4 text-sm text-gray-600">
-              <span>
-                Published{' '}
-                {new Date(post.created_at).toLocaleDateString('en-IN')}
-              </span>
-              {post.updated_at !== post.created_at && (
-                <span>
-                  Updated {new Date(post.updated_at).toLocaleDateString('en-IN')}
-                </span>
-              )}
-            </div>
-          </div>
-        </header>
+      <div className="mx-auto mt-4 max-w-3xl">
+        <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{title}</h1>
+        <p className="mt-3 text-sm text-muted-foreground">By Chandan, Laptick · Updated {updated}</p>
 
-        {/* Content */}
-        <main className="max-w-2xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-          <div
-            className="prose prose-lg max-w-none"
-            dangerouslySetInnerHTML={{ __html: post.content_html }}
-          />
+        {/* Quick tool block near the top: most readers want a direct answer */}
+        <div className="mt-6 flex flex-col gap-3 rounded-2xl border bg-accent/50 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm font-medium">Want picks for your exact branch, software and budget?</p>
+          <Link href="/find-my-laptop" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">
+            Find my laptop in 40 sec <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
+        </div>
 
-          {/* Featured Laptops */}
-          {featuredLaptops.length > 0 && (
-            <section className="mt-16 pt-16 border-t-2 border-gray-200">
-              <h2 className="text-2xl font-bold text-gray-900 mb-8">
-                Featured Laptops
-              </h2>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {featuredLaptops.map(laptop => (
-                  <Link
-                    key={laptop.id}
-                    href={`/laptops/${laptop.slug}`}
-                    className="p-4 border border-gray-200 rounded-lg hover:border-blue-400 hover:shadow-lg transition-all"
-                  >
-                    <h3 className="font-semibold text-gray-900 mb-2">
-                      {laptop.name}
-                    </h3>
-                    <p className="text-sm text-gray-600 mb-3">{laptop.brand}</p>
-                    <p className="text-lg font-bold text-blue-600">
-                      ₹{laptop.price_inr.toLocaleString('en-IN')}
-                    </p>
-                    {laptop.affiliate_amazon_in && (
-                      <a
-                        href={laptop.affiliate_amazon_in}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block mt-3 text-sm text-white bg-orange-500 hover:bg-orange-600 px-3 py-1 rounded"
-                        onClick={() => {
-                          if (typeof window !== 'undefined' && window.gtag) {
-                            window.gtag.event('affiliate_click', {
-                              event_category: 'monetization',
-                              event_label: laptop.id,
-                              laptop_name: laptop.name,
-                              source: 'blog'
-                            })
-                          }
-                        }}
-                      >
-                        Check Price →
-                      </a>
-                    )}
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
+        <div className="lt-prose mt-8" dangerouslySetInnerHTML={{ __html: post.content_html }} />
 
-          {/* Related Posts */}
-          {relatedPosts.length > 0 && (
-            <section className="mt-16 pt-16 border-t-2 border-gray-200">
-              <h2 className="text-2xl font-bold text-gray-900 mb-8">
-                Related Articles
-              </h2>
-              <div className="space-y-4">
-                {relatedPosts.map(relatedPost => (
-                  <Link
-                    key={relatedPost.slug}
-                    href={`/blog/${relatedPost.slug}`}
-                    className="block p-4 border border-gray-200 rounded-lg hover:border-blue-400 hover:bg-blue-50 transition-all"
-                  >
-                    <h3 className="font-semibold text-gray-900 hover:text-blue-600">
-                      {relatedPost.title} →
-                    </h3>
-                    <p className="text-sm text-gray-600 mt-1">
-                      {relatedPost.meta_description}
-                    </p>
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* CTA */}
-          <section className="mt-16 pt-16 border-t-2 border-gray-200">
-            <div className="bg-blue-50 rounded-lg p-8 text-center">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                Ready for a Personalized Recommendation?
-              </h2>
-              <p className="text-gray-700 mb-6">
-                Answer a few quick questions and get your perfect laptop match.
-              </p>
-              <Link
-                href="/recommend"
-                className="inline-block bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-              >
-                Get Recommendation →
-              </Link>
+        {featured.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-xl font-bold">Laptops in this guide</h2>
+            <div className="mt-4 space-y-3">
+              {featured.map((a) => {
+                const best = (Object.keys(a.fit) as (keyof typeof a.fit)[]).sort((x, y) => a.fit[y] - a.fit[x])[0]
+                return (
+                  <div key={a.laptop.id} className="flex flex-col gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center">
+                    <Link href={`/laptops/${a.laptop.slug}`} className="flex flex-1 items-center gap-4">
+                      <div className="h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-white"><LaptopImage laptop={a.laptop} /></div>
+                      <div className="min-w-0">
+                        <p className="font-semibold leading-snug hover:text-primary">{a.laptop.name}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {formatINR(a.laptop.price_inr)} · Best for {CATEGORY_LABEL[best].toLowerCase()} {outOf10(a.fit[best])}/10
+                        </p>
+                      </div>
+                    </Link>
+                    <div className="sm:w-56">
+                      <BuyButton url={a.laptop.affiliate_amazon_in} slug={a.laptop.slug} price={a.laptop.price_inr} placement={`blog_${slug}`} variant="outline" />
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           </section>
-        </main>
-      </article>
-    </>
+        )}
+
+        {related.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-xl font-bold">More guides</h2>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {related.map((p) => (
+                <Link key={p.slug} href={`/blog/${p.slug}`} className="rounded-2xl border p-4 text-sm font-semibold leading-snug hover:border-primary hover:text-primary">
+                  {SEO[p.slug]?.title ?? p.title}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <p className="mt-10 text-xs text-muted-foreground">Some links are affiliate links. We may earn a small commission at no extra cost to you; it never changes our picks.</p>
+      </div>
+    </article>
   )
 }

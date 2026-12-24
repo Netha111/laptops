@@ -1,0 +1,223 @@
+[
+  {
+    "slug": "asus-vivobook-go-15",
+    "status": "available",
+    "price_inr": 48042,
+    "price_source_url": "https://www.amazon.in/dp/B09BB6DTW9",
+    "price_source_name": "Amazon.in (seen 24 Dec 2026, In stock, MRP 72,990)",
+    "buy_url": "https://www.amazon.in/dp/B09BB6DTW9",
+    "image_url": "https://m.media-amazon.com/images/I/817JdBvUQTL._SL1500_.jpg",
+    "spec_fixes": {},
+    "sources": [
+      "https://www.amazon.in/dp/B09BB6DTW9",
+      "https://www.tomshardware.com/pc-components/cpus/amd-rebrands-ryzen-7035-7020-series-mobile-processors-zen-2-and-zen-3-chips-receive-new-identities",
+      "https://www.notebookcheck.net/AMD-Ryzen-3-30-Processor-Benchmarks-and-Specs.1148240.0.html"
+    ],
+    "successor": null,
+    "confidence": "high",
+    "notes": "Current listing is Vivobook Go 15 (2026) E1504FA-BQ2117WS, 8GB LPDDR5/512GB, 1.63 kg. CPU is sold as 'AMD Ryzen 3 30', which is AMD's rename of the Ryzen 3 7320U with the same specs, so this config is effectively the same. Older 7320U-labelled SKUs (E1504FA-NJ130WS, B0FB981B85) have no buy box on Amazon now. Our current fktr.in link points to a Ryzen 5 7520U Flipkart SKU (E1504FA-NJ133WS), so it is the wrong config. Another 2026 SKU, B09BLFWCGZ (BQ5709WS), is Rs 49,990."
+  },
+  {
+    "slug": "hp-victus-15-fb1101tx",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-i2qrPTp67-w420-h420/hp-victus-15-fb1001a.webp",
+    "spec_fixes": {},
+    "sources": [
+      "https://www.amazon.in/dp/B0FDKQ4TPZ",
+      "https://www.smartprix.com/laptops/hp-victus-15-fb1001ax-gaming-laptop-amd-ryzen-ppd129aytbah"
+    ],
+    "successor": {
+      "name": "HP Victus 15 fb3185AX (Ryzen 7 260, RTX 5050 8GB, 24GB DDR5, 1TB, 15.6in FHD 144Hz)",
+      "price_inr": 155000,
+      "url": "https://www.amazon.in/dp/B0FDKQ4TPZ"
+    },
+    "confidence": "medium",
+    "notes": "No Indian listing exists for a Victus 15 with Ryzen 7 7840HS + RTX 4060. 'fb1101tx' does not look like a real HP India SKU: fb is the AMD line, which uses the AX suffix. Our Amazon ASIN B0CD21ZGYQ returns 'Page Not Found'. Amazon.in now only lists Victus 15 models with Ryzen 7 7445HS/260 or Intel CPUs and RTX 2050/3050/4050/5050. Rs 64,990 for an RTX 4060 laptop is far below anything on sale in Dec 2026. The image is the same Victus 15 fb-series chassis (fb1001AX listing), not this exact SKU."
+  },
+  {
+    "slug": "asus-vivobook-s14-core-ultra",
+    "status": "available",
+    "price_inr": 96990,
+    "price_source_url": "https://www.amazon.in/dp/B0F9YFTS75",
+    "price_source_name": "Amazon.in (seen 24 Dec 2026, In stock, MRP 99,990)",
+    "buy_url": "https://www.amazon.in/dp/B0F9YFTS75",
+    "image_url": "https://m.media-amazon.com/images/I/71GI0RNH4pL._SL1500_.jpg",
+    "spec_fixes": {
+      "cpu_model": "Core Ultra 5 225H"
+    },
+    "sources": [
+      "https://www.amazon.in/dp/B0F9YFTS75",
+      "https://www.91mobiles.com/asus-s3407ca-ly060ws-core-ultra-5-series-2-16-gb-512-gb-windows-11-laptop-price-in-india-170051"
+    ],
+    "successor": null,
+    "confidence": "high",
+    "notes": "Matching config is S3407CA-LY060WS: Core Ultra 5 225H, Intel iGPU, 16GB/512GB, 14in FHD+ 60Hz, 1.4 kg. Our current link B0DSHWNR64 is wrong: it is a Zenbook 14 UX3405CA (Ultra 7, 32GB/1TB OLED) and shows 'Currently unavailable'. A Core Ultra 7 S14 exists (S3407CA-LY083WS), but I did not price it. I did not verify panel nits or battery Wh for this SKU, so those are left unchanged."
+  },
+  {
+    "slug": "lenovo-slim-5-pro-16",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://store.lenovo.com/media/catalog/product/8/3/83AQ005SIN-0_1.png",
+    "spec_fixes": {},
+    "sources": [
+      "https://store.lenovo.com/in/en/nb-ip-pro-5-16irh8-i7-16g-1t-11s-83aq005sin-357.html",
+      "https://www.amazon.in/dp/B0CW5WKR2T"
+    ],
+    "successor": {
+      "name": "Lenovo IdeaPad Pro 5 16AHP9 (Ryzen 7 8845HS, RTX 4050 6GB, 16GB, 1TB, 16in 2K OLED 120Hz, 84Wh, 1.91 kg)",
+      "price_inr": 172890,
+      "url": "https://www.amazon.in/dp/B0CW5WKR2T"
+    },
+    "confidence": "medium",
+    "notes": "Our ASIN B0CPWHXFN8 returns 'Page Not Found' on Amazon.in. I found no Indian listing for a 16in Slim 5 Pro / IdeaPad Pro 5 with i7-13620H + RTX 4050. The 2023 Intel model, IdeaPad Pro 5 16IRH8 (83AQ), uses an i7-13700H per Lenovo India's store page, so our CPU may be wrong, but I am not sure which SKU we meant, so no fix applied. The image is the 83AQ005SIN IdeaPad Pro 5 16IRH8 from Lenovo's India store. The successor is the newest IdeaPad Pro 5 16 with RTX 4050 that I found on Amazon.in."
+  },
+  {
+    "slug": "hp-envy-x360-14-oled",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.smartprix.com/laptops/hp-envy-x360-14-fc0124tu-laptop-intel-core-ppd1391370gq",
+    "price_source_name": "Smartprix (Out of Stock; last price Rs 1,08,050, changed 1 Apr 2026)",
+    "buy_url": null,
+    "image_url": "https://cdn1.smartprix.com/rx-i1vVwc7D7-w420-h420/hp-envy-x360-14-fc01.webp",
+    "spec_fixes": {},
+    "sources": [
+      "https://www.smartprix.com/laptops/hp-envy-x360-14-fc0124tu-laptop-intel-core-ppd1391370gq",
+      "https://www.amazon.in/dp/B07BS2GWTB"
+    ],
+    "successor": {
+      "name": "HP OmniBook X Flip 14 OLED fm0099TU (previously Envy x360; Core Ultra 5 226V, 16GB LPDDR5x, 1TB, 3K 120Hz OLED, 1.38 kg)",
+      "price_inr": 155000,
+      "url": "https://www.amazon.in/dp/B07BS2GWTB"
+    },
+    "confidence": "medium",
+    "notes": "The Envy x360 14 (fc0xxx, Core Ultra 5 125U / 7 155U, 16GB, 2.8K OLED 120Hz) no longer shows up in Amazon.in or Flipkart search results. Smartprix lists fc0124TU as Out of Stock. HP has renamed the Envy x360 line to OmniBook X Flip. Our current link is a generic HP category page, not a product page. The image is the Envy x360 14 fc01 product shot from Smartprix."
+  },
+  {
+    "slug": "msi-prestige-16-evo",
+    "status": "available",
+    "price_inr": 149571,
+    "price_source_url": "https://www.amazon.in/dp/B0BWMKCH78",
+    "price_source_name": "Amazon.in (seen 24 Dec 2026, In stock, MRP 1,51,990; Smartprix confirms Rs 1,49,571 lowest, changed 24 Oct 2026)",
+    "buy_url": "https://www.amazon.in/dp/B0BWMKCH78",
+    "image_url": "https://m.media-amazon.com/images/I/712M13ZaI-L._SL1500_.jpg",
+    "spec_fixes": {
+      "gpu_model": "Intel Iris Xe",
+      "gpu_tgp_watts": 0,
+      "ram_type": "LPDDR5",
+      "display_type": "IPS",
+      "display_hz": 165,
+      "display_color_gamut": "100% DCI-P3",
+      "battery_wh": 82,
+      "weight_kg": 1.9
+    },
+    "sources": [
+      "https://www.amazon.in/dp/B0BWMKCH78",
+      "https://storage-asset.msi.com/specSheet/au/bnp/Prestige%2016Evo%20A13M-400AU.pdf",
+      "https://www.smartprix.com/laptops/msi-prestige-16-evo-a13m-266in-laptop-13th-ppd19dqpx7pm"
+    ],
+    "successor": null,
+    "confidence": "high",
+    "notes": "The Prestige 16 Evo (A13M-266IN) is i7-13700H with integrated Iris Xe, 16GB, 1TB and a 16in QHD+ 165Hz IPS-level panel. It never came with an RTX 4070 or an OLED screen, so our GPU and display data were wrong. Our ASIN B0D3NKHZNJ returns 'Page Not Found'. If we meant a dGPU MSI, the Prestige 16 Studio A13VE-031IN (RTX 4050) is Rs 1,39,990 at https://www.amazon.in/dp/B0BX9QZF62. I did not verify panel nits (US sheets say 400), so they are not changed. Our storage of 1024GB is correct."
+  },
+  {
+    "slug": "macbook-air-m5-15",
+    "status": "available",
+    "price_inr": 155990,
+    "price_source_url": "https://www.flipkart.com/apple-macbook-air-m5-2026-m5-16-gb-512-gb-ssd-tahoe-mdvq4hn-a/p/itm4b244ba3a72ce",
+    "price_source_name": "Flipkart (seen 24 Dec 2026, MRP 1,79,900); Amazon.in Rs 1,61,900",
+    "buy_url": "https://www.amazon.in/dp/B0GR1528P7",
+    "image_url": "https://m.media-amazon.com/images/I/716M8uhjvSL._SL1500_.jpg",
+    "spec_fixes": {},
+    "sources": [
+      "https://www.amazon.in/dp/B0GR1528P7",
+      "https://www.flipkart.com/apple-macbook-air-m5-2026-m5-16-gb-512-gb-ssd-tahoe-mdvq4hn-a/p/itm4b244ba3a72ce",
+      "https://www.fonearena.com/blog/476691/apple-macbook-air-m5-price-india-features.html"
+    ],
+    "successor": null,
+    "confidence": "high",
+    "notes": "Our Rs 1,19,900 was the 13in launch price. The 15in 16GB/512GB launched at Rs 1,44,900, and current prices are Rs 1,55,990 on Flipkart and Rs 1,61,900 on Amazon (MRP 1,79,900). Our current Flipkart link (MDHE4HN/A) is the 13.6in model, now Rs 1,37,990. Replace it with the 15in MDVQ4HN/A URL or the Amazon ASIN. Amazon has other colours at the same price: B0GR1DXY7L (Sky Blue) and B0GR1BPR58 (Starlight)."
+  },
+  {
+    "slug": "lenovo-thinkpad-x1-carbon-core-ultra",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": "https://www.amazon.in/dp/B0F6VQK6PQ",
+    "price_source_name": "Amazon.in (Currently unavailable, 24 Dec 2026)",
+    "buy_url": null,
+    "image_url": "https://m.media-amazon.com/images/I/51TjZ1nza0L._SL1100_.jpg",
+    "spec_fixes": {},
+    "sources": [
+      "https://www.amazon.in/dp/B0F6VQK6PQ",
+      "https://www.91mobiles.com/lenovo-gen-12-21kcs0cw00-core-ultra-7-32-gb-1-tb-windows-11-laptop-price-in-india-170353",
+      "https://www.amazon.in/dp/B0FP5WXWZJ"
+    ],
+    "successor": {
+      "name": "Lenovo ThinkPad X1 Carbon Gen 13 Aura Edition (Core Ultra 7 258V, 32GB, 1TB, 14in 2.8K OLED 120Hz)",
+      "price_inr": 286000,
+      "url": "https://www.amazon.in/dp/B0FP5WXWZJ"
+    },
+    "confidence": "medium",
+    "notes": "Our ASIN B0F6VQK6PQ is the Gen 12 21KCS0CW00 (Core Ultra 7 155U, 32GB, 1TB, WUXGA IPS 400 nits, 1.08 kg). Amazon shows it as 'Currently unavailable'. That SKU has 1TB storage, not our 512GB, but I am not changing storage because we may mean a different SKU. I found no in-stock reputable Indian listing for Gen 12 with 155U/32GB. Older aggregator prices ranged from Rs 1.89L to 2.75L (dates unclear). Gen 13 has replaced it."
+  },
+  {
+    "slug": "asus-proart-studiobook-16",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://dlcdnwebimgs.asus.com/gain/43654d41-0fed-42ed-9705-9b3104dc030b/",
+    "spec_fixes": {
+      "display_hz": 120,
+      "ram_type": "DDR5",
+      "weight_kg": 2.4
+    },
+    "sources": [
+      "https://asus.com/uk/laptops/for-creators/proart/proart-studiobook-16-oled-h7604/techspec",
+      "https://www.asus.com/laptops/for-creators/proart/proart-studiobook-16-oled-h7604/",
+      "https://www.adorama.com/ash764jvd96t.html",
+      "https://www.amazon.in/dp/B0HLFVQTTB"
+    ],
+    "successor": {
+      "name": "ASUS ProArt P16 (2026) H7606GM-SR021WS (Ryzen AI 9 465, RTX 5060 8GB, 16GB LPDDR5X, 1TB, 16in 3K OLED touch, 1.85 kg)",
+      "price_inr": 289990,
+      "url": "https://www.amazon.in/dp/B0HLFVQTTB"
+    },
+    "confidence": "medium",
+    "notes": "The H7604 (i9-13980HX, up to RTX 4070) has no Amazon.in or Flipkart listing that I could find. Our fktr.in link goes to an older 12th-gen StudioBook Pro 16 H7600ZW (RTX 3070 Ti) Flipkart page, which is a different model. Per ASUS, the H7604 has a 3.2K (3200x2000) 120Hz OLED and two SODIMM slots, so the RAM is DDR5 SODIMM, not LPDDR5X. Weight is 2.4 kg per a retailer listing. ASUS marketing mentions a 75Wh battery, against our 90Wh, but this was not confirmed on the spec sheet, so battery is not changed. The image is the ASUS official og:image (PNG, no file extension)."
+  },
+  {
+    "slug": "razer-blade-16-2024",
+    "status": "discontinued",
+    "price_inr": null,
+    "price_source_url": null,
+    "price_source_name": null,
+    "buy_url": null,
+    "image_url": "https://assets2.razerzone.com/images/pnx.assets/ae201ef1807358006992dcaa0bc35697/blade16-og-1200x630.webp",
+    "spec_fixes": {
+      "cpu_model": "Core i9-14900HX",
+      "gpu_tgp_watts": 175,
+      "display_type": "OLED"
+    },
+    "sources": [
+      "https://www.razer.com/gaming-laptops/razer-blade-16-2024",
+      "https://www.notebookcheck.net/Razer-Blade-16-2024-laptop-review-Now-with-super-fast-Samsung-OLED.804677.0.html",
+      "https://www.tomsguide.com/computing/gaming-laptops/razer-blade-16-2024",
+      "https://www.amazon.in/dp/B0999JSXWH"
+    ],
+    "successor": {
+      "name": "ASUS ROG Zephyrus G16 (2026) GU606AW (Core Ultra 9 386H, RTX 5080 16GB, 32GB, 2TB, 16in OLED 240Hz, 1.9 kg); closest premium thin 16in sold in India",
+      "price_inr": 502096,
+      "url": "https://www.amazon.in/dp/B0999JSXWH"
+    },
+    "confidence": "medium",
+    "notes": "Our ASIN B0D6LC3HVY returns 'Page Not Found'. Razer has no official India store, and Amazon.in only has old imported Blade listings at inflated prices (for example a 2023 RTX 4070 Blade 16 at Rs 6.33L), so I give no reputable INR price. The 2024 model uses the i9-14900HX (13900HX was the 2023 model), an RTX 4090 at up to 175W, and a 16in QHD+ 240Hz OLED (the dual-mode Mini-LED was the 2023 panel). Weight of 2.5 kg is correct. Battery of 95.2Wh is not confirmed, so it is not changed. Razer's own successor, the Blade 16 (2025, RTX 50-series), is not sold through Indian retail."
+  }
+]
