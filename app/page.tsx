@@ -30,6 +30,13 @@ export default async function HomePage() {
 
   return (
     <div>
+      {/* Seasonal pick banner */}
+      <Link href="/christmas-laptop-for-students" className="block bg-primary text-primary-foreground">
+        <div className="lt-container flex items-center justify-center gap-2 py-2.5 text-center text-sm font-semibold">
+          🎄 Christmas pick for students (₹70K to ₹80K): see the one laptop we recommend →
+        </div>
+      </Link>
+
       {/* Hero + 3 doors */}
       <section className="border-b bg-gradient-to-b from-accent/60 to-background">
         <div className="lt-container py-10 sm:py-14">
