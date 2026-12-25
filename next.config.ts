@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
       { source: '/chat', destination: '/find-my-laptop', permanent: true },
       // Old June quiz result page (now replaced by the finder)
       { source: '/result', destination: '/find-my-laptop', permanent: true },
+      // Old database-backed pages (site no longer uses a database)
+      { source: '/share/:path*', destination: '/find-my-laptop', permanent: true },
+      { source: '/admin/:path*', destination: '/', permanent: false },
+      { source: '/admin', destination: '/', permanent: false },
     ]
   },
   images: {

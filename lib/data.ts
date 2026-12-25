@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache'
-import { createClient } from '@supabase/supabase-js'
 import type { Laptop } from '@/types/laptop'
+import dbLaptops from '@/data/laptops-db.json'
+import blogPosts from '@/data/blog-posts.json'
 import verified from '@/data/laptops-verified.json'
 import added from '@/data/laptops-added.json'
 import linkFixes from '@/data/link-fixes.json'
@@ -30,16 +31,10 @@ function applyOverride(l: Laptop): Laptop {
 }
 
 /**
- * Public, read-only data access for site pages.
- * Uses the anon key (safe for public reads), never the service role key.
- * Results are cached and refreshed every hour, so a visit costs no DB call.
+ * All site data lives in the repo (data/*.json): no database, no keys.
+ * laptops-db.json = original catalogue (exported from Supabase on 2026-12-25),
+ * then verified overrides, newly added laptops and the latest Amazon link fixes.
  */
-function client() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  if (!url || !key) throw new Error('Missing NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY')
-  return createClient(url, key, { auth: { persistSession: false } })
-}
 
 const BRAND_NAME: Record<string, string> = { asus: 'ASUS', hp: 'HP', msi: 'MSI', dell: 'Dell', lenovo: 'Lenovo', acer: 'Acer', apple: 'Apple', samsung: 'Samsung', razer: 'Razer', gigabyte: 'Gigabyte' }
 
@@ -47,9 +42,7 @@ export const SITE_URL = 'https://www.laptick.com'
 
 export const getLaptops = unstable_cache(
   async (): Promise<Laptop[]> => {
-    const { data, error } = await client().from('laptops').select('*').eq('is_active', true).order('price_inr')
-    if (error) throw error
-    const rows = ((data ?? []) as unknown as Laptop[]).map(applyOverride)
+    const rows = (dbLaptops as unknown as Laptop[]).filter((l) => l.is_active).map(applyOverride)
     // Newly verified laptops not yet in the database (data/laptops-added.json)
     const have = new Set(rows.map((r) => r.slug))
     for (const a of added as unknown as Laptop[]) {
@@ -88,9 +81,7 @@ export interface BlogPost {
 
 export const getPosts = unstable_cache(
   async (): Promise<BlogPost[]> => {
-    const { data, error } = await client().from('blog_posts').select('*').eq('published', true).order('updated_at', { ascending: false })
-    if (error) throw error
-    return (data ?? []) as unknown as BlogPost[]
+    return (blogPosts as unknown as BlogPost[]).filter((p) => p.published).sort((a, b) => b.updated_at.localeCompare(a.updated_at))
   },
   ['posts-v2'],
   { revalidate: 3600, tags: ['posts'] }

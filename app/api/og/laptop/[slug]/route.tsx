@@ -1,10 +1,5 @@
 import { ImageResponse } from 'next/og'
-import { createClient } from '@supabase/supabase-js'
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-  process.env.SUPABASE_SERVICE_ROLE_KEY || ''
-)
+import { getLaptop } from '@/lib/data'
 
 export const runtime = 'nodejs'
 
@@ -14,12 +9,7 @@ export async function GET(
 ) {
   const { slug } = await params
   try {
-    const { data: laptop } = await supabase
-      .from('laptops')
-      .select('name, brand, price_inr, image_url')
-      .eq('slug', slug)
-      .eq('is_active', true)
-      .single()
+    const laptop = await getLaptop(slug)
 
     if (!laptop) {
       return new Response('Laptop not found', { status: 404 })
