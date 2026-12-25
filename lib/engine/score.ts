@@ -472,3 +472,13 @@ export function rateAgainst(value: number, peers: number[]): { rating: Rating; p
 export function formatINR(n: number): string {
   return fmt(n)
 }
+
+/** Uses a 2025-26 generation chip (shown as "Latest" on the site). */
+export function isLatestGen(l: Pick<Laptop, 'cpu_model' | 'gpu_model'>): boolean {
+  const cpu = String(l.cpu_model)
+  const gpu = String(l.gpu_model)
+  return (
+    /RTX 50\d0/i.test(gpu) ||
+    /Ultra [579] 2\d\d|Core [357] [23]\d\d[A-Z]?\b|Ryzen AI|Ryzen [579] 2\d0\b|\bM[56]\b|Snapdragon X/i.test(cpu)
+  )
+}

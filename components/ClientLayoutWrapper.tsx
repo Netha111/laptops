@@ -4,6 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AiAssistant } from '@/components/AiAssistant'
+import { Logo } from '@/components/v2/Logo'
 
 const NAV = [
   { href: '/find-my-laptop', label: 'Find my laptop' },
@@ -18,9 +19,8 @@ function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background shadow-[0_1px_0_0_var(--border)]">
       <div className="lt-container flex h-14 items-center gap-4">
-        <Link href="/" className="flex items-center gap-2 text-lg font-extrabold tracking-tight" aria-label="Laptick home">
-          <span className="grid h-7 w-7 place-items-center rounded-lg bg-primary text-sm font-black text-primary-foreground">L</span>
-          Laptick
+        <Link href="/" aria-label="Laptick home">
+          <Logo size={30} />
         </Link>
         <nav className="ml-auto hidden items-center gap-1 sm:flex" aria-label="Main">
           {NAV.map((n) => (
@@ -54,7 +54,7 @@ function SiteFooter() {
     <footer className="mt-16 border-t bg-muted/40">
       <div className="lt-container grid gap-8 py-10 text-sm sm:grid-cols-3">
         <div className="space-y-2">
-          <p className="text-base font-extrabold">Laptick</p>
+          <Logo size={34} />
           <p className="text-muted-foreground">The right laptop at the right price, explained in plain words. Built for Indian students and buyers.</p>
         </div>
         <div className="space-y-2">
