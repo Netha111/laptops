@@ -3,7 +3,6 @@
 import React from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { AiAssistant } from '@/components/AiAssistant'
 import { Logo } from '@/components/v2/Logo'
 
 const NAV = [
@@ -88,15 +87,12 @@ function SiteFooter() {
 export function ClientLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isAdmin = pathname?.startsWith('/admin')
-  const isChat = pathname === '/chat'
   if (isAdmin) return <>{children}</>
-  const hideAssistant = pathname === '/' || pathname?.startsWith('/find-my-laptop')
   return (
     <div className="flex min-h-screen flex-col">
-      {!isChat && <SiteHeader />}
+      <SiteHeader />
       <main className="flex min-h-0 flex-1 flex-col">{children}</main>
-      {!isChat && <SiteFooter />}
-      {!hideAssistant && <AiAssistant />}
+      <SiteFooter />
     </div>
   )
 }
