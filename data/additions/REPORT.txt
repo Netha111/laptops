@@ -24,6 +24,7 @@ asus-tuf-f16-fx688jhi-i5-14450hx-rtx5050-16gb ₹159990 | display_nits=250 (not 
 dell-alienware-15-ryzen7-260-rtx5060-16gb ₹167490
 hp-omen-16-ap0182ax-ryzen9-8940hx-rtx5070-24gb ₹207990
 asus-rog-strix-g16-g614pr-ryzen9-8940hx-rtx5070ti-16gb ₹284201
+hp-14-ep1150tu-core-ultra-5-125h-16gb-512gb ₹73990
 hp-14-2026-athlon-silver-10-8gb-512gb ₹38700 | display_type=LCD (panel type not listed)
 hp-15-2026-ryzen-3-7335u-8gb-512gb ₹42000 | display_type=LCD (panel type not listed)
 hp-15-fd0883tu-core-3-100u-8gb-512gb ₹49400 | display_type=LCD (panel type not listed)
