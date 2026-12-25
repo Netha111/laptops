@@ -44,3 +44,20 @@ export async function chatProductContext(message: string): Promise<string> {
     .map((r, i) => `${i + 1}. ${r.laptop.name} | ${formatINR(r.laptop.price_inr)} (${month}) | ${r.cpu.label}, ${r.cpu.cores} cores | ${r.gpu.dedicated ? `${r.gpu.label}${r.laptop.gpu_tgp_watts ? ` ${r.laptop.gpu_tgp_watts}W` : ''}` : 'integrated graphics'} | ${r.laptop.ram_gb} GB RAM | ${r.laptop.weight_kg} kg | match ${r.matchPct}% | why: ${r.reasons[0] ?? ''} | weakness: ${r.weakness} | page: https://www.laptick.com/laptops/${r.laptop.slug}`)
     .join('\n')
 }
+
+/** Plain answer built only from verified picks, used when the AI model is unavailable. */
+export function dataOnlyReply(context: string): string {
+  const lines = context.split('\n').filter((l) => /^\d+\./.test(l)).slice(0, 3)
+  if (!lines.length) {
+    return `I could not find a laptop in our verified list for that yet. Try telling me your budget and what you will use it for (for example: "college, 60k" or "gaming under 1.2 lakh"), or use Find my laptop: https://www.laptick.com/find-my-laptop`
+  }
+  const picks = lines.map((l) => {
+    const p = l.split(' | ')
+    const name = p[0].replace(/^\d+\.\s*/, '')
+    const why = (p.find((s) => s.startsWith('why: ')) ?? '').replace('why: ', '')
+    const weak = (p.find((s) => s.startsWith('weakness: ')) ?? '').replace('weakness: ', '')
+    const page = (p.find((s) => s.startsWith('page: ')) ?? '').replace('page: ', '')
+    return `**${name}** at ${p[1]?.split(' (')[0] ?? ''}\n- ${why}\n- Watch out: ${weak}\n- Details: ${page}`
+  })
+  return `Here are the best matches from our verified, in-stock list:\n\n${picks.join('\n\n')}\n\nFor picks matched to your exact branch, software and budget, try https://www.laptick.com/find-my-laptop`
+}

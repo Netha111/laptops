@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { chatProductContext } from '@/lib/chat-context'
+import { chatProductContext, dataOnlyReply } from '@/lib/chat-context'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 import { GoogleGenAI } from '@google/genai'
@@ -218,7 +218,15 @@ export async function POST(req: NextRequest) {
       productContext = await chatProductContext(latestUserMsg.content)
     }
 
-    const reply = await generateChatResponse(messages, productContext)
+    let reply: string
+    try {
+      reply = await generateChatResponse(messages, productContext)
+    } catch (aiErr) {
+      // AI unavailable (quota, key, outage): answer from verified data instead of failing.
+      console.warn('[/api/chat] AI failed, using data-only answer:', aiErr)
+      const ctx = productContext ?? (latestUserMsg ? await chatProductContext(latestUserMsg.content) : '')
+      reply = dataOnlyReply(ctx)
+    }
     return NextResponse.json({ reply })
   } catch (err: any) {
     console.error('[/api/chat] Error:', err)

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, BadgeCheck, Scale, Wallet } from 'lucide-react'
 import { getLaptops, getPosts, lastChecked } from '@/lib/data'
-import { analyse, formatINR, CATEGORY_LABEL, type Category } from '@/lib/engine/score'
+import { analyse, formatINR, CATEGORY_LABEL, isLatestGen, type Category } from '@/lib/engine/score'
 import { QuickPick, GuidedDoor, CheckLaptop } from '@/components/v2/HomeDoors'
 import { LaptopImage, outOf10 } from '@/components/v2/bits'
 import { SEO_PAGES } from '@/lib/seo-pages'
@@ -35,7 +35,7 @@ export default async function HomePage() {
         <div className="lt-container py-10 sm:py-14">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-semibold text-muted-foreground">
-              <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden /> Picked by Chandan · {laptops.length} laptops compared
+              <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" aria-hidden /> Picked by Chandan · {analysed.length} laptops in stock, compared
             </p>
             <h1 className="mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               The right laptop for <span className="text-primary">your</span> work and budget.
@@ -54,6 +54,42 @@ export default async function HomePage() {
           </p>
         </div>
       </section>
+
+      {/* Latest 2026 laptops */}
+      {(() => {
+        const latest = analysed
+          .filter((a) => isLatestGen(a.laptop))
+          .sort((x, y) => x.laptop.price_inr - y.laptop.price_inr)
+        // Spread across budgets: cheapest new-gen first, then step up in price
+        const step = Math.max(1, Math.floor(latest.length / 6))
+        latest.splice(0, latest.length, ...latest.filter((_, i) => i % step === 0).slice(0, 6))
+        if (!latest.length) return null
+        return (
+          <section className="lt-container pt-10">
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight">Latest 2026 laptops</h2>
+                <p className="mt-1 text-sm text-muted-foreground">New-generation chips (RTX 50 series, Core Ultra 200, Ryzen AI, Apple M5/M6, Snapdragon X), in stock now.</p>
+              </div>
+              <Link href="/laptops" className="shrink-0 text-sm font-semibold text-primary">See all</Link>
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {latest.map((a) => (
+                <Link key={a.laptop.id} href={`/laptops/${a.laptop.slug}`} className="lt-card group flex flex-col overflow-hidden transition hover:border-primary">
+                  <div className="relative h-24 bg-white p-2">
+                    <span className="absolute left-2 top-2 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white">NEW</span>
+                    <LaptopImage laptop={a.laptop} />
+                  </div>
+                  <div className="flex flex-1 flex-col p-3">
+                    <p className="line-clamp-2 text-xs font-semibold leading-snug group-hover:text-primary">{a.laptop.name}</p>
+                    <p className="mt-auto pt-2 text-sm font-extrabold">{formatINR(a.laptop.price_inr)}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )
+      })()}
 
       {/* Shelves */}
       <section className="lt-container py-10">
